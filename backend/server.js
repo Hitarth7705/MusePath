@@ -1,0 +1,235 @@
+import "dotenv/config";
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import morgan from "morgan";
+import http from "node:http";
+
+// ========================================
+// Import Routes
+// ========================================
+
+import authRoutes from "./routes/auth.js";
+import exhibitRoutes from "./routes/exhibits.js";
+import visitorRoutes from "./routes/visitor.js";
+import adminRoutes from "./routes/adminRoutes.js";
+
+// ========================================
+// Initialize Express
+// ========================================
+
+const app = express();
+
+const PORT = Number(process.env.PORT || 5001);
+
+const HOST = "127.0.0.1";
+
+// ========================================
+// Middleware
+// ========================================
+
+app.use(
+  cors({
+    origin:
+      process.env.CLIENT_URL
+        ?.split(",")
+        .map((url) => url.trim()) ||
+      "http://localhost:5173",
+  })
+);
+
+app.use(express.json({ limit: "1mb" }));
+
+app.use(morgan("dev"));
+
+// ========================================
+// Health Check
+// ========================================
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    service: "MusePath API",
+    port: PORT,
+    pid: process.pid,
+    database:
+      mongoose.connection.readyState === 1
+        ? "connected"
+        : "disconnected",
+  });
+});
+
+// ========================================
+// API Routes
+// ========================================
+
+app.use("/api/auth", authRoutes);
+
+app.use("/api/exhibits", exhibitRoutes);
+
+app.use("/api/visitor", visitorRoutes);
+
+app.use("/api/admin", adminRoutes);
+
+// ========================================
+// 404 Handler
+// ========================================
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "API route not found",
+  });
+});
+
+// ========================================
+// Global Error Handler
+// ========================================
+
+app.use((err, req, res, next) => {
+  console.error(err);
+
+  if (err.code === 11000) {
+    return res.status(409).json({
+      message: "Duplicate value",
+    });
+  }
+
+  if (
+    err.name === "ValidationError" ||
+    err.name === "CastError"
+  ) {
+    return res.status(400).json({
+      message: err.message,
+    });
+  }
+
+  res.status(500).json({
+    message: "Internal server error",
+  });
+});
+
+// ========================================
+// Validate Environment Variables
+// ========================================
+
+if (
+  !process.env.MONGO_URI ||
+  !process.env.JWT_SECRET
+) {
+  console.error(
+    "Set MONGO_URI and JWT_SECRET in backend/.env"
+  );
+
+  process.exit(1);
+}
+
+if (
+  !Number.isInteger(PORT) ||
+  PORT < 1 ||
+  PORT > 65535
+) {
+  console.error("Invalid server port");
+
+  process.exit(1);
+}
+
+// ========================================
+// Create HTTP Server
+// ========================================
+
+const server = http.createServer(app);
+
+// ========================================
+// Handle Server Errors
+// ========================================
+
+server.on("error", async (error) => {
+  if (error.code === "EADDRINUSE") {
+    console.error("\n================================");
+    console.error(`Port ${PORT} is already in use`);
+    console.error(`Current process ID: ${process.pid}`);
+    console.error(`Host: ${HOST}`);
+    console.error("================================\n");
+  } else {
+    console.error("Server error:", error.message);
+  }
+
+  await mongoose.disconnect();
+
+  process.exit(1);
+});
+
+// ========================================
+// Start Server
+// ========================================
+
+async function startServer() {
+  try {
+    console.log("Starting MusePath backend...");
+    console.log(`Process ID: ${process.pid}`);
+    console.log(`Configured port: ${PORT}`);
+
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB connected successfully");
+
+    server.listen(PORT, HOST, () => {
+      console.log("\n================================");
+      console.log("MusePath API started successfully");
+      console.log(`Process ID: ${process.pid}`);
+      console.log(`Server: http://${HOST}:${PORT}`);
+      console.log(
+        `Health: http://${HOST}:${PORT}/api/health`
+      );
+      console.log(
+        `Admin API: http://${HOST}:${PORT}/api/admin`
+      );
+      console.log("================================\n");
+    });
+  } catch (error) {
+    console.error(
+      "MongoDB connection failed:",
+      error.message
+    );
+
+    process.exit(1);
+  }
+}
+
+// ========================================
+// Graceful Shutdown
+// ========================================
+
+let shuttingDown = false;
+
+function shutdown(signal) {
+  if (shuttingDown) return;
+
+  shuttingDown = true;
+
+  console.log(`\nReceived ${signal}`);
+  console.log("Stopping MusePath backend...");
+
+  server.close(async () => {
+    await mongoose.disconnect();
+
+    console.log("MongoDB disconnected");
+    console.log("Server stopped successfully");
+
+    process.exit(0);
+  });
+
+  setTimeout(() => {
+    process.exit(1);
+  }, 5000).unref();
+}
+
+process.on("SIGINT", () => shutdown("SIGINT"));
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+
+// ========================================
+// Initialize Application
+// ========================================
+
+startServer();

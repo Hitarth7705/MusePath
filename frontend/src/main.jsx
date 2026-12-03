@@ -1,0 +1,270 @@
+import React from "react";
+
+import { createRoot } from "react-dom/client";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+} from "react-router-dom";
+
+import { Toaster } from "react-hot-toast";
+
+// ========================================
+// Application Context
+// ========================================
+
+import {
+  AppProvider,
+  useApp,
+} from "./context/AppContext";
+
+// ========================================
+// Visitor Pages
+// ========================================
+
+import Layout from "./components/Layout";
+
+import Home from "./pages/Home";
+import Explore from "./pages/Explore";
+import Exhibit from "./pages/Exhibit";
+import Tours from "./pages/Tours";
+import Favorites from "./pages/Favorites";
+import Scan from "./pages/Scan";
+import Auth from "./pages/Auth";
+
+// ========================================
+// Admin Pages
+// ========================================
+
+import AdminProtectedRoute from "./admin/AdminProtectedRoute";
+import AdminLayout from "./admin/AdminLayout";
+import AdminDashboard from "./admin/AdminDashboard";
+
+import ManageExhibits from "./admin/ManageExhibits";
+import ManageTours from "./admin/ManageTours";
+import ManageVisitors from "./admin/ManageVisitors";
+import ManageFeedback from "./admin/ManageFeedback";
+import ManageQR from "./admin/ManageQR";
+import ManageAudio from "./admin/ManageAudio";
+import AdminProfile from "./admin/AdminProfile";
+
+// ========================================
+// Styles
+// ========================================
+
+import "./styles.css";
+import "./admin/admin.css";
+
+// ========================================
+// Visitor Layout
+// ========================================
+
+function VisitorLayout() {
+  return (
+    <Layout>
+      <Outlet />
+    </Layout>
+  );
+}
+
+// ========================================
+// Guest Authentication Route
+// ========================================
+
+function GuestRoute({ register = false }) {
+  const { user, authLoading } = useApp();
+
+  if (authLoading) {
+    return (
+      <div className="admin-auth-loading">
+        <h3>Loading MusePath...</h3>
+      </div>
+    );
+  }
+
+  if (user?.role === "admin") {
+    return (
+      <Navigate
+        to="/admin/dashboard"
+        replace
+      />
+    );
+  }
+
+  if (user?.role === "visitor") {
+    return (
+      <Navigate
+        to="/explore"
+        replace
+      />
+    );
+  }
+
+  return <Auth register={register} />;
+}
+
+// ========================================
+// Application
+// ========================================
+
+function App() {
+  return (
+    <>
+      <Toaster position="top-right" />
+
+      <Routes>
+
+        {/* ========================================
+            Visitor Routes
+        ======================================== */}
+
+        <Route element={<VisitorLayout />}>
+
+          <Route
+            path="/"
+            element={<Home />}
+          />
+
+          <Route
+            path="/explore"
+            element={<Explore />}
+          />
+
+          <Route
+            path="/exhibit/:id"
+            element={<Exhibit />}
+          />
+
+          <Route
+            path="/tours"
+            element={<Tours />}
+          />
+
+          <Route
+            path="/favorites"
+            element={<Favorites />}
+          />
+
+          <Route
+            path="/scan"
+            element={<Scan />}
+          />
+
+          <Route
+            path="/login"
+            element={<GuestRoute />}
+          />
+
+          <Route
+            path="/register"
+            element={<GuestRoute register />}
+          />
+
+        </Route>
+
+        {/* ========================================
+            Old Admin Login Redirect
+        ======================================== */}
+
+        <Route
+          path="/admin/login"
+          element={<Navigate to="/login" replace />}
+        />
+
+        {/* ========================================
+            Protected Admin Routes
+        ======================================== */}
+
+        <Route element={<AdminProtectedRoute />}>
+
+          <Route
+            path="/admin"
+            element={<AdminLayout />}
+          >
+
+            <Route
+              index
+              element={
+                <Navigate
+                  to="dashboard"
+                  replace
+                />
+              }
+            />
+
+            <Route
+              path="dashboard"
+              element={<AdminDashboard />}
+            />
+
+            <Route
+              path="exhibits"
+              element={<ManageExhibits />}
+            />
+
+            <Route
+              path="tours"
+              element={<ManageTours />}
+            />
+
+            <Route
+              path="visitors"
+              element={<ManageVisitors />}
+            />
+
+            <Route
+              path="feedback"
+              element={<ManageFeedback />}
+            />
+
+            <Route
+              path="qr"
+              element={<ManageQR />}
+            />
+
+            <Route
+              path="audio"
+              element={<ManageAudio />}
+            />
+
+            <Route
+              path="profile"
+              element={<AdminProfile />}
+            />
+
+          </Route>
+
+        </Route>
+
+        {/* ========================================
+            Page Not Found
+        ======================================== */}
+
+        <Route
+          path="*"
+          element={
+            <div className="shell page-pad">
+              <h1>404 - Page not found</h1>
+            </div>
+          }
+        />
+
+      </Routes>
+    </>
+  );
+}
+
+// ========================================
+// Render Application
+// ========================================
+
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <AppProvider>
+      <App />
+    </AppProvider>
+  </BrowserRouter>
+);

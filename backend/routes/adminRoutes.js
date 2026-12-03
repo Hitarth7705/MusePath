@@ -1,0 +1,110 @@
+import { Router } from "express";
+
+import { auth, admin } from "../middleware/auth.js";
+
+import {
+  getAdminProfile,
+  updateAdminProfile,
+  changeAdminPassword,
+} from "../controllers/adminAuthController.js";
+
+import {
+  getDashboardStats,
+} from "../controllers/adminDashboardController.js";
+
+import {
+  getExhibits,
+  createExhibit,
+  updateExhibit,
+  deleteExhibit,
+  generateExhibitQR,
+} from "../controllers/adminExhibitController.js";
+
+import {
+  getTours,
+  createTour,
+  updateTour,
+  deleteTour,
+} from "../controllers/adminTourController.js";
+
+import {
+  getVisitors,
+} from "../controllers/adminVisitorController.js";
+
+import {
+  getFeedback,
+  deleteFeedback,
+} from "../controllers/adminFeedbackController.js";
+
+const router = Router();
+
+// ========================================
+// Protect All Admin Routes
+// ========================================
+
+router.use(auth, admin);
+
+// ========================================
+// Dashboard
+// ========================================
+
+router.get("/dashboard", getDashboardStats);
+
+// ========================================
+// Admin Profile
+// ========================================
+
+router.get("/profile", getAdminProfile);
+
+router.put("/profile", updateAdminProfile);
+
+router.put("/password", changeAdminPassword);
+
+// ========================================
+// Exhibit Management
+// ========================================
+
+router.get("/exhibits", getExhibits);
+
+router.post("/exhibits", createExhibit);
+
+router.put("/exhibits/:id", updateExhibit);
+
+router.delete("/exhibits/:id", deleteExhibit);
+
+// ========================================
+// QR Code Management
+// ========================================
+
+router.get(
+  "/exhibits/:id/qr",
+  generateExhibitQR
+);
+
+// ========================================
+// Tour Management
+// ========================================
+
+router.get("/tours", getTours);
+
+router.post("/tours", createTour);
+
+router.put("/tours/:id", updateTour);
+
+router.delete("/tours/:id", deleteTour);
+
+// ========================================
+// Visitor Management
+// ========================================
+
+router.get("/visitors", getVisitors);
+
+// ========================================
+// Feedback Management
+// ========================================
+
+router.get("/feedback", getFeedback);
+
+router.delete("/feedback/:id", deleteFeedback);
+
+export default router;
