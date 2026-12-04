@@ -50,7 +50,7 @@ import ManageFeedback from "./admin/ManageFeedback";
 import ManageQR from "./admin/ManageQR";
 import ManageAudio from "./admin/ManageAudio";
 import AdminProfile from "./admin/AdminProfile";
-
+import AnimatedBackground from "./components/AnimatedBackground";
 // ========================================
 // Styles
 // ========================================
@@ -58,14 +58,39 @@ import AdminProfile from "./admin/AdminProfile";
 import "./styles.css";
 import "./admin/admin.css";
 import "./muse-motion.css";
+import "./modern-theme.css";
 
 import {
   PageMotion,
   MotionObserver,
   MuseAmbient,
 } from "./components/MuseMotion";
-
+import { useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
+
+function VisitorPageContent() {
+  const { pathname } = useLocation();
+
+  const isHomePage = pathname === "/";
+
+  if (isHomePage) {
+    return (
+      <PageMotion>
+        <Outlet />
+      </PageMotion>
+    );
+  }
+
+  return (
+    <div className="mp-inner-page">
+      <AnimatedBackground />
+
+      <PageMotion>
+        <Outlet />
+      </PageMotion>
+    </div>
+  );
+}
 // ========================================
 // Visitor Layout
 // ========================================
@@ -73,9 +98,7 @@ import { MotionConfig } from "framer-motion";
 function VisitorLayout() {
   return (
     <Layout>
-      <PageMotion>
-        <Outlet />
-      </PageMotion>
+     <VisitorPageContent />
     </Layout>
   );
 }

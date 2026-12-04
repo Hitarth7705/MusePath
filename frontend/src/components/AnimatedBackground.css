@@ -1,0 +1,732 @@
+
+/* ==========================================
+   MUSEPATH — ANIMATED INNER PAGE BACKGROUND
+========================================== */
+
+.mp-inner-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #f8f7fc;
+}
+
+.mp-animated-background {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: -1;
+  background: #f8f7fc;
+}
+
+/* ==========================================
+   ANIMATED GRADIENT BLOBS
+========================================== */
+
+.mp-bg-blob {
+  position: absolute;
+
+  border-radius: 50%;
+  filter: blur(100px);
+
+  mix-blend-mode: multiply;
+
+  animation: mpBlobDrift
+    18s ease-in-out infinite alternate;
+
+  will-change: transform;
+}
+
+.mp-blob-one {
+  width: 550px;
+  height: 550px;
+
+  top: -180px;
+  right: -120px;
+
+  background: #a78bfa;
+  opacity: 0.24;
+}
+
+.mp-blob-two {
+  width: 500px;
+  height: 500px;
+
+  bottom: -160px;
+  left: -180px;
+
+  background: #5eead4;
+  opacity: 0.20;
+
+  animation-delay: -5s;
+  animation-duration: 22s;
+}
+
+.mp-blob-three {
+  width: 420px;
+  height: 420px;
+
+  top: 40%;
+  left: 35%;
+
+  background: #f0abfc;
+  opacity: 0.15;
+
+  animation-delay: -9s;
+}
+
+.mp-blob-four {
+  width: 450px;
+  height: 450px;
+
+  right: 5%;
+  bottom: -220px;
+
+  background: #818cf8;
+  opacity: 0.18;
+
+  animation-delay: -12s;
+}
+
+@keyframes mpBlobDrift {
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate3d(70px, -50px, 0)
+      scale(1.12);
+  }
+
+  100% {
+    transform:
+      translate3d(-50px, 80px, 0)
+      scale(0.95);
+  }
+}
+
+/* ==========================================
+   MOVING GRID TEXTURE
+========================================== */
+
+.mp-bg-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(124, 58, 237, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(124, 58, 237, 0.055) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: radial-gradient(
+    ellipse at 90% 30%,
+    black,
+    transparent 75%
+  );
+
+  animation: mpGridMove 25s linear infinite;
+}
+
+@keyframes mpGridMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 65px 65px;
+  }
+}
+
+/* ==========================================
+   DOT MATRIX PATTERN
+========================================== */
+
+.mp-bg-dots {
+  position: absolute;
+
+  right: 4%;
+  bottom: 5%;
+
+  width: 300px;
+  height: 300px;
+
+  background-image: radial-gradient(
+    #8b5cf6 1px,
+    transparent 1px
+  );
+
+  background-size: 18px 18px;
+  opacity: 0.10;
+
+  mask-image: radial-gradient(
+    circle,
+    black,
+    transparent 75%
+  );
+}
+
+/* ==========================================
+   ROTATING ORBITAL RINGS
+========================================== */
+
+.mp-bg-orbit {
+  position: absolute;
+
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  border: 1px solid rgba(124, 58, 237, 0.16);
+
+  animation: mpOrbitRotate
+    35s linear infinite;
+
+  will-change: transform;
+}
+
+.mp-orbit-one {
+  width: 460px;
+
+  right: -100px;
+  top: 12%;
+}
+
+.mp-orbit-two {
+  width: 380px;
+
+  right: -60px;
+  top: calc(12% + 40px);
+
+  border-style: dashed;
+
+  animation-duration: 48s;
+  animation-direction: reverse;
+}
+
+.mp-orbit-three {
+  width: 550px;
+
+  left: -260px;
+  bottom: -240px;
+
+  border-color: rgba(20, 184, 166, 0.16);
+
+  animation-duration: 60s;
+}
+
+.mp-bg-orbit span {
+  position: absolute;
+
+  left: 50%;
+  top: -5px;
+
+  width: 10px;
+  height: 10px;
+
+  background: #a78bfa;
+  border-radius: 50%;
+
+  opacity: 0.45;
+
+  box-shadow: 0 0 15px #a78bfa;
+}
+
+@keyframes mpOrbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   FLOATING GEOMETRIC SHAPES
+========================================== */
+
+.mp-bg-shape {
+  position: absolute;
+
+  border: 1px solid rgba(139, 92, 246, 0.18);
+
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.12),
+    rgba(255, 255, 255, 0.02)
+  );
+
+  animation: mpShapeFloat
+    12s ease-in-out infinite;
+
+  will-change: transform;
+}
+
+.mp-shape-one {
+  width: 140px;
+  height: 140px;
+
+  right: 12%;
+  top: 28%;
+
+  border-radius: 30px;
+}
+
+.mp-shape-two {
+  width: 90px;
+  height: 90px;
+
+  left: 5%;
+  top: 30%;
+
+  border-radius: 50%;
+
+  background: rgba(94, 234, 212, 0.09);
+  border-color: rgba(20, 184, 166, 0.15);
+
+  animation-delay: -4s;
+}
+
+.mp-shape-three {
+  width: 170px;
+  height: 170px;
+
+  right: 25%;
+  bottom: 8%;
+
+  border-radius: 40px;
+  opacity: 0.6;
+
+  animation-delay: -7s;
+}
+
+.mp-shape-four {
+  width: 60px;
+  height: 60px;
+
+  left: 40%;
+  top: 15%;
+
+  border-radius: 15px;
+  opacity: 0.5;
+
+  animation-delay: -3s;
+}
+
+@keyframes mpShapeFloat {
+  0%, 100% {
+    transform:
+      translateY(0)
+      rotate(35deg);
+  }
+
+  50% {
+    transform:
+      translateY(-40px)
+      rotate(65deg);
+  }
+}
+
+/* ==========================================
+   TRANSPARENT FLOATING CRYSTAL
+========================================== */
+
+.mp-bg-crystal {
+  position: absolute;
+
+  width: 210px;
+  height: auto;
+
+  right: 8%;
+  top: 38%;
+
+  opacity: 0.15;
+
+  filter: drop-shadow(
+    0 0 25px rgba(139, 92, 246, 0.25)
+  );
+
+  animation: mpCrystalFloat
+    14s ease-in-out infinite;
+
+  will-change: transform;
+}
+
+@keyframes mpCrystalFloat {
+  0%, 100% {
+    transform:
+      translateY(0)
+      rotate(-12deg);
+  }
+
+  50% {
+    transform:
+      translateY(-45px)
+      rotate(12deg);
+  }
+}
+
+/* ==========================================
+   FLOWING WAVE PATTERNS
+========================================== */
+
+.mp-bg-waves {
+  position: absolute;
+
+  width: 110%;
+  height: 100%;
+
+  left: -5%;
+  bottom: -15%;
+
+  color: #8b5cf6;
+  opacity: 0.085;
+
+  animation: mpWaveFloat
+    20s ease-in-out infinite alternate;
+}
+
+@keyframes mpWaveFloat {
+  from {
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+  to {
+    transform:
+      translateY(-70px)
+      scale(1.08);
+  }
+}
+
+/* ==========================================
+   FLOATING PARTICLES
+========================================== */
+
+.mp-bg-particle {
+  position: absolute;
+
+  border-radius: 50%;
+  background: #a78bfa;
+
+  opacity: 0.25;
+
+  animation: mpParticleFloat
+    10s ease-in-out infinite;
+}
+
+@keyframes mpParticleFloat {
+  0%, 100% {
+    transform:
+      translateY(0)
+      scale(0.7);
+
+    opacity: 0.12;
+  }
+
+  50% {
+    transform:
+      translateY(-45px)
+      scale(1.2);
+
+    opacity: 0.40;
+  }
+}
+
+/* ==========================================
+   TRANSPARENT PAGE BACKGROUNDS
+========================================== */
+
+.mp-inner-page .page-head,
+.mp-inner-page .page-shell {
+  background: transparent;
+}
+
+/* ==========================================
+   GLASSMORPHISM CARDS
+========================================== */
+
+.mp-inner-page .exhibit-card,
+.mp-inner-page .aside-box,
+.mp-inner-page .tour-side,
+.mp-inner-page .feature {
+  background: rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(139, 92, 246, 0.12);
+
+  box-shadow:
+    0 12px 35px rgba(76, 29, 149, 0.06);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.mp-inner-page .exhibit-card:hover,
+.mp-inner-page .aside-box:hover,
+.mp-inner-page .tour-side:hover,
+.mp-inner-page .feature:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+
+  box-shadow:
+    0 15px 40px rgba(124, 58, 237, 0.12),
+    0 0 20px rgba(167, 139, 250, 0.08);
+}
+
+/* ==========================================
+   ANIMATED HEADING GRADIENT
+========================================== */
+
+.mp-inner-page .page-head h1 em {
+  background: linear-gradient(
+    120deg,
+    #6d28d9,
+    #a855f7,
+    #6366f1,
+    #6d28d9
+  );
+
+  background-size: 300% 300%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: mpHeadingGradient
+    6s ease infinite;
+}
+
+@keyframes mpHeadingGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+  .mp-bg-blob {
+    width: 300px;
+    height: 300px;
+
+    filter: blur(65px);
+  }
+
+  .mp-orbit-one {
+    width: 280px;
+  }
+
+  .mp-orbit-two {
+    width: 200px;
+  }
+
+  .mp-bg-crystal {
+    width: 120px;
+    right: 5%;
+    opacity: 0.10;
+  }
+
+  .mp-orbit-three,
+  .mp-shape-three,
+  .mp-shape-four,
+  .mp-bg-dots {
+    display: none;
+  }
+
+  .mp-bg-shape {
+    opacity: 0.5;
+  }
+
+  .mp-bg-waves {
+    opacity: 0.04;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY & REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-animated-background *,
+  .mp-inner-page .page-head h1 em {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+/* Allow animated background to remain visible */
+
+.mp-admin-ambient {
+  flex: 1;
+  min-height: calc(100vh - 80px);
+}
+
+.mp-admin-foreground {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.mp-admin-ambient .admin-content {
+  background: transparent !important;
+}
+
+/* ==========================================
+   ADMIN PANEL ANIMATED BACKGROUND
+========================================== */
+
+.mp-admin-ambient {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100vh;
+  min-width: 0;
+
+  background: #f8f7fc;
+}
+
+/* Keep admin content above animation */
+
+.mp-admin-foreground {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+}
+
+/* Admin background positioning */
+
+.mp-admin-ambient .mp-animated-background {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background: #f8f7fc;
+}
+
+/* ==========================================
+   ADMIN BACKGROUND INTENSITY
+========================================== */
+
+.mp-admin-ambient .mp-blob-one {
+  opacity: 0.22;
+}
+
+.mp-admin-ambient .mp-blob-two {
+  opacity: 0.16;
+}
+
+.mp-admin-ambient .mp-blob-three {
+  opacity: 0.12;
+}
+
+.mp-admin-ambient .mp-blob-four {
+  opacity: 0.15;
+}
+
+.mp-admin-ambient .mp-bg-crystal {
+  opacity: 0.10;
+  width: 240px;
+  right: 5%;
+  top: 25%;
+}
+
+.mp-admin-ambient .mp-bg-waves {
+  opacity: 0.07;
+}
+
+.mp-admin-ambient .mp-bg-grid {
+  opacity: 0.65;
+}
+
+.mp-admin-ambient .mp-bg-orbit {
+  border-color: rgba(124, 58, 237, 0.12);
+}
+
+/* ==========================================
+   ADMIN GLASSMORPHISM PANELS
+========================================== */
+
+.mp-admin-ambient .mp-panel,
+.mp-admin-ambient .mp-resource-card {
+  background: rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(139, 92, 246, 0.13);
+
+  box-shadow:
+    0 8px 30px rgba(76, 29, 149, 0.06);
+
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mp-admin-ambient .mp-panel:hover,
+.mp-admin-ambient .mp-resource-card:hover {
+  border-color: rgba(139, 92, 246, 0.30);
+
+  box-shadow:
+    0 12px 35px rgba(124, 58, 237, 0.12);
+}
+
+/* ==========================================
+   ADMIN RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+  .mp-admin-ambient .mp-bg-crystal {
+    width: 110px;
+    opacity: 0.07;
+  }
+
+  .mp-admin-ambient .mp-bg-waves {
+    opacity: 0.04;
+  }
+
+  .mp-admin-ambient .mp-bg-orbit {
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-admin-ambient .mp-animated-background * {
+    animation: none !important;
+  }
+}

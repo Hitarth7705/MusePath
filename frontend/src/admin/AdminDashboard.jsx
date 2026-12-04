@@ -62,13 +62,13 @@ export default function AdminDashboard() {
       title: "Total Exhibits",
       value: stats.totalExhibits,
       icon: Images,
-      color: "#28785d",
+      color: "#7c3aed",
     },
     {
       title: "Registered Visitors",
       value: stats.totalVisitors,
       icon: Users,
-      color: "#5279d9",
+      color: "#d7da1d",
     },
     {
       title: "Museum Tours",

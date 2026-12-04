@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import AnimatedBackground from "../components/AnimatedBackground";
 import {
   NavLink,
   Outlet,
@@ -256,31 +256,48 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        {/* Animated Page Transitions */}
+        
+{/* ========================================
+    Animated Background & Page Transitions
+======================================== */}
 
-        <AnimatePresence mode="wait">
-          <motion.main
-            key={location.pathname}
-            className="admin-content"
-            initial={{
-              opacity: 0,
-              y: 15,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: -10,
-            }}
-            transition={{
-              duration: 0.2,
-            }}
-          >
-            <Outlet />
-          </motion.main>
-        </AnimatePresence>
+<div className="mp-admin-ambient">
+
+  {/* Continuous animated background */}
+
+  <AnimatedBackground />
+
+  {/* Admin page content */}
+
+  <div className="mp-admin-foreground">
+
+    <AnimatePresence mode="wait">
+      <motion.main
+        key={location.pathname}
+        className="admin-content"
+        initial={{
+          opacity: 0,
+          y: 15,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        exit={{
+          opacity: 0,
+          y: -10,
+        }}
+        transition={{
+          duration: 0.2,
+        }}
+      >
+        <Outlet />
+      </motion.main>
+    </AnimatePresence>
+
+  </div>
+</div>
+
       </div>
     </div>
   );
