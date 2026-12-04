@@ -57,7 +57,15 @@ import AdminProfile from "./admin/AdminProfile";
 
 import "./styles.css";
 import "./admin/admin.css";
+import "./muse-motion.css";
 
+import {
+  PageMotion,
+  MotionObserver,
+  MuseAmbient,
+} from "./components/MuseMotion";
+
+import { MotionConfig } from "framer-motion";
 // ========================================
 // Visitor Layout
 // ========================================
@@ -65,7 +73,9 @@ import "./admin/admin.css";
 function VisitorLayout() {
   return (
     <Layout>
-      <Outlet />
+      <PageMotion>
+        <Outlet />
+      </PageMotion>
     </Layout>
   );
 }
@@ -114,7 +124,9 @@ function App() {
   return (
     <>
       <Toaster position="top-right" />
+      <MotionObserver />
 
+<MuseAmbient />
       <Routes>
 
         {/* ========================================
@@ -260,11 +272,14 @@ function App() {
 // ========================================
 // Render Application
 // ========================================
-
-createRoot(document.getElementById("root")).render(
+createRoot(
+  document.getElementById("root")
+).render(
   <BrowserRouter>
-    <AppProvider>
-      <App />
-    </AppProvider>
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </MotionConfig>
   </BrowserRouter>
 );
