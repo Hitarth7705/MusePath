@@ -122,6 +122,23 @@ app.use("/api/visitor", visitorRoutes);
 app.use("/api/admin", adminRoutes);
 
 // ========================================
+// API Welcome Route
+// ========================================
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "Welcome to MusePath API",
+    project: "MusePath - Interactive Museum Guide",
+    status: "Running",
+    version: "1.0.0",
+    endpoints: {
+      health: "/api/health",
+      exhibits: "/api/exhibits",
+    },
+  });
+});
+
+// ========================================
 // 404 Handler
 // ========================================
 
