@@ -1,10 +1,13 @@
 
-import React, { useState } from "react";
-
+import React, {
+  useState,
+  useEffect,
+} from "react";
 import {
   Link,
   NavLink,
   useNavigate,
+   useLocation,
 } from "react-router-dom";
 
 import {
@@ -57,9 +60,46 @@ export default function Layout({ children }) {
   const [open, setOpen] = useState(false);
 
   const navigate = useNavigate();
+const { pathname } = useLocation();
 
+// Close mobile navigation after page change.
+
+useEffect(() => {
+  setOpen(false);
+}, [pathname]);
+
+// Close navigation using Escape.
+
+useEffect(() => {
+  if (!open) return;
+
+  function handleEscape(event) {
+    if (event.key === "Escape") {
+      setOpen(false);
+    }
+  }
+
+  document.addEventListener(
+    "keydown",
+    handleEscape
+  );
+
+  return () => {
+    document.removeEventListener(
+      "keydown",
+      handleEscape
+    );
+  };
+
+}, [open]);
   return (
     <>
+    <a
+  href="#mp-main-content"
+  className="mp-skip-link"
+>
+  Skip to main content
+</a>
       {/* Navigation Bar */}
 
       <header className="header">
@@ -77,44 +117,57 @@ export default function Layout({ children }) {
           </Link>
 
           <nav
-            className={
-              open ? "navlinks open" : "navlinks"
-            }
-          >
-            <NavLink
-              to="/explore"
-              onClick={() => setOpen(false)}
-            >
-              Explore exhibits
-            </NavLink>
+  id="mp-visitor-navigation"
+  aria-label="Main navigation"
+  className={
+    open ? "navlinks open" : "navlinks"
+  }
+>
+  {user && (
+    <>
+      <NavLink
+        to="/about"
+        onClick={() => setOpen(false)}
+      >
+        About
+      </NavLink>
 
-            <NavLink
-              to="/tours"
-              onClick={() => setOpen(false)}
-            >
-              My tours
+      <NavLink
+        to="/explore"
+        onClick={() => setOpen(false)}
+      >
+        Explore exhibits
+      </NavLink>
 
-              {builder.length > 0 && (
-                <span className="count">
-                  {builder.length}
-                </span>
-              )}
-            </NavLink>
+      <NavLink
+        to="/tours"
+        onClick={() => setOpen(false)}
+      >
+        My tours
 
-            <NavLink
-              to="/favorites"
-              onClick={() => setOpen(false)}
-            >
-              Favorites
-            </NavLink>
+        {builder.length > 0 && (
+          <span className="count">
+            {builder.length}
+          </span>
+        )}
+      </NavLink>
 
-            <NavLink
-              to="/scan"
-              onClick={() => setOpen(false)}
-            >
-              Scan code
-            </NavLink>
-          </nav>
+      <NavLink
+        to="/favorites"
+        onClick={() => setOpen(false)}
+      >
+        Favorites
+      </NavLink>
+
+      <NavLink
+        to="/scan"
+        onClick={() => setOpen(false)}
+      >
+        Scan code
+      </NavLink>
+    </>
+  )}
+</nav>
 
           <div className="nav-right">
             {user ? (
@@ -144,13 +197,26 @@ export default function Layout({ children }) {
               </Link>
             )}
 
-            <button
-              className="mobile-menu"
-              onClick={() => setOpen(!open)}
-              aria-label="Toggle menu"
-            >
-              {open ? <X /> : <Menu />}
-            </button>
+            {user && (
+  <button
+  type="button"
+  className="mobile-menu"
+  onClick={() =>
+    setOpen((previous) => !previous)
+  }
+  aria-label={
+    open
+      ? "Close navigation menu"
+      : "Open navigation menu"
+  }
+  aria-expanded={open}
+  aria-controls="mp-visitor-navigation"
+>
+  {open
+    ? <X size={23} />
+    : <Menu size={23} />}
+</button>
+)}
           </div>
         </div>
       </header>
@@ -158,13 +224,23 @@ export default function Layout({ children }) {
       {/* Notification */}
 
       {notice && (
-        <div className="toast">{notice}</div>
-      )}
+  <div
+    className="toast"
+    role="status"
+    aria-live="polite"
+  >
+    {notice}
+  </div>
+)}
 
       {/* Page Content */}
 
-      <main>{children}</main>
-
+<main
+  id="mp-main-content"
+  tabIndex={-1}
+>
+  {children}
+</main>
       {/* ========================================
           Animated Footer
       ======================================== */}
@@ -203,26 +279,38 @@ export default function Layout({ children }) {
             </p>
           </motion.div>
 
-          {/* Quick Links */}
+         {/* Quick Links */}
 
-          <motion.div
-            className="footer-links"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.6,
-              delay: 0.15,
-            }}
-          >
-            <Link to="/explore">Explore</Link>
+<motion.div
+  className="footer-links"
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{
+    duration: 0.6,
+    delay: 0.15,
+  }}
+>
+  {user ? (
+    <>
+      <Link to="/explore">Explore</Link>
 
-            <Link to="/tours">Build a tour</Link>
+      <Link to="/tours">Build a tour</Link>
 
-            <Link to="/scan">Scan an exhibit</Link>
+      <Link to="/scan">Scan an exhibit</Link>
 
-            <Link to="/favorites">Favorites</Link>
-          </motion.div>
+      <Link to="/favorites">Favorites</Link>
+    </>
+  ) : (
+    <>
+      <Link to="/">Home</Link>
+
+      <Link to="/login">Sign In</Link>
+
+      <Link to="/register">Create Account</Link>
+    </>
+  )}
+</motion.div>
 
           {/* Social Media Links */}
 

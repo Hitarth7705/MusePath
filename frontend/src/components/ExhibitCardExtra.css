@@ -1,0 +1,122 @@
+/* ========================================
+   Enhanced Museum Exhibit Card
+======================================== */
+
+.mp-enhanced-card {
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.mp-enhanced-card:hover {
+  box-shadow: 0 18px 45px rgba(124, 58, 237, 0.13);
+}
+
+.mp-enhanced-card .card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.mp-enhanced-card .card-image img {
+  transition: transform 0.6s ease;
+}
+
+.mp-enhanced-card:hover .card-image img {
+  transform: scale(1.06);
+}
+
+/* Featured Badge */
+
+.mp-featured-badge {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  background: rgba(76, 29, 149, 0.9);
+  color: white;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Exhibit Code and Audio Guide */
+
+.mp-exhibit-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.mp-exhibit-code {
+  padding: 5px 9px;
+  background: #f1eaff;
+  border: 1px solid #e9dfff;
+  color: #7c3aed;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.mp-audio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.mp-exhibit-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: #756b85;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mp-exhibit-location svg {
+  color: #8b5cf6;
+  flex-shrink: 0;
+}
+
+.mp-enhanced-card .card-actions {
+  padding-top: 15px;
+  border-top: 1px solid #f0eaf7;
+}
+
+.mp-enhanced-card .heart,
+.mp-enhanced-card .small-add {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.mp-enhanced-card .heart:hover,
+.mp-enhanced-card .small-add:hover {
+  transform: scale(1.12);
+}
+
+.mp-enhanced-card .heart:active,
+.mp-enhanced-card .small-add:active {
+  transform: scale(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-enhanced-card,
+  .mp-enhanced-card * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,668 @@
+/* ========================================
+   MusePath - Extended About Page
+======================================== */
+
+.mp-about-extra {
+  --about-purple: #7c3aed;
+  --about-dark: #211632;
+  --about-muted: #756b85;
+  --about-border: #e9e2f3;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.mp-about-section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+/* Section Headings */
+
+.mp-about-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.mp-about-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: #f3edff;
+  border: 1px solid #e9dfff;
+  border-radius: 30px;
+  color: var(--about-purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.mp-about-heading h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: var(--about-dark);
+  margin: 20px 0 15px;
+}
+
+.mp-about-heading p {
+  color: var(--about-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Mission, Vision and Values
+======================================== */
+
+.mp-about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.mp-about-value-card {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--about-border);
+  border-radius: 24px;
+  padding: 32px;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mp-about-value-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #c084fc
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.mp-about-value-card:hover::before {
+  transform: scaleX(1);
+}
+
+.mp-about-value-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+}
+
+.mp-about-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #ede9fe,
+    #f5f3ff
+  );
+  color: var(--about-purple);
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.mp-about-value-card:hover .mp-about-icon,
+.mp-preservation-card:hover .mp-about-icon,
+.mp-technology-card:hover .mp-about-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.mp-about-card-label {
+  color: var(--about-purple);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mp-about-value-card h3 {
+  font-size: 25px;
+  color: var(--about-dark);
+  margin: 12px 0 16px;
+}
+
+.mp-about-value-card p {
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.mp-about-value-card ul,
+.mp-education-content ul {
+  padding: 0;
+  margin: 24px 0 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mp-about-value-card li,
+.mp-education-content li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--about-dark);
+}
+
+.mp-about-value-card li svg,
+.mp-education-content li svg {
+  color: var(--about-purple);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Interactive Timeline
+======================================== */
+
+.mp-timeline-container {
+  padding: 40px;
+  background: white;
+  border: 1px solid var(--about-border);
+  border-radius: 28px;
+  box-shadow: 0 15px 50px rgba(124, 58, 237, 0.07);
+}
+
+.mp-timeline-navigation {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 45px;
+}
+
+.mp-timeline-button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--about-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mp-timeline-button:hover {
+  background: #f5f3ff;
+  color: var(--about-purple);
+}
+
+.mp-timeline-button.active {
+  background: #f3edff;
+  color: var(--about-purple);
+}
+
+.mp-timeline-dot {
+  width: 15px;
+  height: 15px;
+  border: 3px solid #d8c8f4;
+  background: white;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.mp-timeline-button.active .mp-timeline-dot {
+  background: var(--about-purple);
+  border-color: var(--about-purple);
+  box-shadow: 0 0 0 6px #ede9fe;
+}
+
+.mp-timeline-content {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  min-height: 220px;
+  padding: 35px;
+  background: linear-gradient(
+    135deg,
+    #faf7ff,
+    #f1eaff
+  );
+  border-radius: 22px;
+}
+
+.mp-timeline-icon {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--about-purple);
+  border-radius: 25px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.08);
+}
+
+.mp-timeline-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--about-purple);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mp-timeline-content h3 {
+  font-size: clamp(22px, 3vw, 30px);
+  color: var(--about-dark);
+  margin: 15px 0;
+}
+
+.mp-timeline-content p {
+  color: var(--about-muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.mp-timeline-progress {
+  height: 5px;
+  margin-top: 30px;
+  border-radius: 10px;
+  background: #eee7f8;
+  overflow: hidden;
+}
+
+.mp-timeline-progress > div {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #c084fc
+  );
+}
+
+/* ========================================
+   Cultural Preservation
+======================================== */
+
+.mp-preservation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mp-preservation-card {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--about-border);
+  border-radius: 22px;
+  transition: box-shadow 0.3s ease;
+}
+
+.mp-preservation-card:hover {
+  box-shadow: 0 15px 35px rgba(124, 58, 237, 0.1);
+}
+
+.mp-preservation-card h3 {
+  color: var(--about-dark);
+  font-size: 20px;
+  margin: 0 0 15px;
+}
+
+.mp-preservation-card p {
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Educational Initiatives
+======================================== */
+
+.mp-education-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.mp-education-card {
+  overflow: hidden;
+  border: 1px solid var(--about-border);
+  background: white;
+  border-radius: 24px;
+  transition: box-shadow 0.3s ease;
+}
+
+.mp-education-card:hover {
+  box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+}
+
+.mp-education-cover {
+  height: 170px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #6d28d9,
+    #a78bfa
+  );
+}
+
+.mp-education-card:nth-child(2) .mp-education-cover {
+  background: linear-gradient(
+    135deg,
+    #7e22ce,
+    #c084fc
+  );
+}
+
+.mp-education-card:nth-child(3) .mp-education-cover {
+  background: linear-gradient(
+    135deg,
+    #4338ca,
+    #818cf8
+  );
+}
+
+.mp-education-cover svg {
+  transition: transform 0.4s ease;
+}
+
+.mp-education-card:hover .mp-education-cover svg {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.mp-education-content {
+  padding: 28px;
+}
+
+.mp-education-content h3 {
+  font-size: 23px;
+  color: var(--about-dark);
+  margin-bottom: 15px;
+}
+
+.mp-education-content p {
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Technology Features
+======================================== */
+
+.mp-technology-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mp-technology-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--about-border);
+  border-radius: 20px;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mp-technology-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
+}
+
+.mp-technology-card .mp-about-icon {
+  margin-bottom: 0;
+}
+
+.mp-technology-card h3 {
+  font-size: 20px;
+  color: var(--about-dark);
+  margin: 0 0 10px;
+}
+
+.mp-technology-card p {
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Visitor Experience Banner
+======================================== */
+
+.mp-about-experience {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 35px;
+  overflow: hidden;
+  padding: 65px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    #27123f,
+    #5b21b6,
+    #8b5cf6
+  );
+  color: white;
+  box-shadow: 0 25px 60px rgba(76, 29, 149, 0.2);
+}
+
+.mp-experience-label {
+  color: #ddd6fe;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.mp-about-experience h2 {
+  color: white;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.mp-about-experience p {
+  color: #ede9fe;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.mp-about-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: white;
+  color: #6d28d9;
+  padding: 15px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mp-about-button:hover {
+  color: #6d28d9;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   Animated Orbit
+======================================== */
+
+.mp-about-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 300px;
+  height: 300px;
+  margin: auto;
+}
+
+.mp-orbit-ring {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.mp-orbit-ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 20px white;
+}
+
+.ring-one {
+  width: 280px;
+  height: 280px;
+}
+
+.ring-two {
+  width: 220px;
+  height: 220px;
+  border-style: dashed;
+}
+
+.mp-orbit-center {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 1024px) {
+  .mp-preservation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-about-experience {
+    padding: 45px;
+  }
+
+  .mp-about-value-card {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mp-about-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .mp-about-values-grid,
+  .mp-education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-technology-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-timeline-navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mp-timeline-container {
+    padding: 20px;
+  }
+
+  .mp-timeline-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .mp-timeline-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .mp-about-experience {
+    grid-template-columns: 1fr;
+    padding: 35px;
+  }
+
+  .mp-about-orbit {
+    transform: scale(0.8);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .mp-preservation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-technology-card {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .mp-technology-card .mp-about-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .mp-timeline-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-about-orbit {
+    display: none;
+  }
+
+  .mp-about-experience {
+    padding: 30px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-about-extra *,
+  .mp-about-extra *::before,
+  .mp-about-extra *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import React, {
+  useState,
+  useEffect,
+} from "react";
 import AnimatedBackground from "../components/AnimatedBackground";
 import {
   NavLink,
@@ -6,7 +9,8 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-
+import { Suspense } from "react";
+import PageLoader from "../components/PageLoader";
 import {
   AnimatePresence,
   motion,
@@ -90,6 +94,37 @@ export default function AdminLayout() {
 
   const location = useLocation();
 
+// Close sidebar whenever the route changes.
+
+useEffect(() => {
+  setSidebarOpen(false);
+}, [location.pathname]);
+
+// Close sidebar with the Escape key.
+
+useEffect(() => {
+  if (!sidebarOpen) return;
+
+  function handleEscape(event) {
+    if (event.key === "Escape") {
+      setSidebarOpen(false);
+    }
+  }
+
+  document.addEventListener(
+    "keydown",
+    handleEscape
+  );
+
+  return () => {
+    document.removeEventListener(
+      "keydown",
+      handleEscape
+    );
+  };
+
+}, [sidebarOpen]);
+
   const currentPage = navigation.find(
     (item) => item.path === location.pathname
   );
@@ -123,6 +158,8 @@ export default function AdminLayout() {
       ======================================== */}
 
       <aside
+      id="mp-admin-sidebar"
+aria-label="Administrator sidebar"
         className={`admin-sidebar ${
           sidebarOpen ? "open" : ""
         }`}
@@ -153,8 +190,10 @@ export default function AdminLayout() {
         <div className="admin-nav-label">
           MANAGEMENT
         </div>
-
-        <nav className="admin-nav">
+<nav
+  className="admin-nav"
+  aria-label="Administrator navigation"
+>
           {navigation.map((item, index) => {
             const Icon = item.icon;
 
@@ -227,12 +266,23 @@ export default function AdminLayout() {
         <header className="admin-topbar">
           <div className="admin-topbar-left">
             <button
-              className="admin-menu-button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu size={24} />
-            </button>
+  type="button"
+  className="admin-menu-button"
+  onClick={() =>
+    setSidebarOpen((previous) => !previous)
+  }
+  aria-label={
+    sidebarOpen
+      ? "Close administrator menu"
+      : "Open administrator menu"
+  }
+  aria-expanded={sidebarOpen}
+  aria-controls="mp-admin-sidebar"
+>
+  {sidebarOpen
+    ? <X size={24} />
+    : <Menu size={24} />}
+</button>
 
             <div>
               <span>Administration</span>
@@ -291,7 +341,13 @@ export default function AdminLayout() {
           duration: 0.2,
         }}
       >
-        <Outlet />
+        <Suspense
+  fallback={
+    <PageLoader message="Loading administration..." />
+  }
+>
+  <Outlet />
+</Suspense>
       </motion.main>
     </AnimatePresence>
 

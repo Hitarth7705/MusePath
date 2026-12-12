@@ -1,0 +1,90 @@
+
+.mp-optimized-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f3effb;
+}
+
+.mp-optimized-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s ease;
+}
+
+.mp-image-loading {
+  opacity: 0;
+}
+
+.mp-image-loaded {
+  opacity: 1;
+}
+
+.mp-image-placeholder {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    #ede9f5 25%,
+    #faf8ff 50%,
+    #ede9f5 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: mpImageShimmer 1.6s linear infinite;
+}
+
+.mp-image-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #8b5cf6;
+
+  background: radial-gradient(
+    circle at 50% 30%,
+    #faf8ff,
+    #ede9fe
+  );
+}
+
+.mp-image-fallback span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+@keyframes mpImageShimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-optimized-image > img {
+    transition: none;
+  }
+
+  .mp-image-placeholder {
+    animation: none;
+  }
+}

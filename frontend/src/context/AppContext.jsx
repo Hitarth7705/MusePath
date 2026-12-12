@@ -8,7 +8,7 @@ import React, {
 import axios from "axios";
 
 // ========================================
-// API Configuration
+// Optimized API Configuration
 // ========================================
 
 const apiURL = (
@@ -20,35 +20,61 @@ export const api = axios.create({
   baseURL: apiURL.endsWith("/api")
     ? apiURL
     : `${apiURL}/api`,
-});
 
-console.log("MusePath API URL:", api.defaults.baseURL);
+  timeout: 20000,
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("musepath_token");
-
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  return config;
+  headers: {
+    Accept: "application/json",
+  },
 });
 
 // ========================================
 // Attach JWT Token
 // ========================================
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem(
-    "musepath_token"
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem(
+      "musepath_token"
+    );
+
+    if (token) {
+      config.headers.Authorization =
+        `Bearer ${token}`;
+    }
+
+    return config;
+  },
+
+  (error) => Promise.reject(error)
+);
+
+if (import.meta.env.DEV) {
+  console.log(
+    "MusePath API URL:",
+    api.defaults.baseURL
   );
+}
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+
+// ========================================
+// API Error Debugging
+// ========================================
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error("MusePath API Error:", {
+      message: error.message,
+      code: error.code,
+      url: error.config?.url,
+      baseURL: error.config?.baseURL,
+      status: error.response?.status,
+    });
+
+    return Promise.reject(error);
   }
-
-  return config;
-});
+);
 
 // ========================================
 // Application Context

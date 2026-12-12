@@ -40,8 +40,34 @@ const exhibitSchema = new Schema(
 
     story: String,
 
-    audioText: String,
+    audioText: {
+  type: String,
+  default: "",
+  trim: true,
+  maxlength: 20000,
+},
 
+audio: {
+  type: String,
+  default: "",
+  trim: true,
+  validate: {
+    validator(value) {
+      if (!value) return true;
+
+      try {
+        const url = new URL(value);
+
+        return ["http:", "https:"].includes(
+          url.protocol
+        );
+      } catch {
+        return false;
+      }
+    },
+    message: "Please enter a valid audio URL",
+  },
+},
     highlights: [String],
 
     featured: {
@@ -53,7 +79,11 @@ const exhibitSchema = new Schema(
     timestamps: true,
   }
 );
-
+exhibitSchema.index({
+  category: 1,
+  featured: -1,
+  title: 1,
+});
 export const Exhibit = model("Exhibit", exhibitSchema);
 
 // ========================================
@@ -115,7 +145,10 @@ const userSchema = new Schema(
     timestamps: true,
   }
 );
-
+userSchema.index({
+  role: 1,
+  createdAt: -1,
+});
 export const User = model("User", userSchema);
 
 // ========================================
@@ -157,5 +190,8 @@ const feedbackSchema = new Schema(
     timestamps: true,
   }
 );
-
+feedbackSchema.index({
+  exhibit: 1,
+  createdAt: -1,
+});
 export const Feedback = model("Feedback", feedbackSchema);

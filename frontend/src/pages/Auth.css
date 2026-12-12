@@ -1,0 +1,964 @@
+/* ========================================
+   MusePath Authentication Page
+======================================== */
+
+.mp-auth-page {
+  --auth-primary: #7c3aed;
+  --auth-dark: #211632;
+  --auth-muted: #756b85;
+  --auth-border: #e9e2f3;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: #fcfaff;
+}
+
+.mp-auth-page *,
+.mp-auth-page *::before,
+.mp-auth-page *::after {
+  box-sizing: border-box;
+}
+
+.mp-auth-page a {
+  text-decoration: none;
+}
+
+.mp-auth-page input,
+.mp-auth-page button {
+  font-family: inherit;
+}
+
+/* ========================================
+   Museum Background
+======================================== */
+
+.mp-auth-image {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 100vh;
+  align-self: start;
+
+  padding: 45px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(25, 12, 44, 0.88),
+      rgba(67, 28, 110, 0.72),
+      rgba(91, 33, 182, 0.78)
+    ),
+    url("/images/museum-auth.jpg");
+
+  background-position: center;
+  background-size: cover;
+
+  color: white;
+  overflow: hidden;
+}
+
+.mp-auth-image-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 680px;
+
+  margin: auto;
+}
+
+/* ========================================
+   Floating Background Animation
+======================================== */
+
+.mp-auth-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+
+  filter: blur(65px);
+  opacity: 0.35;
+
+  animation: mp-auth-float 9s infinite ease-in-out;
+}
+
+.mp-auth-orb.orb-one {
+  width: 260px;
+  height: 260px;
+  background: #8b5cf6;
+  top: -80px;
+  right: -60px;
+}
+
+.mp-auth-orb.orb-two {
+  width: 250px;
+  height: 250px;
+  background: #c084fc;
+  bottom: -70px;
+  left: -70px;
+
+  animation-delay: -3s;
+}
+
+.mp-auth-orb.orb-three {
+  width: 160px;
+  height: 160px;
+  background: #a78bfa;
+  top: 45%;
+  right: 10%;
+
+  animation-delay: -5s;
+}
+
+@keyframes mp-auth-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(25px, -35px);
+  }
+}
+
+/* ========================================
+   Brand
+======================================== */
+
+.mp-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: white;
+}
+
+.mp-auth-brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 53px;
+  height: 53px;
+
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.mp-auth-brand strong {
+  display: block;
+  color: white;
+  font-size: 27px;
+  letter-spacing: -0.7px;
+}
+
+.mp-auth-brand span {
+  display: block;
+  color: #ddd6fe;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+/* ========================================
+   Image Heading
+======================================== */
+
+.mp-auth-image-heading {
+  margin: 65px 0 35px;
+}
+
+.mp-auth-image-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: #ede9fe;
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.mp-auth-image-heading h2 {
+  font-size: clamp(40px, 4.6vw, 70px);
+  line-height: 1.12;
+  color: white;
+  margin: 25px 0;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.mp-auth-image-heading h2 em {
+  color: #c4b5fd;
+}
+
+.mp-auth-image-heading > p {
+  max-width: 500px;
+  color: #ede9fe;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Feature Cards
+======================================== */
+
+.mp-auth-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mp-auth-feature {
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  border-radius: 17px;
+  backdrop-filter: blur(14px);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mp-auth-feature:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.mp-auth-feature-icon {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  background: rgba(196, 181, 253, 0.2);
+  color: #ddd6fe;
+
+  border-radius: 12px;
+  margin-bottom: 13px;
+}
+
+.mp-auth-feature h3 {
+  font-size: 14px;
+  color: white;
+  margin: 0 0 8px;
+}
+
+.mp-auth-feature p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #ddd6fe;
+  margin: 0;
+}
+
+/* ========================================
+   Bottom Quote
+======================================== */
+
+.mp-auth-quote {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding-top: 25px;
+  margin-top: 30px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mp-auth-quote > svg {
+  color: #c4b5fd;
+  flex-shrink: 0;
+}
+
+.mp-auth-quote strong {
+  color: white;
+  font-size: 13px;
+}
+
+.mp-auth-quote p {
+  color: #ddd6fe;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}
+
+/* ========================================
+   Right Form Section
+======================================== */
+
+.mp-auth-form-section {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 100vh;
+
+  padding: 30px 45px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      #f3e8ff,
+      transparent 40%
+    ),
+    #fcfaff;
+}
+
+.mp-auth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.mp-auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--auth-muted);
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.mp-auth-back:hover {
+  color: var(--auth-primary);
+}
+
+.mp-auth-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--auth-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ========================================
+   Form Container
+======================================== */
+
+.mp-auth-form-container {
+  width: 100%;
+  max-width: 460px;
+
+  margin: auto;
+  padding: 40px 0;
+}
+
+/* ========================================
+   Login / Registration Tabs
+======================================== */
+
+.mp-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  padding: 5px;
+  margin-bottom: 30px;
+
+  background: #eee8f8;
+  border: 1px solid #e5dcf3;
+  border-radius: 13px;
+}
+
+.mp-auth-tabs a {
+  padding: 12px 10px;
+
+  text-align: center;
+  color: var(--auth-muted);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  border-radius: 9px;
+
+  transition: all 0.25s ease;
+}
+
+.mp-auth-tabs a.active {
+  background: white;
+  color: var(--auth-primary);
+
+  box-shadow: 0 3px 10px rgba(33, 22, 50, 0.08);
+}
+
+.mp-auth-tabs a:hover {
+  color: var(--auth-primary);
+}
+
+/* ========================================
+   Welcome Section
+======================================== */
+
+.mp-auth-welcome {
+  margin-bottom: 30px;
+}
+
+.mp-auth-welcome-icon {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  background: linear-gradient(
+    135deg,
+    #f3e8ff,
+    #ddd6fe
+  );
+
+  color: var(--auth-primary);
+  border-radius: 18px;
+
+  margin-bottom: 20px;
+}
+
+.mp-auth-welcome > span {
+  display: block;
+
+  color: var(--auth-primary);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.mp-auth-welcome h1 {
+  font-size: clamp(34px, 4vw, 47px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+
+  color: var(--auth-dark);
+
+  margin: 13px 0;
+}
+
+.mp-auth-welcome h1 em {
+  color: var(--auth-primary);
+}
+
+.mp-auth-welcome p {
+  color: var(--auth-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ========================================
+   Form Fields
+======================================== */
+
+.mp-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mp-auth-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mp-auth-field-group label {
+  color: #62556f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.mp-auth-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+  padding: 0 15px;
+
+  background: white;
+  border: 1px solid var(--auth-border);
+  border-radius: 12px;
+
+  transition: all 0.25s ease;
+}
+
+.mp-auth-input > svg {
+  color: #a78bfa;
+  flex-shrink: 0;
+}
+
+.mp-auth-input:hover {
+  border-color: #c4b5fd;
+}
+
+.mp-auth-input:focus-within {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px #f3e8ff;
+}
+
+.mp-auth-input input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 15px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--auth-dark);
+  font-size: 14px;
+}
+
+.mp-auth-input input::placeholder {
+  color: #a69bb6;
+}
+
+.mp-auth-input input:disabled {
+  opacity: 0.65;
+}
+
+.mp-auth-eye {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  padding: 5px;
+
+  background: transparent;
+  border: none;
+
+  color: #9183a3;
+  cursor: pointer;
+}
+
+.mp-auth-eye:hover {
+  color: var(--auth-primary);
+}
+
+/* ========================================
+   Password Strength Indicator
+======================================== */
+
+.mp-auth-strength {
+  overflow: hidden;
+}
+
+.mp-auth-strength-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 9px;
+
+  font-size: 11px;
+  color: var(--auth-muted);
+}
+
+.mp-auth-strength-heading strong {
+  font-size: 11px;
+}
+
+.mp-auth-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.mp-auth-strength-bars span {
+  height: 5px;
+  border-radius: 10px;
+  background: #e9e2f3;
+}
+
+.mp-auth-password-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+
+  padding-top: 15px;
+}
+
+.mp-auth-password-rules > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #9183a3;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.mp-auth-password-rules > div.valid {
+  color: #15803d;
+}
+
+.mp-auth-password-rules svg {
+  flex-shrink: 0;
+}
+
+.mp-auth-rule-circle {
+  width: 12px;
+  height: 12px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #c4b5d4;
+  border-radius: 50%;
+}
+
+/* ========================================
+   Password Confirmation
+======================================== */
+
+.mp-auth-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.mp-auth-match.success {
+  color: #15803d;
+}
+
+.mp-auth-match.invalid {
+  color: #dc2626;
+}
+
+/* ========================================
+   Error Messages
+======================================== */
+
+.mp-auth-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 15px;
+
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+
+  color: #b91c1c;
+}
+
+.mp-auth-error > svg {
+  flex-shrink: 0;
+}
+
+.mp-auth-error strong {
+  font-size: 12px;
+}
+
+.mp-auth-error p {
+  margin: 5px 0 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Submit Button
+======================================== */
+
+.mp-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 15px 20px;
+  margin-top: 3px;
+
+  background: linear-gradient(
+    120deg,
+    #7c3aed,
+    #6d28d9
+  );
+
+  color: white;
+  border: none;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, 0.18);
+
+  transition: box-shadow 0.25s ease;
+}
+
+.mp-auth-submit:hover:not(:disabled) {
+  box-shadow:
+    0 12px 28px rgba(124, 58, 237, 0.3);
+}
+
+.mp-auth-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.mp-auth-spinner {
+  animation: mp-auth-spin 0.8s linear infinite;
+}
+
+@keyframes mp-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   Switch Authentication Mode
+======================================== */
+
+.mp-auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 25px;
+
+  color: var(--auth-muted);
+  font-size: 13px;
+}
+
+.mp-auth-switch a {
+  color: var(--auth-primary);
+  font-weight: 700;
+}
+
+.mp-auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   Authentication Information
+======================================== */
+
+.mp-auth-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 18px;
+  margin-top: 28px;
+
+  background: #f5f3ff;
+  border: 1px solid #e9e2f3;
+  border-radius: 13px;
+}
+
+.mp-auth-info > svg {
+  color: var(--auth-primary);
+  flex-shrink: 0;
+}
+
+.mp-auth-info strong {
+  color: var(--auth-dark);
+  font-size: 12px;
+}
+
+.mp-auth-info p {
+  color: var(--auth-muted);
+
+  font-size: 11px;
+  line-height: 1.8;
+
+  margin: 6px 0 0;
+}
+
+/* ========================================
+   Footer
+======================================== */
+
+.mp-auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding-top: 15px;
+
+  color: #9183a3;
+  font-size: 11px;
+}
+
+.mp-auth-footer svg {
+  color: var(--auth-primary);
+}
+
+/* ========================================
+   Keyboard Accessibility
+======================================== */
+
+.mp-auth-page button:focus-visible,
+.mp-auth-page a:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 1200px) {
+  .mp-auth-image {
+    padding: 35px;
+  }
+
+  .mp-auth-form-section {
+    padding: 25px 35px;
+  }
+
+  .mp-auth-image-heading {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 950px) {
+  .mp-auth-page {
+    grid-template-columns: 0.85fr 1fr;
+  }
+
+  .mp-auth-image {
+    padding: 25px;
+  }
+
+  .mp-auth-image-heading h2 {
+    font-size: 42px;
+  }
+
+  .mp-auth-features {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-auth-feature {
+    padding: 14px;
+  }
+
+  .mp-auth-feature-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mp-auth-image-tag {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mp-auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-auth-image {
+    position: relative;
+    min-height: auto;
+    padding: 30px;
+  }
+
+  .mp-auth-image-heading {
+    margin: 35px 0 25px;
+  }
+
+  .mp-auth-image-heading h2 {
+    font-size: 42px;
+  }
+
+  .mp-auth-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-auth-quote {
+    display: none;
+  }
+
+  .mp-auth-form-section {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .mp-auth-form-container {
+    padding: 35px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .mp-auth-image {
+    padding: 23px;
+  }
+
+  .mp-auth-image-heading h2 {
+    font-size: 35px;
+  }
+
+  .mp-auth-form-section {
+    padding: 20px;
+  }
+
+  .mp-auth-feature {
+    padding: 12px;
+  }
+
+  .mp-auth-feature h3 {
+    font-size: 12px;
+  }
+
+  .mp-auth-feature p {
+    font-size: 10px;
+  }
+
+  .mp-auth-password-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-auth-welcome h1 {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-auth-orb {
+    animation: none;
+  }
+
+  .mp-auth-page * {
+    transition: none !important;
+  }
+}

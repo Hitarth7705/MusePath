@@ -1,0 +1,594 @@
+/* ========================================
+   MusePath - Extended Homepage
+======================================== */
+
+.mp-home-extra {
+  --mp-purple: #7c3aed;
+  --mp-dark: #211632;
+  --mp-muted: #756b85;
+  --mp-border: #e9e2f3;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.mp-extra-section {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+/* ========================================
+   Section Headings
+======================================== */
+
+.mp-section-heading {
+  max-width: 720px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.mp-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  background: #f3edff;
+  border: 1px solid #e9dfff;
+  border-radius: 30px;
+  color: var(--mp-purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.mp-section-heading h2 {
+  margin: 20px 0 15px;
+  color: var(--mp-dark);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.mp-section-heading p {
+  color: var(--mp-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Museum Collections
+======================================== */
+
+.mp-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mp-collection-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--mp-border);
+  border-radius: 22px;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mp-collection-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--collection-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.mp-collection-card:hover::before {
+  transform: scaleX(1);
+}
+
+.mp-collection-card:hover {
+  border-color: var(--collection-color);
+  box-shadow: 0 20px 45px rgba(90, 55, 140, 0.12);
+}
+
+.mp-collection-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: var(--collection-color);
+  background: color-mix(
+    in srgb,
+    var(--collection-color) 10%,
+    white
+  );
+  border-radius: 18px;
+  margin-bottom: 22px;
+  transition: transform 0.3s ease;
+}
+
+.mp-collection-card:hover .mp-collection-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.mp-collection-card h3,
+.mp-feature-card h3,
+.mp-recommended-card h3 {
+  font-size: 21px;
+  color: var(--mp-dark);
+  margin: 0 0 12px;
+}
+
+.mp-collection-card p,
+.mp-feature-card p,
+.mp-recommended-card p {
+  color: var(--mp-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.mp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mp-purple);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mp-text-link svg {
+  transition: transform 0.25s ease;
+}
+
+.mp-text-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   Museum Experience Banner
+======================================== */
+
+.mp-experience-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  gap: 35px;
+  padding: 65px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    #28133f,
+    #5824a0,
+    #8b5cf6
+  );
+  color: white;
+  box-shadow: 0 25px 60px rgba(83, 35, 156, 0.2);
+}
+
+.mp-experience-banner::before {
+  content: "";
+  position: absolute;
+  right: -100px;
+  top: -150px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mp-experience-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.mp-banner-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #e9d5ff;
+}
+
+.mp-experience-banner h2 {
+  color: white;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.25;
+  margin: 20px 0;
+}
+
+.mp-experience-banner p {
+  color: #eee5ff;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.mp-experience-decoration {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.mp-banner-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 24px;
+  background: white;
+  color: #6d28d9;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mp-banner-button:hover {
+  color: #6d28d9;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* ========================================
+   How MusePath Works
+======================================== */
+
+.mp-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mp-feature-card {
+  position: relative;
+  padding: 30px 24px;
+  border: 1px solid var(--mp-border);
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.mp-feature-card:hover {
+  box-shadow: 0 15px 35px rgba(124, 58, 237, 0.12);
+}
+
+.mp-step-number {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 46px;
+  font-weight: 800;
+  color: #f0e9fc;
+  pointer-events: none;
+}
+
+.mp-feature-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    #ede9fe,
+    #f5f3ff
+  );
+  color: var(--mp-purple);
+  margin-bottom: 24px;
+}
+
+/* ========================================
+   Recommended Tours
+======================================== */
+
+.mp-recommended-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.mp-recommended-card {
+  overflow: hidden;
+  border: 1px solid var(--mp-border);
+  border-radius: 24px;
+  background: white;
+  transition: box-shadow 0.3s ease;
+}
+
+.mp-recommended-card:hover {
+  box-shadow: 0 20px 40px rgba(83, 35, 156, 0.12);
+}
+
+.mp-tour-cover {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    #6d28d9,
+    #a78bfa
+  );
+  overflow: hidden;
+}
+
+.mp-recommended-card:nth-child(2) .mp-tour-cover {
+  background: linear-gradient(
+    135deg,
+    #9333ea,
+    #ec4899
+  );
+}
+
+.mp-recommended-card:nth-child(3) .mp-tour-cover {
+  background: linear-gradient(
+    135deg,
+    #312e81,
+    #6366f1
+  );
+}
+
+.mp-tour-cover svg {
+  transition: transform 0.5s ease;
+}
+
+.mp-recommended-card:hover .mp-tour-cover svg {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.mp-tour-content {
+  padding: 26px;
+}
+
+.mp-tour-category {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--mp-purple);
+  background: #f3edff;
+  padding: 7px 12px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.mp-tour-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mp-muted);
+  margin: 20px 0;
+  padding-top: 15px;
+  border-top: 1px solid #eee8f5;
+}
+
+/* ========================================
+   Museum Facts
+======================================== */
+
+.mp-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mp-fact-card {
+  text-align: center;
+  padding: 35px 25px;
+  border: 1px solid var(--mp-border);
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f7f2ff
+  );
+  border-radius: 24px;
+}
+
+.mp-fact-card strong {
+  display: block;
+  font-size: clamp(40px, 5vw, 60px);
+  color: var(--mp-purple);
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+}
+
+.mp-fact-card h3 {
+  color: var(--mp-dark);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.mp-fact-card p {
+  color: var(--mp-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   FAQ Accordion
+======================================== */
+
+.mp-faq-list {
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mp-faq-item {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--mp-border);
+  border-radius: 15px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mp-faq-item.active {
+  border-color: #b79aef;
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.08);
+}
+
+.mp-faq-item button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 23px 25px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mp-dark);
+  cursor: pointer;
+}
+
+.mp-faq-item button span {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--mp-purple);
+}
+
+.mp-faq-answer {
+  overflow: hidden;
+}
+
+.mp-faq-answer p {
+  padding: 0 25px 24px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--mp-muted);
+}
+
+/* ========================================
+   Final Call To Action
+======================================== */
+
+.mp-final-cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 65px 25px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    #4c1d95,
+    #7c3aed,
+    #9333ea
+  );
+  color: white;
+}
+
+.mp-final-cta > svg {
+  color: #e9d5ff;
+}
+
+.mp-final-cta h2 {
+  color: white;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 20px 0 15px;
+}
+
+.mp-final-cta p {
+  color: #ede9fe;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 1024px) {
+  .mp-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-experience-banner {
+    padding: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mp-extra-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .mp-collection-grid,
+  .mp-recommended-grid,
+  .mp-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-experience-decoration {
+    display: none;
+  }
+
+  .mp-experience-banner {
+    padding: 35px 25px;
+  }
+
+  .mp-section-heading {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .mp-collection-grid,
+  .mp-feature-grid,
+  .mp-recommended-grid,
+  .mp-facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-collection-card,
+  .mp-feature-card {
+    padding: 25px;
+  }
+
+  .mp-faq-item button {
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .mp-final-cta {
+    padding: 45px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-home-extra *,
+  .mp-home-extra *::before,
+  .mp-home-extra *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

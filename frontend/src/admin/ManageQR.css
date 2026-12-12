@@ -1,0 +1,1257 @@
+
+/* ========================================
+   MusePath QR Code Management
+======================================== */
+
+.mq-page {
+  --mq-purple: #7c3aed;
+  --mq-dark: #211632;
+  --mq-muted: #756b85;
+  --mq-border: #e9e2f3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 30px;
+}
+
+.mq-page *,
+.mq-page *::before,
+.mq-page *::after {
+  box-sizing: border-box;
+}
+
+.mq-page button,
+.mq-page input,
+.mq-page select {
+  font-family: inherit;
+}
+
+.mq-page button {
+  cursor: pointer;
+}
+
+.mq-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Heading
+======================================== */
+
+.mq-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.mq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #7c3aed;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mq-heading h1 {
+  color: var(--mq-dark);
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -1px;
+  margin: 10px 0 8px;
+}
+
+.mq-heading p {
+  color: var(--mq-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.mq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ========================================
+   Buttons
+======================================== */
+
+.mq-primary,
+.mq-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 43px;
+  padding: 11px 16px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+}
+
+.mq-primary {
+  color: white;
+  background: #7c3aed;
+  border: 1px solid #7c3aed;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, 0.14);
+}
+
+.mq-primary:hover:not(:disabled) {
+  background: #6d28d9;
+  transform: translateY(-2px);
+}
+
+.mq-secondary {
+  color: var(--mq-muted);
+  background: white;
+  border: 1px solid var(--mq-border);
+}
+
+.mq-secondary:hover:not(:disabled) {
+  color: #7c3aed;
+  background: #faf8ff;
+  border-color: #c4b5fd;
+}
+
+/* ========================================
+   Hero Banner
+======================================== */
+
+.mq-banner {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding: 34px;
+
+  background: linear-gradient(
+    120deg,
+    #3b176c,
+    #6d28d9,
+    #8b5cf6
+  );
+
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.mq-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.mq-banner-content span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #ede9fe;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+.mq-banner h2 {
+  color: white;
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -0.8px;
+  margin: 14px 0 10px;
+}
+
+.mq-banner p {
+  color: #ede9fe;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.mq-banner-art {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+
+  color: #ede9fe;
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.mq-banner-scan {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 20px;
+
+  height: 2px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 15px 3px rgba(255, 255, 255, 0.7);
+
+  animation: mq-scan 3s ease-in-out infinite;
+}
+
+.mq-banner::after {
+  content: "";
+
+  position: absolute;
+  top: -170px;
+  right: -120px;
+
+  width: 450px;
+  height: 450px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+@keyframes mq-scan {
+  0%, 100% {
+    top: 20px;
+    opacity: 0.4;
+  }
+
+  50% {
+    top: calc(100% - 20px);
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   Statistics
+======================================== */
+
+.mq-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.mq-stat {
+  padding: 22px;
+
+  background: white;
+  border: 1px solid var(--mq-border);
+  border-radius: 16px;
+
+  transition: box-shadow 0.3s ease;
+}
+
+.mq-stat:hover {
+  box-shadow:
+    0 12px 30px rgba(124, 58, 237, 0.08);
+}
+
+.mq-stat-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+}
+
+.mq-stat p {
+  color: var(--mq-muted);
+  font-size: 12px;
+  margin: 18px 0 8px;
+}
+
+.mq-stat h2 {
+  color: var(--mq-dark);
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+
+.mq-stat small {
+  color: #9183a3;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Generation Progress
+======================================== */
+
+.mq-progress-panel {
+  padding: 24px;
+
+  background: white;
+  border: 1px solid var(--mq-border);
+  border-radius: 16px;
+}
+
+.mq-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.mq-progress-header h3 {
+  color: var(--mq-dark);
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.mq-progress-header p {
+  color: var(--mq-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mq-progress-header strong {
+  color: #7c3aed;
+  font-size: 27px;
+}
+
+.mq-progress-track {
+  height: 11px;
+
+  background: #f3e8ff;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.mq-progress-track > div {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #a78bfa,
+    #7c3aed
+  );
+
+  border-radius: 30px;
+}
+
+/* ========================================
+   Main Panels
+======================================== */
+
+.mq-directory,
+.mq-guide,
+.mq-tips {
+  min-width: 0;
+  padding: 24px;
+
+  background: white;
+  border: 1px solid var(--mq-border);
+  border-radius: 18px;
+}
+
+.mq-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+.mq-section-heading h2 {
+  color: var(--mq-dark);
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.mq-section-heading p {
+  color: var(--mq-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.mq-count {
+  padding: 7px 13px;
+
+  color: #7c3aed;
+  background: #f3e8ff;
+
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+   Toolbar
+======================================== */
+
+.mq-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 25px;
+}
+
+.mq-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 200px;
+  padding: 0 12px;
+
+  color: #9183a3;
+  background: #faf8ff;
+
+  border: 1px solid var(--mq-border);
+  border-radius: 10px;
+}
+
+.mq-search input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+
+  color: var(--mq-dark);
+  background: transparent;
+
+  border: none;
+  outline: none;
+  font-size: 12px;
+}
+
+.mq-search:focus-within {
+  border-color: #a78bfa;
+}
+
+.mq-search button {
+  display: grid;
+  place-items: center;
+
+  color: #9183a3;
+  background: transparent;
+  border: none;
+}
+
+.mq-toolbar select {
+  min-height: 45px;
+  max-width: 220px;
+  padding: 10px 12px;
+
+  color: var(--mq-muted);
+  background: white;
+
+  border: 1px solid var(--mq-border);
+  border-radius: 10px;
+
+  font-size: 12px;
+}
+
+.mq-view-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+
+  background: #f5f3ff;
+  border: 1px solid var(--mq-border);
+  border-radius: 10px;
+}
+
+.mq-view-switch button {
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  color: #9183a3;
+  background: transparent;
+
+  border: none;
+  border-radius: 7px;
+}
+
+.mq-view-switch button.active {
+  color: #7c3aed;
+  background: white;
+
+  box-shadow:
+    0 2px 8px rgba(124, 58, 237, 0.1);
+}
+
+/* ========================================
+   QR Cards
+======================================== */
+
+.mq-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.mq-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  background: white;
+  border: 1px solid var(--mq-border);
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mq-card:hover {
+  border-color: #c4b5fd;
+
+  box-shadow:
+    0 12px 30px rgba(124, 58, 237, 0.09);
+}
+
+/* ========================================
+   QR Preview
+======================================== */
+
+.mq-preview {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 245px;
+  padding: 45px 20px 20px;
+
+  background: radial-gradient(
+    circle,
+    #ffffff,
+    #f5f3ff
+  );
+
+  border-bottom: 1px solid var(--mq-border);
+}
+
+.mq-preview img {
+  display: block;
+
+  width: 175px;
+  height: 175px;
+  max-width: 100%;
+
+  object-fit: contain;
+
+  padding: 8px;
+
+  background: white;
+  border: 1px solid #e9e2f3;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 25px rgba(124, 58, 237, 0.08);
+}
+
+.mq-status {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px 9px;
+
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.mq-status.generated {
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.mq-status.pending {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.mq-expand {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  color: #7c3aed;
+  background: white;
+
+  border: 1px solid var(--mq-border);
+  border-radius: 8px;
+}
+
+.mq-expand:hover {
+  background: #ede9fe;
+}
+
+.mq-placeholder {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  width: 175px;
+  height: 175px;
+
+  color: #a78bfa;
+  background: rgba(255, 255, 255, 0.65);
+
+  border: 2px dashed #ddd6fe;
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+.mq-placeholder span {
+  color: #9183a3;
+  font-size: 11px;
+}
+
+.mq-scan-line {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 20px;
+
+  height: 2px;
+
+  background: #7c3aed;
+
+  box-shadow:
+    0 0 10px rgba(124, 58, 237, 0.7);
+
+  animation: mq-scan 2s infinite;
+}
+
+/* ========================================
+   Card Information
+======================================== */
+
+.mq-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 20px;
+}
+
+.mq-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.mq-code-row span {
+  color: #7c3aed;
+  background: #f3e8ff;
+
+  padding: 6px 10px;
+
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.mq-code-row button {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  color: #7c3aed;
+  background: #faf8ff;
+
+  border: 1px solid var(--mq-border);
+  border-radius: 7px;
+}
+
+.mq-code-row button:hover {
+  background: #ede9fe;
+}
+
+.mq-card-body h3 {
+  color: var(--mq-dark);
+  font-size: 16px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  margin: 0 0 12px;
+}
+
+.mq-category,
+.mq-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--mq-muted);
+  font-size: 11px;
+  line-height: 1.6;
+
+  margin: 0 0 9px;
+}
+
+.mq-category svg,
+.mq-location svg {
+  flex-shrink: 0;
+  color: #a78bfa;
+}
+
+/* ========================================
+   Card Actions
+======================================== */
+
+.mq-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.mq-card-actions > button {
+  width: 100%;
+}
+
+.mq-extra-actions {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 7px;
+}
+
+.mq-extra-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 10px 5px;
+
+  color: #7c3aed;
+  background: #faf8ff;
+
+  border: 1px solid var(--mq-border);
+  border-radius: 9px;
+
+  font-size: 10px;
+
+  transition: all 0.25s ease;
+}
+
+.mq-extra-actions button:hover:not(:disabled) {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   List View
+======================================== */
+
+.mq-grid.mq-list {
+  grid-template-columns: 1fr;
+}
+
+.mq-list .mq-card {
+  flex-direction: row;
+}
+
+.mq-list .mq-preview {
+  width: 235px;
+  min-height: 225px;
+  flex-shrink: 0;
+
+  border-bottom: none;
+  border-right: 1px solid var(--mq-border);
+}
+
+.mq-list .mq-preview img,
+.mq-list .mq-placeholder {
+  width: 150px;
+  height: 150px;
+}
+
+.mq-list .mq-card-body {
+  justify-content: center;
+}
+
+.mq-list .mq-card-actions {
+  max-width: 350px;
+}
+
+/* ========================================
+   Instructions
+======================================== */
+
+.mq-guide-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.mq-guide-card {
+  position: relative;
+
+  padding: 23px 18px;
+
+  background: #faf8ff;
+  border: 1px solid var(--mq-border);
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+.mq-step-number {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+
+  color: #e9d5ff;
+  font-size: 37px;
+  font-weight: 800;
+}
+
+.mq-guide-icon {
+  display: grid;
+  place-items: center;
+
+  width: 50px;
+  height: 50px;
+
+  color: #7c3aed;
+  background: #ede9fe;
+
+  border-radius: 12px;
+}
+
+.mq-guide-card h3 {
+  color: var(--mq-dark);
+  font-size: 14px;
+  margin: 18px 0 9px;
+}
+
+.mq-guide-card p {
+  color: var(--mq-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ========================================
+   Best Practices
+======================================== */
+
+.mq-tip-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.mq-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: #faf8ff;
+  border: 1px solid var(--mq-border);
+  border-radius: 12px;
+}
+
+.mq-tip > div {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  color: #7c3aed;
+  background: #ede9fe;
+  border-radius: 10px;
+}
+
+.mq-tip h3 {
+  color: var(--mq-dark);
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.mq-tip p {
+  color: var(--mq-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ========================================
+   QR Modal
+======================================== */
+
+.mq-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(25, 14, 45, 0.55);
+  backdrop-filter: blur(7px);
+}
+
+.mq-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 510px;
+  max-height: 90vh;
+
+  padding: 32px;
+
+  background: white;
+  border-radius: 22px;
+
+  text-align: center;
+  overflow-y: auto;
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.2);
+}
+
+.mq-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  color: #756b85;
+  background: #f5f3ff;
+
+  border: none;
+  border-radius: 50%;
+}
+
+.mq-modal h2 {
+  color: var(--mq-dark);
+  font-size: 24px;
+  margin: 18px 0 10px;
+}
+
+.mq-modal p {
+  color: var(--mq-muted);
+  font-size: 13px;
+}
+
+.mq-modal-image {
+  display: block;
+
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+
+  margin: 22px auto;
+  padding: 12px;
+
+  background: white;
+  border: 1px solid var(--mq-border);
+  border-radius: 15px;
+}
+
+.mq-modal-code {
+  color: #7c3aed;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  margin-bottom: 15px;
+}
+
+.mq-url {
+  padding: 12px;
+
+  color: var(--mq-muted);
+  background: #faf8ff;
+
+  border: 1px solid var(--mq-border);
+  border-radius: 9px;
+
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.mq-modal-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+/* ========================================
+   Loading and Empty States
+======================================== */
+
+.mq-skeleton {
+  min-height: 420px;
+
+  background: linear-gradient(
+    90deg,
+    #eee8f5 25%,
+    #faf8ff 50%,
+    #eee8f5 75%
+  );
+
+  background-size: 200% 100%;
+  border-radius: 16px;
+
+  animation: mq-shimmer 1.5s infinite;
+}
+
+.mq-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 300px;
+  padding: 30px;
+
+  color: #a78bfa;
+  text-align: center;
+}
+
+.mq-empty h3 {
+  color: var(--mq-dark);
+  font-size: 18px;
+  margin: 0;
+}
+
+.mq-empty p {
+  color: var(--mq-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 10px;
+}
+
+.mq-spin {
+  animation: mq-spin 1s linear infinite;
+}
+
+@keyframes mq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mq-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ========================================
+   Accessibility
+======================================== */
+
+.mq-page button:focus-visible,
+.mq-page input:focus-visible,
+.mq-page select:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Responsive Layout
+======================================== */
+
+@media (max-width: 1200px) {
+  .mq-stats,
+  .mq-grid,
+  .mq-guide-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .mq-page {
+    gap: 18px;
+  }
+
+  .mq-banner {
+    padding: 25px;
+  }
+
+  .mq-banner-art {
+    display: none;
+  }
+
+  .mq-directory,
+  .mq-guide,
+  .mq-tips {
+    padding: 18px;
+  }
+
+  .mq-search {
+    flex-basis: 100%;
+  }
+
+  .mq-toolbar select {
+    flex: 1;
+    min-width: 120px;
+    max-width: 100%;
+  }
+
+  .mq-tip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .mq-grid,
+  .mq-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mq-stats {
+    gap: 12px;
+  }
+
+  .mq-stat {
+    padding: 15px;
+  }
+
+  .mq-stat h2 {
+    font-size: 26px;
+  }
+
+  .mq-list .mq-card {
+    flex-direction: column;
+  }
+
+  .mq-list .mq-preview {
+    width: 100%;
+
+    border-right: none;
+    border-bottom: 1px solid var(--mq-border);
+  }
+
+  .mq-list .mq-card-actions {
+    max-width: none;
+  }
+
+  .mq-actions {
+    width: 100%;
+  }
+
+  .mq-actions button {
+    flex: 1;
+  }
+
+  .mq-modal {
+    padding: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-page *,
+  .mq-page *::before,
+  .mq-page *::after {
+    transition: none !important;
+  }
+
+  .mq-banner-scan,
+  .mq-scan-line,
+  .mq-spin,
+  .mq-skeleton {
+    animation: none;
+  }
+}

@@ -1,10 +1,11 @@
+import dns from "node:dns";
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import morgan from "morgan";
 import http from "node:http";
-
+import { Exhibit, User, Feedback } from "./models/index.js";
 // ========================================
 // Import Routes
 // ========================================
@@ -15,6 +16,15 @@ import visitorRoutes from "./routes/visitor.js";
 import adminRoutes from "./routes/adminRoutes.js";
 
 // ========================================
+// MongoDB Atlas DNS Configuration
+// ========================================
+
+dns.setServers([
+  "8.8.8.8",
+  "1.1.1.1",
+]);
+
+// ========================================
 // Initialize Express
 // ========================================
 
@@ -22,21 +32,61 @@ const app = express();
 
 const PORT = Number(process.env.PORT || 5001);
 
-const HOST = "127.0.0.1";
-
+//const HOST = "127.0.0.1";
+const HOST = process.env.HOST || "0.0.0.0";
 // ========================================
 // Middleware
 // ========================================
 
+// ========================================
+// CORS Configuration
+// ========================================
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:5174",
+  "http://172.20.10.2:5173",
+  ...(process.env.CLIENT_URL || "")
+    .split(",")
+    .map((url) => url.trim())
+    .filter(Boolean),
+];
+
 app.use(
   cors({
-    origin:
-      process.env.CLIENT_URL
-        ?.split(",")
-        .map((url) => url.trim()) ||
-      "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      console.error("CORS blocked origin:", origin);
+
+      return callback(
+        new Error("Origin not allowed by CORS")
+      );
+    },
+
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+    ],
+
+    credentials: true,
   })
 );
+
+console.log("Allowed CORS origins:", allowedOrigins);
 
 app.use(express.json({ limit: "1mb" }));
 
@@ -169,9 +219,23 @@ async function startServer() {
     console.log(`Process ID: ${process.pid}`);
     console.log(`Configured port: ${PORT}`);
 
-    await mongoose.connect(process.env.MONGO_URI);
+await mongoose.connect(process.env.MONGO_URI);
 
-    console.log("MongoDB connected successfully");
+console.log("MongoDB connected successfully");
+
+// Ensure database indexes exist before starting the API.
+
+await Promise.all([
+  Exhibit.createIndexes(),
+  User.createIndexes(),
+  Feedback.createIndexes(),
+]);
+
+console.log("MongoDB indexes initialized successfully");
+
+console.log(
+  `Connected database: ${mongoose.connection.name}`
+);
 
     server.listen(PORT, HOST, () => {
       console.log("\n================================");

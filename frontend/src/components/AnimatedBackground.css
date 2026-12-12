@@ -730,3 +730,64 @@
     animation: none !important;
   }
 }
+
+/* ========================================
+   Background Performance Optimization
+======================================== */
+
+.mp-animated-background {
+  pointer-events: none;
+  contain: layout paint style;
+}
+
+/* Reduce unnecessary mobile rendering. */
+
+@media (max-width: 768px) {
+  .mp-animated-background
+  .mp-bg-particle:nth-of-type(n + 13) {
+    display: none;
+  }
+
+  .mp-animated-background
+  .mp-orbit-three {
+    display: none;
+  }
+
+  .mp-animated-background
+  .mp-blob-four {
+    display: none;
+  }
+
+  .mp-animated-background
+  .mp-shape-three,
+
+  .mp-animated-background
+  .mp-shape-four {
+    display: none;
+  }
+
+  .mp-animated-background
+  .mp-bg-waves {
+    opacity: 0.4;
+  }
+}
+
+/* Accessibility and battery efficiency. */
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-animated-background,
+  .mp-animated-background * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Pause ambient animations in inactive tabs. */
+
+html.mp-tab-hidden
+.mp-animated-background,
+
+html.mp-tab-hidden
+.mp-animated-background * {
+  animation-play-state: paused !important;
+}

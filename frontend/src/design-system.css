@@ -1,0 +1,914 @@
+
+/* =========================================
+   MUSEPATH — UNIFIED DESIGN SYSTEM
+   Phase 18: UI Polishing
+========================================= */
+
+:root {
+  /* Brand Colors */
+
+  --mp-brand: #7c3aed;
+  --mp-brand-hover: #6d28d9;
+  --mp-brand-dark: #4c1d95;
+  --mp-brand-light: #ede9fe;
+  --mp-brand-soft: #faf8ff;
+
+  /* Neutral Colors */
+
+  --mp-heading: #211632;
+  --mp-body: #40354f;
+  --mp-description: #756b85;
+  --mp-surface: #ffffff;
+  --mp-canvas: #f8f7fc;
+  --mp-line: #e9e2f3;
+
+  /* Status Colors */
+
+  --mp-success: #059669;
+  --mp-success-light: #ecfdf5;
+
+  --mp-danger: #dc2626;
+  --mp-danger-light: #fef2f2;
+
+  --mp-warning: #d97706;
+  --mp-warning-light: #fffbeb;
+
+  --mp-info: #2563eb;
+  --mp-info-light: #eff6ff;
+
+  /* Typography */
+
+  --mp-font: "Inter", "Segoe UI", sans-serif;
+
+  --mp-font-display:
+    "Playfair Display", Georgia, serif;
+
+  /* Spacing System */
+
+  --mp-space-1: 4px;
+  --mp-space-2: 8px;
+  --mp-space-3: 12px;
+  --mp-space-4: 16px;
+  --mp-space-5: 20px;
+  --mp-space-6: 24px;
+  --mp-space-8: 32px;
+  --mp-space-10: 40px;
+  --mp-space-12: 48px;
+
+  /* Border Radius */
+
+  --mp-radius-sm: 8px;
+  --mp-radius-md: 12px;
+  --mp-radius-lg: 16px;
+  --mp-radius-xl: 20px;
+  --mp-radius-full: 999px;
+
+  /* Shadows */
+
+  --mp-shadow-sm:
+    0 2px 8px rgba(33, 22, 50, 0.04);
+
+  --mp-shadow-md:
+    0 8px 24px rgba(33, 22, 50, 0.07);
+
+  --mp-shadow-lg:
+    0 16px 40px rgba(33, 22, 50, 0.10);
+
+  --mp-shadow-purple:
+    0 10px 30px rgba(124, 58, 237, 0.15);
+
+  /* Motion */
+
+  --mp-transition-fast: 150ms;
+  --mp-transition-normal: 250ms;
+  --mp-transition-slow: 400ms;
+
+  --mp-easing:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Existing Theme Compatibility */
+
+  --modern-primary: var(--mp-brand);
+  --modern-bg: var(--mp-canvas);
+  --modern-text: var(--mp-heading);
+  --modern-muted: var(--mp-description);
+  --modern-border: var(--mp-line);
+
+  --muse-gold: var(--mp-brand);
+  --muse-ivory: var(--mp-canvas);
+  --muse-border: var(--mp-line);
+
+  --mp-primary: var(--mp-brand);
+  --mp-text: var(--mp-heading);
+  --mp-muted: var(--mp-description);
+  --mp-border: var(--mp-line);
+}
+
+/* =========================================
+   Global Foundation
+========================================= */
+
+html {
+  scroll-padding-top: 100px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+
+  background: var(--mp-canvas);
+  color: var(--mp-body);
+
+  font-family: var(--mp-font);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================
+   Typography
+========================================= */
+
+.page-head h1,
+.mp-page-heading h1 {
+  color: var(--mp-heading);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.page-head p,
+.mp-page-heading p {
+  color: var(--mp-description);
+  line-height: 1.8;
+}
+
+.admin-shell {
+  font-family: var(--mp-font);
+}
+
+.admin-content h1,
+.admin-content h2,
+.admin-content h3 {
+  font-family: var(--mp-font);
+}
+
+.admin-content h1 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.admin-content h2 {
+  font-weight: 650;
+}
+
+.hero h1,
+.intro h2,
+.section-heading h2,
+.cta-inner h2 {
+  font-family: var(--mp-font-display);
+}
+
+.hero h1,
+.cta-inner h2,
+.exhibit-banner-content h1 {
+  color: #ffffff;
+}
+
+/* =========================================
+   Text Selection
+========================================= */
+
+::selection {
+  background: #ddd6fe;
+  color: #4c1d95;
+}
+
+/* =========================================
+   Scrollbar
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3eff9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mp-brand);
+}
+
+/* =========================================
+   Keyboard Accessibility
+========================================= */
+
+:where(
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [tabindex]
+):focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+.mp-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10001;
+
+  padding: 12px 20px;
+
+  color: white;
+  background: var(--mp-brand);
+
+  border-radius: var(--mp-radius-md);
+
+  transform: translateY(-150%);
+}
+
+.mp-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* =========================================
+   Common Buttons
+========================================= */
+
+.btn,
+.mp-primary,
+.mp-secondary,
+.nav-signin {
+  border-radius: var(--mp-radius-md);
+
+  font-weight: 600;
+
+  transition:
+    background var(--mp-transition-normal),
+    color var(--mp-transition-normal),
+    border-color var(--mp-transition-normal),
+    box-shadow var(--mp-transition-normal),
+    transform var(--mp-transition-normal);
+}
+
+.mp-primary,
+.btn-dark {
+  color: white;
+  background: var(--mp-brand);
+  border-color: transparent;
+}
+
+.mp-primary:hover:not(:disabled),
+.btn-dark:hover:not(:disabled) {
+  color: white;
+  background: var(--mp-brand-hover);
+  box-shadow: var(--mp-shadow-purple);
+}
+
+.mp-secondary,
+.btn-secondary {
+  color: var(--mp-brand-hover);
+  background: var(--mp-brand-light);
+  border: 1px solid #ddd6fe;
+}
+
+.mp-secondary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  color: var(--mp-brand-dark);
+  background: #ddd6fe;
+}
+
+.mp-primary:disabled,
+.mp-secondary:disabled,
+.btn:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* =========================================
+   Common Form Fields
+========================================= */
+
+.field,
+.mp-form-field input:not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="file"]
+),
+.mp-form-field textarea,
+.mp-form-field select {
+  color: var(--mp-heading);
+  background: var(--mp-brand-soft);
+
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius-md);
+
+  transition:
+    background var(--mp-transition-normal),
+    border-color var(--mp-transition-normal),
+    box-shadow var(--mp-transition-normal);
+}
+
+.field:focus,
+.mp-form-field input:focus,
+.mp-form-field textarea:focus,
+.mp-form-field select:focus {
+  background: white;
+  border-color: #a78bfa;
+
+  box-shadow:
+    0 0 0 4px rgba(124, 58, 237, 0.08);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #91869f;
+  opacity: 1;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--mp-brand);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* =========================================
+   Visitor Navigation
+========================================= */
+
+.header {
+  background: rgba(255, 255, 255, 0.94);
+
+  border-bottom: 1px solid var(--mp-line);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow: var(--mp-shadow-sm);
+}
+
+.header .navlinks a {
+  color: var(--mp-description);
+  font-weight: 600;
+}
+
+.header .navlinks a:hover,
+.header .navlinks a.active {
+  color: var(--mp-brand);
+}
+
+.header .brand-icon {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #9333ea
+  );
+
+  color: white;
+}
+
+.header .icon-button,
+.header .mobile-menu {
+  width: 40px;
+  height: 40px;
+
+  border-radius: var(--mp-radius-md);
+
+  color: var(--mp-brand);
+}
+
+.header .icon-button:hover,
+.header .mobile-menu:hover {
+  background: var(--mp-brand-light);
+}
+
+.header .hello {
+  color: var(--mp-description);
+  font-weight: 500;
+}
+
+/* =========================================
+   Visitor Cards
+========================================= */
+
+.exhibit-card,
+.saved-tour,
+.aside-box,
+.tour-builder,
+.tour-side,
+.scanner-card,
+.code-card {
+  border-radius: var(--mp-radius-lg);
+  border-color: var(--mp-line);
+}
+
+.exhibit-card,
+.saved-tour,
+.aside-box {
+  box-shadow: var(--mp-shadow-sm);
+}
+
+.exhibit-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: var(--mp-shadow-purple);
+}
+
+.card-image {
+  background: var(--mp-brand-light);
+}
+
+.card-body {
+  background: white;
+}
+
+.card-body h3 {
+  color: var(--mp-heading);
+}
+
+.card-body > p {
+  color: var(--mp-description);
+}
+
+.card-actions {
+  border-color: var(--mp-line);
+}
+
+/* =========================================
+   Home Feature Cards
+========================================= */
+
+.feature-grid {
+  gap: 24px;
+  border-top: none;
+}
+
+.feature,
+.feature + .feature {
+  padding: 28px;
+
+  background: white;
+
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius-xl);
+}
+
+.feature:hover {
+  border-color: #c4b5fd;
+  box-shadow: var(--mp-shadow-md);
+}
+
+/* =========================================
+   Admin Layout
+========================================= */
+
+.admin-shell {
+  --mp-primary: var(--mp-brand);
+  --mp-dark: var(--mp-heading);
+  --mp-background: var(--mp-canvas);
+  --mp-text: var(--mp-heading);
+  --mp-muted: var(--mp-description);
+  --mp-border: var(--mp-line);
+
+  background: var(--mp-canvas);
+}
+
+.admin-main,
+.admin-content,
+.mp-admin-foreground {
+  min-width: 0;
+}
+
+.admin-topbar {
+  background: rgba(255, 255, 255, 0.96);
+
+  border-bottom: 1px solid var(--mp-line);
+
+  box-shadow: var(--mp-shadow-sm);
+}
+
+.admin-topbar h2 {
+  color: var(--mp-heading);
+}
+
+.admin-topbar-profile strong {
+  color: var(--mp-heading);
+}
+
+.admin-sidebar {
+  background: linear-gradient(
+    180deg,
+    #211632,
+    #2e1b46
+  );
+}
+
+.admin-brand h2 {
+  color: white;
+}
+
+.admin-nav-link {
+  border-radius: var(--mp-radius-md);
+
+  transition:
+    background var(--mp-transition-normal),
+    color var(--mp-transition-normal),
+    box-shadow var(--mp-transition-normal);
+}
+
+.admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.admin-nav-link.active {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #6d28d9
+  );
+
+  color: white;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, 0.2);
+}
+
+.admin-avatar {
+  background: var(--mp-brand-light);
+  color: var(--mp-brand-hover);
+}
+
+.admin-nav-link:focus-visible,
+.admin-logout:focus-visible {
+  outline-color: #ddd6fe;
+  outline-offset: -3px;
+}
+
+/* =========================================
+   Common Admin Panels
+========================================= */
+
+.mp-panel,
+.mp-stat-card,
+.mp-resource-card {
+  background: var(--mp-surface);
+
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius-lg);
+
+  box-shadow: var(--mp-shadow-sm);
+}
+
+.mp-stat-card,
+.mp-resource-card {
+  transition:
+    box-shadow var(--mp-transition-normal),
+    border-color var(--mp-transition-normal);
+}
+
+.mp-stat-card:hover,
+.mp-resource-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: var(--mp-shadow-md);
+}
+
+.mp-stat-icon {
+  color: var(--mp-brand);
+  background: var(--mp-brand-light);
+}
+
+/* =========================================
+   Admin Tables
+========================================= */
+
+.mp-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.mp-table th {
+  background: #f7f4fc;
+  color: var(--mp-description);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mp-table td {
+  color: var(--mp-body);
+  border-bottom-color: var(--mp-line);
+}
+
+.mp-table tbody tr:hover {
+  background: var(--mp-brand-soft);
+}
+
+.mp-edit {
+  color: var(--mp-brand-hover);
+  background: var(--mp-brand-light);
+}
+
+.mp-delete {
+  color: var(--mp-danger);
+  background: var(--mp-danger-light);
+}
+
+/* =========================================
+   Modal Styling
+========================================= */
+
+.mp-modal-overlay {
+  background: rgba(33, 22, 50, 0.55);
+}
+
+.mp-modal {
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius-xl);
+
+  box-shadow:
+    0 24px 80px rgba(33, 22, 50, 0.2);
+}
+
+/* =========================================
+   Loading Skeleton
+========================================= */
+
+.mp-skeleton {
+  background: linear-gradient(
+    90deg,
+    #eee9f5 25%,
+    #faf8ff 50%,
+    #eee9f5 75%
+  );
+
+  background-size: 200% 100%;
+  border-radius: var(--mp-radius-lg);
+}
+
+/* =========================================
+   Notifications
+========================================= */
+
+.toast {
+  background: var(--mp-heading);
+  color: white;
+
+  border: 1px solid #4c3665;
+  border-radius: var(--mp-radius-md);
+
+  box-shadow: var(--mp-shadow-lg);
+
+  max-width: calc(100vw - 32px);
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Footer
+========================================= */
+
+.footer {
+  background: linear-gradient(
+    145deg,
+    #171025,
+    #251638
+  );
+
+  color: #f5f3ff;
+}
+
+.footer .brand,
+.footer .brand span:not(.brand-icon) {
+  color: #ffffff;
+}
+
+.footer .brand i {
+  color: #c4b5fd;
+}
+
+.footer .brand-icon {
+  color: white;
+  background: var(--mp-brand);
+}
+
+.footer h2,
+.footer h3,
+.footer h4 {
+  color: #ffffff;
+}
+
+.footer-top p,
+.footer-bottom {
+  color: #c4b8d4;
+}
+
+.footer-links a {
+  color: #e9e2f3;
+
+  transition:
+    color var(--mp-transition-normal);
+}
+
+.footer-links a:hover {
+  color: #c4b5fd;
+}
+
+/* =========================================
+   Desktop Hover Optimization
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .mp-primary:hover:not(:disabled),
+  .btn-dark:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .exhibit-card:hover {
+    transform: translateY(-5px);
+  }
+
+}
+
+/* =========================================
+   Tablet
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .feature-grid {
+    gap: 16px;
+  }
+
+  .feature,
+  .feature + .feature {
+    padding: 22px;
+  }
+
+  .mp-panel {
+    padding: 20px;
+  }
+
+}
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 760px) {
+
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  .header .navlinks.open {
+    background: white;
+
+    border-bottom: 1px solid var(--mp-line);
+
+    box-shadow: var(--mp-shadow-md);
+
+    gap: 8px;
+  }
+
+  .header .navlinks a {
+    padding: 12px 15px;
+    border-radius: var(--mp-radius-md);
+  }
+
+  .header .navlinks a.active {
+    color: var(--mp-brand);
+    background: var(--mp-brand-light);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature,
+  .feature + .feature {
+    padding: 24px;
+  }
+
+  .mp-page-heading {
+    gap: 15px;
+  }
+
+  .mp-panel {
+    padding: 18px;
+  }
+
+  .mp-modal {
+    padding: 20px;
+  }
+
+  .mp-table th,
+  .mp-table td {
+    padding: 12px;
+  }
+
+  .toast {
+    top: 82px;
+    right: 16px;
+  }
+
+  .footer-top {
+    gap: 28px;
+  }
+
+}
+
+/* =========================================
+   Touch Device Optimization
+========================================= */
+
+@media (hover: none) {
+
+  .exhibit-card:hover {
+    transform: none;
+  }
+
+  .mp-primary:hover:not(:disabled),
+  .btn-dark:hover:not(:disabled) {
+    transform: none;
+  }
+
+}
+
+/* =========================================
+   Reduced Motion Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .muse-reveal {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  .muse-ambient {
+    display: none;
+  }
+
+}

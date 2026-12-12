@@ -1,10 +1,10 @@
 
-import React from "react";
+import React, { memo } from "react";
 import { useLocation } from "react-router-dom";
 import "./AnimatedBackground.css";
 
-export default function AnimatedBackground() {
-  const { pathname } = useLocation();
+function AnimatedBackground() {
+    const { pathname } = useLocation();
 
   // Preserve the homepage and admin panel.
   if (
@@ -130,3 +130,4 @@ export default function AnimatedBackground() {
     </div>
   );
 }
+export default memo(AnimatedBackground);

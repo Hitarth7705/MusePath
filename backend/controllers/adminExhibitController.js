@@ -22,6 +22,7 @@ const allowedFields = [
   "description",
   "story",
   "audioText",
+  "audio",
   "highlights",
   "featured",
 ];
@@ -77,22 +78,84 @@ export const getExhibits = async (req, res) => {
 // Create Exhibit
 // ========================================
 
+
 export const createExhibit = async (req, res) => {
   try {
     const data = getExhibitData(req.body);
 
+    // Validate required fields.
+
+    if (
+      typeof data.code !== "string" ||
+      !data.code.trim()
+    ) {
+      return res.status(400).json({
+        message: "Exhibit code is required",
+      });
+    }
+
+    if (
+      typeof data.title !== "string" ||
+      !data.title.trim()
+    ) {
+      return res.status(400).json({
+        message: "Exhibit title is required",
+      });
+    }
+
+    // Normalize exhibit code.
+
+    data.code = data.code.trim().toUpperCase();
+
+    data.title = data.title.trim();
+
+    // Check whether the code already exists.
+
+    const existingExhibit = await Exhibit.exists({
+      code: data.code,
+    });
+
+    if (existingExhibit) {
+      return res.status(409).json({
+        message: "Exhibit code already exists",
+      });
+    }
+
+    // Create the exhibit.
+
     const exhibit = await Exhibit.create(data);
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Exhibit created successfully",
       exhibit,
     });
+
   } catch (error) {
-    res.status(error.code === 11000 ? 409 : 400).json({
-      message:
-        error.code === 11000
-          ? "Exhibit code already exists"
-          : error.message,
+
+    // Database-level duplicate protection.
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Exhibit code already exists",
+      });
+    }
+
+    if (
+      error.name === "ValidationError" ||
+      error.name === "CastError"
+    ) {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    console.error(
+      "Create Exhibit Error:",
+      error.message
+    );
+
+    return res.status(500).json({
+      message: "Unable to create exhibit",
     });
   }
 };
@@ -104,6 +167,68 @@ export const createExhibit = async (req, res) => {
 export const updateExhibit = async (req, res) => {
   try {
     const data = getExhibitData(req.body);
+
+    // Verify that the exhibit exists.
+
+    const currentExhibit = await Exhibit.findById(
+      req.params.id
+    );
+
+    if (!currentExhibit) {
+      return res.status(404).json({
+        message: "Exhibit not found",
+      });
+    }
+
+    // Validate and check exhibit code.
+
+    if (data.code !== undefined) {
+
+      if (
+        typeof data.code !== "string" ||
+        !data.code.trim()
+      ) {
+        return res.status(400).json({
+          message: "Exhibit code is required",
+        });
+      }
+
+      data.code = data.code.trim().toUpperCase();
+
+      const duplicateExhibit = await Exhibit.exists({
+        code: data.code,
+
+        // Exclude the current exhibit.
+
+        _id: {
+          $ne: currentExhibit._id,
+        },
+      });
+
+      if (duplicateExhibit) {
+        return res.status(409).json({
+          message: "Exhibit code already exists",
+        });
+      }
+    }
+
+    // Validate exhibit title.
+
+    if (data.title !== undefined) {
+
+      if (
+        typeof data.title !== "string" ||
+        !data.title.trim()
+      ) {
+        return res.status(400).json({
+          message: "Exhibit title is required",
+        });
+      }
+
+      data.title = data.title.trim();
+    }
+
+    // Update the exhibit.
 
     const exhibit = await Exhibit.findByIdAndUpdate(
       req.params.id,
@@ -122,16 +247,35 @@ export const updateExhibit = async (req, res) => {
       });
     }
 
-    res.json({
+    return res.status(200).json({
       message: "Exhibit updated successfully",
       exhibit,
     });
+
   } catch (error) {
-    res.status(error.code === 11000 ? 409 : 400).json({
-      message:
-        error.code === 11000
-          ? "Exhibit code already exists"
-          : error.message,
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Exhibit code already exists",
+      });
+    }
+
+    if (
+      error.name === "ValidationError" ||
+      error.name === "CastError"
+    ) {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    console.error(
+      "Update Exhibit Error:",
+      error.message
+    );
+
+    return res.status(500).json({
+      message: "Unable to update exhibit",
     });
   }
 };
