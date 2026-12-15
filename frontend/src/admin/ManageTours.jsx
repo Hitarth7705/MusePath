@@ -220,8 +220,8 @@ export default function ManageTours() {
       label: "Total Tours",
       value: tours.length,
       icon: Route,
-      color: "#7c3aed",
-      background: "#f3e8ff",
+      color: "#806332",
+      background: "#F1E9D9",
     },
     {
       label: "Tour Visitors",
@@ -784,7 +784,7 @@ export default function ManageTours() {
           }
           transition={{
             duration: 5,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
           }}
         >
           <Compass size={100} strokeWidth={1} />
@@ -1217,7 +1217,10 @@ export default function ManageTours() {
                           {tourExhibits.length ? (
                             tourExhibits.map(
                               (item, position) => (
-                                <div
+                                <motion.div
+                                  initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                                  animate={{ opacity: 1, x: 0 }}
+                                  transition={{ delay: reduceMotion ? 0 : Math.min(position * 0.05, 0.35) }}
                                   className="mtr-itinerary-stop"
                                   key={item._id}
                                 >
@@ -1248,7 +1251,7 @@ export default function ManageTours() {
                                     {item.duration || 0}
                                     {" min"}
                                   </span>
-                                </div>
+                                </motion.div>
                               )
                             )
                           ) : (
@@ -1444,7 +1447,7 @@ export default function ManageTours() {
 
                   {/* Live Tour Summary */}
 
-                  <div className="mtr-form-summary">
+                  <div className="mtr-form-summary" aria-live="polite">
                     <div>
                       <Landmark size={23} />
 
@@ -1457,6 +1460,9 @@ export default function ManageTours() {
                         {" / "}
                         {MAX_EXHIBITS}
                       </strong>
+                      <div className="mtr-capacity" role="progressbar" aria-label="Tour exhibit capacity" aria-valuemin={0} aria-valuemax={MAX_EXHIBITS} aria-valuenow={form.exhibits.length}>
+                        <motion.span initial={false} animate={{ width: `${Math.min(100, form.exhibits.length / MAX_EXHIBITS * 100)}%` }} transition={{ duration: reduceMotion ? 0 : 0.35 }} />
+                      </div>
                     </div>
 
                     <div>
@@ -1724,7 +1730,7 @@ export default function ManageTours() {
                       disabled={
                         saving ||
                         !form.name.trim() ||
-                        !form.userId ||
+                        (!editing && !form.userId) ||
                         !form.exhibits.length
                       }
                     >

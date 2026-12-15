@@ -168,7 +168,7 @@ function getPasswordStrength(value) {
     return {
       score: 0,
       label: "Enter a password",
-      color: "#c4b5fd",
+      color: "#806332",
     };
   }
 
@@ -259,6 +259,7 @@ function PasswordInput({
         <button
           type="button"
           onClick={onToggle}
+          aria-pressed={visible}
           aria-label={
             visible
               ? `Hide ${label}`
@@ -836,8 +837,8 @@ export default function AdminProfile() {
         variants={reveal}
       >
 
-        <div className="ap-banner-circle one" />
-        <div className="ap-banner-circle two" />
+        <div aria-hidden="true" className="ap-banner-circle one" />
+        <div aria-hidden="true" className="ap-banner-circle two" />
 
         <div className="ap-profile-identity">
 
@@ -885,7 +886,7 @@ export default function AdminProfile() {
         </div>
 
         <motion.div
-          className="ap-banner-art"
+          aria-hidden="true" className="ap-banner-art"
           animate={
             reduceMotion
               ? {}
@@ -1222,7 +1223,7 @@ export default function AdminProfile() {
                       backgroundColor:
                         number <= strength.score
                           ? strength.color
-                          : "#e9e2f3",
+                          : "#E5DED0",
                     }}
                     transition={{
                       duration: reduceMotion

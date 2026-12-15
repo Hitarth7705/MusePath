@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import {
   Target,
@@ -297,6 +297,7 @@ export default function AboutSections() {
   const [activeTimeline, setActiveTimeline] =
     useState(0);
 
+  const reducedMotion = useReducedMotion();
   const currentTimeline = timeline[activeTimeline];
 
   const TimelineIcon = currentTimeline.icon;
@@ -408,6 +409,7 @@ export default function AboutSections() {
             <motion.div
               key={activeTimeline}
               className="mp-timeline-content"
+              aria-live="polite"
               initial={{
                 opacity: 0,
                 x: 25,
@@ -665,7 +667,7 @@ export default function AboutSections() {
             </p>
 
             <Link
-              to="/explore"
+              to="/"
               className="mp-about-button"
             >
               Start exploring
@@ -675,26 +677,26 @@ export default function AboutSections() {
           </div>
 
           <motion.div
-            className="mp-about-orbit"
+            className="mp-extra-orbit"
             aria-hidden="true"
           >
 
             <motion.div
               className="mp-orbit-ring ring-one"
-              animate={{ rotate: 360 }}
+              animate={{ rotate: reducedMotion ? 0 : 360 }}
               transition={{
                 duration: 20,
-                repeat: Infinity,
+                repeat: reducedMotion ? 0 : Infinity,
                 ease: "linear",
               }}
             />
 
             <motion.div
               className="mp-orbit-ring ring-two"
-              animate={{ rotate: -360 }}
+              animate={{ rotate: reducedMotion ? 0 : -360 }}
               transition={{
                 duration: 15,
-                repeat: Infinity,
+                repeat: reducedMotion ? 0 : Infinity,
                 ease: "linear",
               }}
             />
@@ -702,11 +704,11 @@ export default function AboutSections() {
             <motion.div
               className="mp-orbit-center"
               animate={{
-                y: [0, -10, 0],
+                y: reducedMotion ? 0 : [0, -10, 0],
               }}
               transition={{
                 duration: 4,
-                repeat: Infinity,
+                repeat: reducedMotion ? 0 : Infinity,
                 ease: "easeInOut",
               }}
             >
@@ -722,6 +724,21 @@ export default function AboutSections() {
 
       </section>
 
+      <section className="shell mp-about-section">
+        <SectionHeading label="BEHIND MUSEPATH" title="Meet the Creator" description="The developer behind the digital museum experience." />
+        <motion.article className="mp-creator" variants={reveal} initial={reducedMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true }}>
+          <div className="mp-creator-monogram" aria-hidden="true">HP</div>
+          <div>
+            <span className="mp-about-card-label">DESIGN & DEVELOPMENT</span>
+            <h3>Hitarth Purani</h3>
+            <p>Creator of MusePath, an interactive museum guide connecting cultural heritage with modern web technology.</p>
+            <div className="mp-creator-links">
+              <a href="https://www.linkedin.com/in/hitarth-purani/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={16} /></a>
+              <a href="https://github.com/Hitarth7705" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+        </motion.article>
+      </section>
     </div>
   );
 }

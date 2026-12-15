@@ -36,6 +36,13 @@ import {
   deleteFeedback,
 } from "../controllers/adminFeedbackController.js";
 
+import {
+  getContacts,
+  getContact,
+  updateContactStatus,
+  deleteContact,
+} from "../controllers/adminContactController.js";
+
 const router = Router();
 
 // ========================================
@@ -106,5 +113,20 @@ router.get("/visitors", getVisitors);
 router.get("/feedback", getFeedback);
 
 router.delete("/feedback/:id", deleteFeedback);
+
+// ========================================
+// Contact Message Management
+// ========================================
+
+router.get("/contacts", getContacts);
+
+router.get("/contacts/:id", getContact);
+
+router.patch(
+  "/contacts/:id/status",
+  updateContactStatus
+);
+
+router.delete("/contacts/:id", deleteContact);
 
 export default router;

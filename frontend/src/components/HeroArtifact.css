@@ -482,3 +482,240 @@
     transform: translate(-50%, -50%);
   }
 }
+/* ========================================
+   MUSEPATH — MODERN HERITAGE ARTIFACT
+   Premium Navy & Gold Theme
+======================================== */
+
+.hero-artifact {
+  --artifact-gold: #b89b5e;
+  --artifact-champagne: #d9c59a;
+  --artifact-ivory: #f5e8c8;
+  --artifact-bronze: #806332;
+  --artifact-navy: #101c2c;
+
+  opacity: 1;
+}
+
+/* ========================================
+   GOLDEN AMBIENT GLOW
+======================================== */
+
+.hero-artifact .artifact-glow {
+  background: radial-gradient(
+    circle,
+    rgba(217, 197, 154, 0.32) 0%,
+    rgba(184, 155, 94, 0.18) 35%,
+    rgba(128, 99, 50, 0.08) 55%,
+    transparent 75%
+  );
+
+  filter: blur(40px);
+}
+
+/* ========================================
+   GOLDEN ORBITAL RINGS
+======================================== */
+
+.hero-artifact .artifact-orbit {
+  border-color: rgba(217, 197, 154, 0.35);
+}
+
+.hero-artifact .orbit-one {
+  border: 1px solid rgba(217, 197, 154, 0.45);
+}
+
+.hero-artifact .orbit-two {
+  border: 1px dashed rgba(184, 155, 94, 0.45);
+}
+
+.hero-artifact .orbit-three {
+  border: 1px solid rgba(245, 232, 200, 0.25);
+}
+
+.hero-artifact .orbit-four {
+  border: 1px dashed rgba(217, 197, 154, 0.18);
+}
+
+/* ========================================
+   GOLDEN ORBIT SATELLITES
+======================================== */
+
+.hero-artifact .artifact-orbit span {
+  background: #d9c59a;
+
+  box-shadow:
+    0 0 10px #d9c59a,
+    0 0 25px #b89b5e,
+    0 0 40px #b89b5e60;
+}
+
+.hero-artifact .orbit-two span {
+  background: #f5e8c8;
+
+  box-shadow:
+    0 0 12px #f5e8c8,
+    0 0 25px #d9c59a80;
+}
+
+.hero-artifact .orbit-three span {
+  background: #b89b5e;
+
+  box-shadow:
+    0 0 12px #b89b5e,
+    0 0 30px #b89b5e80;
+}
+
+/* ========================================
+   PREMIUM GOLDEN CRYSTAL
+======================================== */
+
+.hero-artifact .artifact-crystal {
+  filter:
+    drop-shadow(0 0 18px #d9c59a65)
+    drop-shadow(0 0 45px #b89b5e45)
+    drop-shadow(0 15px 30px #00000050);
+}
+
+/* ========================================
+   GOLDEN DISPLAY PLATFORM
+======================================== */
+
+.hero-artifact .artifact-platform {
+  border: 1px solid rgba(217, 197, 154, 0.65);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(184, 155, 94, 0.25),
+    rgba(184, 155, 94, 0.08),
+    transparent 75%
+  );
+
+  box-shadow:
+    0 0 25px #b89b5e35,
+    inset 0 0 25px #d9c59a20;
+}
+
+.hero-artifact .artifact-platform::after {
+  border: 1px dashed rgba(217, 197, 154, 0.45);
+}
+
+/* ========================================
+   PROFESSIONAL FLOATING GLASS CARDS
+======================================== */
+
+.hero-artifact .artifact-glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 70, 90, 0.95),
+    rgba(16, 28, 44, 0.90)
+  );
+
+  border: 1px solid rgba(184, 155, 94, 0.45);
+
+  border-radius: 14px;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(217, 197, 154, 0.12);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hero-artifact .artifact-glass-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 70, 90, 1),
+    rgba(16, 28, 44, 0.95)
+  );
+
+  border-color: #d9c59a;
+
+  box-shadow:
+    0 0 25px #b89b5e30,
+    0 15px 40px #00000030;
+}
+
+/* ========================================
+   UNIFIED GOLD ICONS
+======================================== */
+
+.hero-artifact .artifact-card-icon,
+.hero-artifact .artifact-card-one .artifact-card-icon,
+.hero-artifact .artifact-card-two .artifact-card-icon,
+.hero-artifact .artifact-card-three .artifact-card-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(217, 197, 154, 0.18),
+    rgba(184, 155, 94, 0.08)
+  );
+
+  color: #d9c59a;
+
+  border: 1px solid rgba(184, 155, 94, 0.28);
+
+  box-shadow:
+    inset 0 1px 0 #ffffff10;
+}
+
+.hero-artifact .artifact-glass-card strong {
+  color: #f8f6f0;
+  font-weight: 650;
+}
+
+.hero-artifact .artifact-glass-card small {
+  color: #c3cdd8;
+}
+
+/* ========================================
+   FLOATING GOLD DUST
+======================================== */
+
+.hero-artifact .artifact-particle {
+  background: #f5e8c8;
+
+  box-shadow:
+    0 0 8px #d9c59a,
+    0 0 15px #b89b5e70;
+}
+
+.hero-artifact .artifact-particle:nth-of-type(3n) {
+  background: #b89b5e;
+}
+
+/* ========================================
+   PREMIUM BOTTOM CAPTION
+======================================== */
+
+.hero-artifact .artifact-caption {
+  color: #d9c59a;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.hero-artifact .artifact-caption svg {
+  color: #f5e8c8;
+
+  filter: drop-shadow(0 0 6px #b89b5e);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-artifact *,
+  .hero-artifact *::before,
+  .hero-artifact *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

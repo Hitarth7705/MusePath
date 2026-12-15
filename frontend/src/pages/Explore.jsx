@@ -7,6 +7,7 @@ import React, {
 import {
   motion,
   AnimatePresence,
+  useReducedMotion,
 } from "framer-motion";
 
 import {
@@ -35,7 +36,7 @@ import {
 
 import { Link } from "react-router-dom";
 
-import { api } from "../context/AppContext";
+import { api, useApp } from "../context/AppContext";
 import ExhibitCard from "../components/ExhibitCard";
 
 import "./Explore.css";
@@ -131,6 +132,8 @@ const cardVariants = {
 // ========================================
 
 export default function Explore() {
+  const { user } = useApp();
+  const reduceMotion = useReducedMotion();
   const [items, setItems] = useState([]);
 
   const [q, setQ] = useState("");
@@ -426,47 +429,20 @@ useEffect(() => {
           Page Header
       ======================================== */}
 
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.6,
-        }}
-      >
-
-        <div className="eyebrow">
-          <span className="line" />
-          THE COLLECTION
-        </div>
-
-        <div className="page-head">
-
-          <div>
-            <h1>
-              Explore the{" "}
-              <em>extraordinary.</em>
-            </h1>
-
-            <p>
-              From timeless masterpieces to
-              fascinating discoveries. Your
-              next story is waiting.
-            </p>
-          </div>
-
-          <span className="big-outline">
-            01
-          </span>
-
-        </div>
-
-      </motion.div>
+      <section className="mp-heritage-hero" aria-labelledby="mp-hero-title">
+        <div className="mp-hero-photo" aria-hidden="true" />
+        <div className="mp-hero-ring" aria-hidden="true" />
+        <motion.div className="mp-hero-copy" variants={containerVariants} initial="hidden" animate="visible">
+          <motion.p variants={cardVariants} className="mp-hero-kicker">ART / HISTORY / CULTURE</motion.p>
+          <motion.h1 variants={cardVariants} id="mp-hero-title">Discover the past.<br/><em>Experience its story.</em></motion.h1>
+          <motion.p variants={cardVariants}>A world of extraordinary objects, timeless masterpieces and remarkable human discoveries awaits.</motion.p>
+          <motion.div variants={cardVariants} className="mp-hero-actions">
+            <a href="#mp-collection" className="mp-hero-primary">Explore collection <ArrowUpRight size={18}/></a>
+            <Link to={user ? "/scan" : "/login"} className="mp-hero-secondary">{user ? "Scan an exhibit" : "Sign in to scan"} <ArrowUpRight size={18}/></Link>
+          </motion.div>
+        </motion.div>
+        <span className="mp-hero-index" aria-hidden="true">01 / DISCOVER</span>
+      </section>
 
       {/* ========================================
           Collection Statistics
@@ -548,10 +524,10 @@ useEffect(() => {
           </p>
 
           <Link
-            to="/scan"
+            to={user ? "/scan" : "/login"}
             className="mp-explore-cta"
           >
-            Scan an exhibit
+            {user ? "Scan an exhibit" : "Sign in to scan"}
             <ArrowUpRight size={17} />
           </Link>
 
@@ -560,11 +536,11 @@ useEffect(() => {
         <motion.div
           className="mp-intro-decoration"
           animate={{
-            y: [0, -10, 0],
+            y: reduceMotion ? 0 : [0, -10, 0],
           }}
           transition={{
             duration: 5,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
             ease: "easeInOut",
           }}
           aria-hidden="true"
@@ -581,7 +557,7 @@ useEffect(() => {
           Search and Filter Panel
       ======================================== */}
 
-      <section className="mp-filter-panel">
+      <section className="mp-filter-panel" id="mp-collection">
 
         <div className="mp-filter-heading">
 
@@ -797,7 +773,7 @@ useEffect(() => {
           Results and View Controls
       ======================================== */}
 
-      <div className="mp-results-header">
+      <div className="mp-results-header" aria-live="polite">
 
         <div>
 
@@ -1101,8 +1077,8 @@ useEffect(() => {
               at your preferred pace.
             </p>
 
-            <Link to="/tours">
-              Open tour builder
+            <Link to={user?.role === "visitor" ? "/tours" : user?.role === "admin" ? "/admin/dashboard" : "/login"}>
+              {user?.role === "visitor" ? "Open tour builder" : user?.role === "admin" ? "Admin dashboard" : "Sign in to build a tour"}
               <ArrowUpRight size={16} />
             </Link>
 

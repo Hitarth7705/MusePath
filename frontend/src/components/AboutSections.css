@@ -3,52 +3,52 @@
 ======================================== */
 
 .mp-about-extra {
-  --about-purple: #7c3aed;
-  --about-dark: #211632;
-  --about-muted: #756b85;
-  --about-border: #e9e2f3;
+  --extra-accent: #92713B;
+  --extra-dark: #101C2C;
+  --extra-muted: #526174;
+  --extra-border: #E5DED0;
 
   position: relative;
   overflow: hidden;
 }
 
-.mp-about-section {
+.mp-about-extra .mp-about-section {
   padding-top: 70px;
   padding-bottom: 70px;
 }
 
 /* Section Headings */
 
-.mp-about-heading {
+.mp-about-extra .mp-about-heading {
   max-width: 750px;
   margin: 0 auto 45px;
   text-align: center;
 }
 
-.mp-about-label {
+.mp-about-extra .mp-about-label {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #f3edff;
-  border: 1px solid #e9dfff;
+  background: #F4EBDD;
+  border: 1px solid #E5DED0;
   border-radius: 30px;
-  color: var(--about-purple);
+  color: var(--extra-accent);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
 }
 
-.mp-about-heading h2 {
+.mp-about-extra .mp-about-heading h2 {
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.2;
   letter-spacing: -1.5px;
-  color: var(--about-dark);
+  color: var(--extra-dark);
   margin: 20px 0 15px;
 }
 
-.mp-about-heading p {
-  color: var(--about-muted);
+.mp-about-extra .mp-about-heading p {
+  color: var(--extra-muted);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -57,17 +57,17 @@
    Mission, Vision and Values
 ======================================== */
 
-.mp-about-values-grid {
+.mp-about-extra .mp-about-values-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
 
-.mp-about-value-card {
+.mp-about-extra .mp-about-value-card {
   position: relative;
   overflow: hidden;
   background: white;
-  border: 1px solid var(--about-border);
+  border: 1px solid var(--extra-border);
   border-radius: 24px;
   padding: 32px;
   transition:
@@ -75,7 +75,7 @@
     border-color 0.3s ease;
 }
 
-.mp-about-value-card::before {
+.mp-about-extra .mp-about-value-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -84,24 +84,24 @@
   width: 100%;
   background: linear-gradient(
     90deg,
-    #7c3aed,
-    #c084fc
+    #92713B,
+    #D9C59A
   );
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s ease;
 }
 
-.mp-about-value-card:hover::before {
+.mp-about-extra .mp-about-value-card:hover::before {
   transform: scaleX(1);
 }
 
-.mp-about-value-card:hover {
-  border-color: #c4b5fd;
-  box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+.mp-about-extra .mp-about-value-card:hover {
+  border-color: #B89B5E;
+  box-shadow: 0 20px 45px rgba(16, 28, 44, 0.12);
 }
 
-.mp-about-icon {
+.mp-about-extra .mp-about-icon {
   width: 62px;
   height: 62px;
   display: grid;
@@ -109,42 +109,42 @@
   border-radius: 18px;
   background: linear-gradient(
     135deg,
-    #ede9fe,
-    #f5f3ff
+    #F1E8D7,
+    #F8F6F0
   );
-  color: var(--about-purple);
+  color: var(--extra-accent);
   margin-bottom: 24px;
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
 
-.mp-about-value-card:hover .mp-about-icon,
-.mp-preservation-card:hover .mp-about-icon,
-.mp-technology-card:hover .mp-about-icon {
+.mp-about-extra .mp-about-value-card:hover .mp-about-icon,
+.mp-about-extra .mp-preservation-card:hover .mp-about-icon,
+.mp-about-extra .mp-technology-card:hover .mp-about-icon {
   transform: rotate(-8deg) scale(1.08);
 }
 
-.mp-about-card-label {
-  color: var(--about-purple);
+.mp-about-extra .mp-about-card-label {
+  color: var(--extra-accent);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
-.mp-about-value-card h3 {
+.mp-about-extra .mp-about-value-card h3 {
   font-size: 25px;
-  color: var(--about-dark);
+  color: var(--extra-dark);
   margin: 12px 0 16px;
 }
 
-.mp-about-value-card p {
-  color: var(--about-muted);
+.mp-about-extra .mp-about-value-card p {
+  color: var(--extra-muted);
   font-size: 14px;
   line-height: 1.9;
 }
 
-.mp-about-value-card ul,
-.mp-education-content ul {
+.mp-about-extra .mp-about-value-card ul,
+.mp-about-extra .mp-education-content ul {
   padding: 0;
   margin: 24px 0 0;
   list-style: none;
@@ -153,19 +153,19 @@
   gap: 15px;
 }
 
-.mp-about-value-card li,
-.mp-education-content li {
+.mp-about-extra .mp-about-value-card li,
+.mp-about-extra .mp-education-content li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--about-dark);
+  color: var(--extra-dark);
 }
 
-.mp-about-value-card li svg,
-.mp-education-content li svg {
-  color: var(--about-purple);
+.mp-about-extra .mp-about-value-card li svg,
+.mp-about-extra .mp-education-content li svg {
+  color: var(--extra-accent);
   flex-shrink: 0;
 }
 
@@ -173,22 +173,22 @@
    Interactive Timeline
 ======================================== */
 
-.mp-timeline-container {
+.mp-about-extra .mp-timeline-container {
   padding: 40px;
   background: white;
-  border: 1px solid var(--about-border);
+  border: 1px solid var(--extra-border);
   border-radius: 28px;
-  box-shadow: 0 15px 50px rgba(124, 58, 237, 0.07);
+  box-shadow: 0 15px 50px rgba(16, 28, 44, 0.07);
 }
 
-.mp-timeline-navigation {
+.mp-about-extra .mp-timeline-navigation {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 45px;
 }
 
-.mp-timeline-button {
+.mp-about-extra .mp-timeline-button {
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -197,7 +197,7 @@
   border: none;
   border-radius: 12px;
   background: transparent;
-  color: var(--about-muted);
+  color: var(--extra-muted);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -205,32 +205,32 @@
   transition: all 0.3s ease;
 }
 
-.mp-timeline-button:hover {
-  background: #f5f3ff;
-  color: var(--about-purple);
+.mp-about-extra .mp-timeline-button:hover {
+  background: #F8F6F0;
+  color: var(--extra-accent);
 }
 
-.mp-timeline-button.active {
-  background: #f3edff;
-  color: var(--about-purple);
+.mp-about-extra .mp-timeline-button.active {
+  background: #F4EBDD;
+  color: var(--extra-accent);
 }
 
-.mp-timeline-dot {
+.mp-about-extra .mp-timeline-dot {
   width: 15px;
   height: 15px;
-  border: 3px solid #d8c8f4;
+  border: 3px solid #D9C59A;
   background: white;
   border-radius: 50%;
   transition: all 0.3s ease;
 }
 
-.mp-timeline-button.active .mp-timeline-dot {
-  background: var(--about-purple);
-  border-color: var(--about-purple);
-  box-shadow: 0 0 0 6px #ede9fe;
+.mp-about-extra .mp-timeline-button.active .mp-timeline-dot {
+  background: var(--extra-accent);
+  border-color: var(--extra-accent);
+  box-shadow: 0 0 0 6px #F1E8D7;
 }
 
-.mp-timeline-content {
+.mp-about-extra .mp-timeline-content {
   display: flex;
   align-items: center;
   gap: 35px;
@@ -238,60 +238,60 @@
   padding: 35px;
   background: linear-gradient(
     135deg,
-    #faf7ff,
-    #f1eaff
+    #F8F6F0,
+    #F1E8D7
   );
   border-radius: 22px;
 }
 
-.mp-timeline-icon {
+.mp-about-extra .mp-timeline-icon {
   width: 145px;
   height: 145px;
   display: grid;
   place-items: center;
   background: white;
-  color: var(--about-purple);
+  color: var(--extra-accent);
   border-radius: 25px;
   flex-shrink: 0;
-  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.08);
+  box-shadow: 0 10px 25px rgba(16, 28, 44, 0.08);
 }
 
-.mp-timeline-year {
+.mp-about-extra .mp-timeline-year {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--about-purple);
+  color: var(--extra-accent);
   font-size: 13px;
   font-weight: 700;
 }
 
-.mp-timeline-content h3 {
+.mp-about-extra .mp-timeline-content h3 {
   font-size: clamp(22px, 3vw, 30px);
-  color: var(--about-dark);
+  color: var(--extra-dark);
   margin: 15px 0;
 }
 
-.mp-timeline-content p {
-  color: var(--about-muted);
+.mp-about-extra .mp-timeline-content p {
+  color: var(--extra-muted);
   line-height: 1.9;
   font-size: 15px;
 }
 
-.mp-timeline-progress {
+.mp-about-extra .mp-timeline-progress {
   height: 5px;
   margin-top: 30px;
   border-radius: 10px;
-  background: #eee7f8;
+  background: #E5DED0;
   overflow: hidden;
 }
 
-.mp-timeline-progress > div {
+.mp-about-extra .mp-timeline-progress > div {
   height: 100%;
   border-radius: 10px;
   background: linear-gradient(
     90deg,
-    #7c3aed,
-    #c084fc
+    #92713B,
+    #D9C59A
   );
 }
 
@@ -299,32 +299,32 @@
    Cultural Preservation
 ======================================== */
 
-.mp-preservation-grid {
+.mp-about-extra .mp-preservation-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
-.mp-preservation-card {
+.mp-about-extra .mp-preservation-card {
   padding: 28px;
   background: white;
-  border: 1px solid var(--about-border);
+  border: 1px solid var(--extra-border);
   border-radius: 22px;
   transition: box-shadow 0.3s ease;
 }
 
-.mp-preservation-card:hover {
-  box-shadow: 0 15px 35px rgba(124, 58, 237, 0.1);
+.mp-about-extra .mp-preservation-card:hover {
+  box-shadow: 0 15px 35px rgba(16, 28, 44, 0.1);
 }
 
-.mp-preservation-card h3 {
-  color: var(--about-dark);
+.mp-about-extra .mp-preservation-card h3 {
+  color: var(--extra-dark);
   font-size: 20px;
   margin: 0 0 15px;
 }
 
-.mp-preservation-card p {
-  color: var(--about-muted);
+.mp-about-extra .mp-preservation-card p {
+  color: var(--extra-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -333,72 +333,72 @@
    Educational Initiatives
 ======================================== */
 
-.mp-education-grid {
+.mp-about-extra .mp-education-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
 
-.mp-education-card {
+.mp-about-extra .mp-education-card {
   overflow: hidden;
-  border: 1px solid var(--about-border);
+  border: 1px solid var(--extra-border);
   background: white;
   border-radius: 24px;
   transition: box-shadow 0.3s ease;
 }
 
-.mp-education-card:hover {
-  box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+.mp-about-extra .mp-education-card:hover {
+  box-shadow: 0 20px 45px rgba(16, 28, 44, 0.12);
 }
 
-.mp-education-cover {
+.mp-about-extra .mp-education-cover {
   height: 170px;
   display: grid;
   place-items: center;
   color: white;
   background: linear-gradient(
     135deg,
-    #6d28d9,
-    #a78bfa
+    #101C2C,
+    #34465A
   );
 }
 
-.mp-education-card:nth-child(2) .mp-education-cover {
+.mp-about-extra .mp-education-card:nth-child(2) .mp-education-cover {
   background: linear-gradient(
     135deg,
-    #7e22ce,
-    #c084fc
+    #182B40,
+    #D9C59A
   );
 }
 
-.mp-education-card:nth-child(3) .mp-education-cover {
+.mp-about-extra .mp-education-card:nth-child(3) .mp-education-cover {
   background: linear-gradient(
     135deg,
-    #4338ca,
-    #818cf8
+    #24384C,
+    #526174
   );
 }
 
-.mp-education-cover svg {
+.mp-about-extra .mp-education-cover svg {
   transition: transform 0.4s ease;
 }
 
-.mp-education-card:hover .mp-education-cover svg {
+.mp-about-extra .mp-education-card:hover .mp-education-cover svg {
   transform: scale(1.15) rotate(-8deg);
 }
 
-.mp-education-content {
+.mp-about-extra .mp-education-content {
   padding: 28px;
 }
 
-.mp-education-content h3 {
+.mp-about-extra .mp-education-content h3 {
   font-size: 23px;
-  color: var(--about-dark);
+  color: var(--extra-dark);
   margin-bottom: 15px;
 }
 
-.mp-education-content p {
-  color: var(--about-muted);
+.mp-about-extra .mp-education-content p {
+  color: var(--extra-muted);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -407,42 +407,42 @@
    Technology Features
 ======================================== */
 
-.mp-technology-grid {
+.mp-about-extra .mp-technology-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
-.mp-technology-card {
+.mp-about-extra .mp-technology-card {
   display: flex;
   align-items: flex-start;
   gap: 20px;
   padding: 28px;
   background: white;
-  border: 1px solid var(--about-border);
+  border: 1px solid var(--extra-border);
   border-radius: 20px;
   transition:
     box-shadow 0.3s ease,
     border-color 0.3s ease;
 }
 
-.mp-technology-card:hover {
-  border-color: #c4b5fd;
-  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
+.mp-about-extra .mp-technology-card:hover {
+  border-color: #B89B5E;
+  box-shadow: 0 12px 30px rgba(16, 28, 44, 0.08);
 }
 
-.mp-technology-card .mp-about-icon {
+.mp-about-extra .mp-technology-card .mp-about-icon {
   margin-bottom: 0;
 }
 
-.mp-technology-card h3 {
+.mp-about-extra .mp-technology-card h3 {
   font-size: 20px;
-  color: var(--about-dark);
+  color: var(--extra-dark);
   margin: 0 0 10px;
 }
 
-.mp-technology-card p {
-  color: var(--about-muted);
+.mp-about-extra .mp-technology-card p {
+  color: var(--extra-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -451,7 +451,7 @@
    Visitor Experience Banner
 ======================================== */
 
-.mp-about-experience {
+.mp-about-extra .mp-about-experience {
   position: relative;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -462,42 +462,42 @@
   border-radius: 30px;
   background: linear-gradient(
     135deg,
-    #27123f,
-    #5b21b6,
-    #8b5cf6
+    #08121F,
+    #101C2C,
+    #34465A
   );
   color: white;
-  box-shadow: 0 25px 60px rgba(76, 29, 149, 0.2);
+  box-shadow: 0 25px 60px rgba(16, 28, 44, 0.2);
 }
 
-.mp-experience-label {
-  color: #ddd6fe;
+.mp-about-extra .mp-experience-label {
+  color: #D9C59A;
   font-size: 12px;
   letter-spacing: 2px;
   font-weight: 700;
 }
 
-.mp-about-experience h2 {
+.mp-about-extra .mp-about-experience h2 {
   color: white;
   font-size: clamp(32px, 5vw, 54px);
   line-height: 1.2;
   margin: 20px 0;
 }
 
-.mp-about-experience p {
-  color: #ede9fe;
+.mp-about-extra .mp-about-experience p {
+  color: #F1E8D7;
   line-height: 1.9;
   font-size: 15px;
   margin-bottom: 30px;
 }
 
-.mp-about-button {
+.mp-about-extra .mp-about-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   background: white;
-  color: #6d28d9;
+  color: #101C2C;
   padding: 15px 24px;
   border-radius: 12px;
   font-size: 14px;
@@ -508,8 +508,8 @@
     box-shadow 0.3s ease;
 }
 
-.mp-about-button:hover {
-  color: #6d28d9;
+.mp-about-extra .mp-about-button:hover {
+  color: #101C2C;
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
@@ -518,7 +518,7 @@
    Animated Orbit
 ======================================== */
 
-.mp-about-orbit {
+.mp-about-extra .mp-extra-orbit {
   position: relative;
   display: grid;
   place-items: center;
@@ -527,13 +527,13 @@
   margin: auto;
 }
 
-.mp-orbit-ring {
+.mp-about-extra .mp-orbit-ring {
   position: absolute;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
 }
 
-.mp-orbit-ring::before {
+.mp-about-extra .mp-orbit-ring::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -545,18 +545,18 @@
   box-shadow: 0 0 20px white;
 }
 
-.ring-one {
+.mp-about-extra .ring-one {
   width: 280px;
   height: 280px;
 }
 
-.ring-two {
+.mp-about-extra .ring-two {
   width: 220px;
   height: 220px;
   border-style: dashed;
 }
 
-.mp-orbit-center {
+.mp-about-extra .mp-orbit-center {
   display: grid;
   place-items: center;
   width: 160px;
@@ -572,97 +572,118 @@
 ======================================== */
 
 @media (max-width: 1024px) {
-  .mp-preservation-grid {
+  .mp-about-extra .mp-preservation-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mp-about-experience {
+  .mp-about-extra .mp-about-experience {
     padding: 45px;
   }
 
-  .mp-about-value-card {
+  .mp-about-extra .mp-about-value-card {
     padding: 25px;
   }
 }
 
 @media (max-width: 768px) {
-  .mp-about-section {
+  .mp-about-extra .mp-about-section {
     padding-top: 45px;
     padding-bottom: 45px;
   }
 
-  .mp-about-values-grid,
-  .mp-education-grid {
+  .mp-about-extra .mp-about-values-grid,
+.mp-about-extra .mp-education-grid {
     grid-template-columns: 1fr;
   }
 
-  .mp-technology-grid {
+  .mp-about-extra .mp-technology-grid {
     grid-template-columns: 1fr;
   }
 
-  .mp-timeline-navigation {
+  .mp-about-extra .mp-timeline-navigation {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .mp-timeline-container {
+  .mp-about-extra .mp-timeline-container {
     padding: 20px;
   }
 
-  .mp-timeline-content {
+  .mp-about-extra .mp-timeline-content {
     flex-direction: column;
     align-items: flex-start;
     padding: 25px;
   }
 
-  .mp-timeline-icon {
+  .mp-about-extra .mp-timeline-icon {
     width: 100px;
     height: 100px;
   }
 
-  .mp-about-experience {
+  .mp-about-extra .mp-about-experience {
     grid-template-columns: 1fr;
     padding: 35px;
   }
 
-  .mp-about-orbit {
+  .mp-about-extra .mp-extra-orbit {
     transform: scale(0.8);
     max-width: 100%;
   }
 }
 
 @media (max-width: 480px) {
-  .mp-preservation-grid {
+  .mp-about-extra .mp-preservation-grid {
     grid-template-columns: 1fr;
   }
 
-  .mp-technology-card {
+  .mp-about-extra .mp-technology-card {
     padding: 20px;
     gap: 15px;
   }
 
-  .mp-technology-card .mp-about-icon {
+  .mp-about-extra .mp-technology-card .mp-about-icon {
     width: 48px;
     height: 48px;
   }
 
-  .mp-timeline-navigation {
+  .mp-about-extra .mp-timeline-navigation {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mp-about-orbit {
+  .mp-about-extra .mp-extra-orbit {
     display: none;
   }
 
-  .mp-about-experience {
+  .mp-about-extra .mp-about-experience {
     padding: 30px 24px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mp-about-extra *,
-  .mp-about-extra *::before,
-  .mp-about-extra *::after {
+.mp-about-extra *::before,
+.mp-about-extra *::after {
     animation: none !important;
     transition: none !important;
   }
 }
+.mp-about-extra .mp-about-heading h2,.mp-about-extra h3 {font-family: Georgia, serif; font-weight: 500;}
+.mp-about-extra .mp-about-experience h2 {color:#fff;}
+.mp-about-extra .mp-about-experience p {color:#e5ded0;}
+.mp-about-extra .mp-about-experience .mp-about-button {background:#D9C59A;color:#101C2C;}
+.mp-about-extra .mp-extra-orbit {filter:none; z-index:0; border-radius:0;}
+.mp-about-extra .mp-orbit-ring {border-color:#B89B5E;}
+.mp-about-extra .mp-orbit-ring::before {background:#D9C59A;box-shadow:0 0 20px #D9C59A;}
+.mp-about-extra .mp-education-cover {color:#D9C59A;position:relative;overflow:hidden;}
+.mp-about-extra .mp-education-cover::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff20 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s;pointer-events:none;}
+.mp-about-extra .mp-education-card:hover .mp-education-cover::after {transform:translateX(100%);}
+.mp-about-extra .mp-preservation-card {position:relative;overflow:hidden;}
+.mp-about-extra .mp-preservation-card::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:#B89B5E;transform:scaleX(0);transition:transform .4s;}
+.mp-about-extra .mp-preservation-card:hover::after {transform:scaleX(1);}
+.mp-about-extra button:focus-visible,.mp-about-extra a:focus-visible {outline:3px solid #B89B5E;outline-offset:4px;}
+.mp-about-extra .mp-creator {display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;gap:32px;padding:40px;background:#fff;border:1px solid #E5DED0;border-radius:24px;box-shadow:0 15px 45px #101c2c0d;}
+.mp-about-extra .mp-creator-monogram {display:grid;place-items:center;aspect-ratio:1;background:#101C2C;color:#D9C59A;border:4px double #B89B5E;border-radius:50%;font:48px Georgia,serif;}
+.mp-about-extra .mp-creator h3 {font-size:32px;margin:12px 0;}
+.mp-about-extra .mp-creator-links {display:flex;flex-wrap:wrap;gap:18px;}
+.mp-about-extra .mp-creator-links a {display:inline-flex;align-items:center;gap:6px;color:#76592C;font-weight:600;}
+@media(max-width:550px){.mp-about-extra .mp-creator {grid-template-columns:1fr;padding:24px;}.mp-about-extra .mp-creator-monogram{width:110px;}}
+@media(prefers-reduced-motion:reduce){.mp-about-extra *, .mp-about-extra *::before,.mp-about-extra *::after {animation:none!important;transition:none!important;}}

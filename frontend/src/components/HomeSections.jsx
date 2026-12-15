@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import {
   Landmark,
@@ -29,42 +29,42 @@ const collections = [
     description:
       "Discover lost civilizations, ancient kingdoms and remarkable archaeological treasures.",
     icon: Landmark,
-    color: "#b7791f",
+    color: "#806332",
   },
   {
     title: "Modern Art",
     description:
       "Experience creative expression through abstract paintings, sculptures and contemporary art.",
     icon: Palette,
-    color: "#9333ea",
+    color: "#34465a",
   },
   {
     title: "Indian Heritage",
     description:
       "Explore India's rich traditions, architecture, craftsmanship and cultural history.",
     icon: Gem,
-    color: "#db2777",
+    color: "#946b55",
   },
   {
     title: "World Culture",
     description:
       "Discover traditions, stories and artistic achievements from around the world.",
     icon: Globe,
-    color: "#2563eb",
+    color: "#526b80",
   },
   {
     title: "Science & Technology",
     description:
       "Follow the inventions and discoveries that transformed human civilization.",
     icon: Cpu,
-    color: "#059669",
+    color: "#56716b",
   },
   {
     title: "Astronomy",
     description:
       "Journey beyond Earth and discover humanity's fascination with the universe.",
     icon: Telescope,
-    color: "#4f46e5",
+    color: "#716b58",
   },
 ];
 
@@ -160,7 +160,7 @@ const faqs = [
   {
     question: "Do I need an account?",
     answer:
-      "You can view the homepage without an account. Register or sign in to access exhibits, QR scanning, favorites and personalized tours.",
+      "You can view the homepage without an account. You can browse exhibits without an account. Sign in to use QR scanning, favorites and personalized tours.",
   },
   {
     question: "How do I scan an exhibit?",
@@ -232,11 +232,12 @@ function SectionHeading({
 
 export default function HomeSections() {
   const { user } = useApp();
+  const reduced = useReducedMotion();
 
   const [activeFAQ, setActiveFAQ] = useState(null);
 
   const protectedLink = (path) =>
-    user ? path : "/login";
+    ["/", "/explore", "/about"].includes(path) ? path : (user ? path : "/login");
 
   return (
     <div className="mp-home-extra">
@@ -336,10 +337,10 @@ export default function HomeSections() {
 
           <motion.div
             className="mp-experience-decoration"
-            animate={{ y: [0, -15, 0] }}
+            animate={{ y: reduced ? 0 : [0, -15, 0] }}
             transition={{
               duration: 5,
-              repeat: Infinity,
+              repeat: reduced ? 0 : Infinity,
               ease: "easeInOut",
             }}
             aria-hidden="true"

@@ -85,7 +85,7 @@ function getSentiment(rating) {
     };
   }
 
-  if (rating === 3) {
+  if (Number(rating) === 3) {
     return {
       label: "Neutral",
       className: "neutral",
@@ -106,20 +106,23 @@ function Stars({ rating, size = 16 }) {
   return (
     <div
       className="mf-stars"
+      role="img"
       aria-label={`${rating} out of 5 stars`}
     >
       {[1, 2, 3, 4, 5].map((star) => (
         <Star
           key={star}
+          style={{ "--mf-star-index": star - 1 }}
+          aria-hidden="true"
           size={size}
           fill={
             star <= rating
-              ? "#f59e0b"
+              ? "#B89B5E"
               : "none"
           }
           color={
             star <= rating
-              ? "#f59e0b"
+              ? "#B89B5E"
               : "#d1d5db"
           }
         />
@@ -292,14 +295,14 @@ export default function ManageFeedback() {
       label: "Total Reviews",
       value: analytics.total,
       icon: MessageSquare,
-      color: "#7c3aed",
+      color: "#806332",
       description: "All visitor feedback",
     },
     {
       label: "Average Rating",
       value: `${analytics.average}/5`,
       icon: Star,
-      color: "#d97706",
+      color: "#806332",
       description: "Overall museum rating",
     },
     {
@@ -738,6 +741,7 @@ export default function ManageFeedback() {
 
         <motion.div
           className="mf-banner-art"
+          aria-hidden="true"
           animate={
             reduceMotion
               ? {}
@@ -867,8 +871,8 @@ export default function ManageFeedback() {
 
                         <Star
                           size={14}
-                          fill="#f59e0b"
-                          color="#f59e0b"
+                          fill="#B89B5E"
+                          color="#B89B5E"
                         />
                       </span>
 
@@ -924,7 +928,7 @@ export default function ManageFeedback() {
                       cy="70"
                       r="57"
                       fill="none"
-                      stroke="#ede9fe"
+                      stroke="#EDE6D8"
                       strokeWidth="14"
                     />
 
@@ -933,7 +937,7 @@ export default function ManageFeedback() {
                       cy="70"
                       r="57"
                       fill="none"
-                      stroke="#7c3aed"
+                      stroke="#B89B5E"
                       strokeWidth="14"
                       strokeLinecap="round"
                       pathLength={1}
@@ -980,7 +984,7 @@ export default function ManageFeedback() {
                     {
                       label: "Neutral",
                       count: analytics.neutral,
-                      color: "#f59e0b",
+                      color: "#B89B5E",
                     },
                     {
                       label: "Negative",
@@ -1083,8 +1087,8 @@ export default function ManageFeedback() {
                       <span className="mf-exhibit-rating">
                         <Star
                           size={16}
-                          fill="#f59e0b"
-                          color="#f59e0b"
+                          fill="#B89B5E"
+                          color="#B89B5E"
                         />
 
                         {item.average}

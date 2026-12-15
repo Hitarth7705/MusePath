@@ -3,15 +3,15 @@
 ======================================== */
 
 .mp-auth-page {
-  --auth-primary: #7c3aed;
-  --auth-dark: #211632;
-  --auth-muted: #756b85;
-  --auth-border: #e9e2f3;
+  --auth-primary: #80642F;
+  --auth-dark: #101C2C;
+  --auth-muted: #526173;
+  --auth-border: #E5DED0;
 
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100vh;
-  background: #fcfaff;
+  background: #F8F6F0;
 }
 
 .mp-auth-page *,
@@ -48,9 +48,9 @@
   background:
     linear-gradient(
       145deg,
-      rgba(25, 12, 44, 0.88),
-      rgba(67, 28, 110, 0.72),
-      rgba(91, 33, 182, 0.78)
+      rgba(8, 18, 31, 0.90),
+      rgba(16, 28, 44, 0.76),
+      rgba(16, 28, 44, 0.88)
     ),
     url("/images/museum-auth.jpg");
 
@@ -89,7 +89,7 @@
 .mp-auth-orb.orb-one {
   width: 260px;
   height: 260px;
-  background: #8b5cf6;
+  background: #B89B5E;
   top: -80px;
   right: -60px;
 }
@@ -97,7 +97,7 @@
 .mp-auth-orb.orb-two {
   width: 250px;
   height: 250px;
-  background: #c084fc;
+  background: #D9C59A;
   bottom: -70px;
   left: -70px;
 
@@ -107,7 +107,7 @@
 .mp-auth-orb.orb-three {
   width: 160px;
   height: 160px;
-  background: #a78bfa;
+  background: #B89B5E;
   top: 45%;
   right: 10%;
 
@@ -159,7 +159,7 @@
 
 .mp-auth-brand span {
   display: block;
-  color: #ddd6fe;
+  color: #E9DCC0;
   font-size: 9px;
   letter-spacing: 2px;
   margin-top: 4px;
@@ -183,7 +183,7 @@
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
 
-  color: #ede9fe;
+  color: #F3EBDD;
   border-radius: 30px;
 
   font-size: 10px;
@@ -201,12 +201,12 @@
 }
 
 .mp-auth-image-heading h2 em {
-  color: #c4b5fd;
+  color: #D9C59A;
 }
 
 .mp-auth-image-heading > p {
   max-width: 500px;
-  color: #ede9fe;
+  color: #F3EBDD;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -247,8 +247,8 @@
   width: 43px;
   height: 43px;
 
-  background: rgba(196, 181, 253, 0.2);
-  color: #ddd6fe;
+  background: rgba(184, 155, 94, 0.2);
+  color: #E9DCC0;
 
   border-radius: 12px;
   margin-bottom: 13px;
@@ -263,7 +263,7 @@
 .mp-auth-feature p {
   font-size: 12px;
   line-height: 1.7;
-  color: #ddd6fe;
+  color: #E9DCC0;
   margin: 0;
 }
 
@@ -283,7 +283,7 @@
 }
 
 .mp-auth-quote > svg {
-  color: #c4b5fd;
+  color: #D9C59A;
   flex-shrink: 0;
 }
 
@@ -293,7 +293,7 @@
 }
 
 .mp-auth-quote p {
-  color: #ddd6fe;
+  color: #E9DCC0;
   font-size: 12px;
   line-height: 1.7;
   margin: 6px 0 0;
@@ -315,10 +315,10 @@
   background:
     radial-gradient(
       circle at top right,
-      #f3e8ff,
+      #F0E8D7,
       transparent 40%
     ),
-    #fcfaff;
+    #F8F6F0;
 }
 
 .mp-auth-top {
@@ -377,8 +377,8 @@
   padding: 5px;
   margin-bottom: 30px;
 
-  background: #eee8f8;
-  border: 1px solid #e5dcf3;
+  background: #EEE9DF;
+  border: 1px solid #DDD4C3;
   border-radius: 13px;
 }
 
@@ -400,7 +400,7 @@
   background: white;
   color: var(--auth-primary);
 
-  box-shadow: 0 3px 10px rgba(33, 22, 50, 0.08);
+  box-shadow: 0 3px 10px rgba(16, 28, 44, 0.08);
 }
 
 .mp-auth-tabs a:hover {
@@ -424,8 +424,8 @@
 
   background: linear-gradient(
     135deg,
-    #f3e8ff,
-    #ddd6fe
+    #F0E8D7,
+    #E9DCC0
   );
 
   color: var(--auth-primary);
@@ -482,7 +482,7 @@
 }
 
 .mp-auth-field-group label {
-  color: #62556f;
+  color: #34465A;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -504,17 +504,17 @@
 }
 
 .mp-auth-input > svg {
-  color: #a78bfa;
+  color: #80642F;
   flex-shrink: 0;
 }
 
 .mp-auth-input:hover {
-  border-color: #c4b5fd;
+  border-color: #D9C59A;
 }
 
 .mp-auth-input:focus-within {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 4px #f3e8ff;
+  border-color: #B89B5E;
+  box-shadow: 0 0 0 4px #F0E8D7;
 }
 
 .mp-auth-input input {
@@ -532,7 +532,7 @@
 }
 
 .mp-auth-input input::placeholder {
-  color: #a69bb6;
+  color: #78818B;
 }
 
 .mp-auth-input input:disabled {
@@ -550,7 +550,7 @@
   background: transparent;
   border: none;
 
-  color: #9183a3;
+  color: #647181;
   cursor: pointer;
 }
 
@@ -591,7 +591,7 @@
 .mp-auth-strength-bars span {
   height: 5px;
   border-radius: 10px;
-  background: #e9e2f3;
+  background: #E5DED0;
 }
 
 .mp-auth-password-rules {
@@ -607,7 +607,7 @@
   align-items: center;
   gap: 7px;
 
-  color: #9183a3;
+  color: #647181;
   font-size: 10px;
   line-height: 1.5;
 }
@@ -626,7 +626,7 @@
 
   flex-shrink: 0;
 
-  border: 1px solid #c4b5d4;
+  border: 1px solid #B8AD98;
   border-radius: 50%;
 }
 
@@ -702,8 +702,8 @@
 
   background: linear-gradient(
     120deg,
-    #7c3aed,
-    #6d28d9
+    #80642F,
+    #34465A
   );
 
   color: white;
@@ -716,14 +716,14 @@
   cursor: pointer;
 
   box-shadow:
-    0 8px 20px rgba(124, 58, 237, 0.18);
+    0 8px 20px rgba(16, 28, 44, 0.18);
 
   transition: box-shadow 0.25s ease;
 }
 
 .mp-auth-submit:hover:not(:disabled) {
   box-shadow:
-    0 12px 28px rgba(124, 58, 237, 0.3);
+    0 12px 28px rgba(16, 28, 44, 0.3);
 }
 
 .mp-auth-submit:disabled {
@@ -779,8 +779,8 @@
   padding: 18px;
   margin-top: 28px;
 
-  background: #f5f3ff;
-  border: 1px solid #e9e2f3;
+  background: #F1ECE2;
+  border: 1px solid #E5DED0;
   border-radius: 13px;
 }
 
@@ -815,7 +815,7 @@
 
   padding-top: 15px;
 
-  color: #9183a3;
+  color: #647181;
   font-size: 11px;
 }
 
@@ -829,7 +829,7 @@
 
 .mp-auth-page button:focus-visible,
 .mp-auth-page a:focus-visible {
-  outline: 3px solid #a78bfa;
+  outline: 3px solid #B89B5E;
   outline-offset: 4px;
 }
 
@@ -962,3 +962,34 @@
     transition: none !important;
   }
 }
+/* Modern Heritage — scoped cinematic enhancements */
+.mp-auth-page { --auth-gold: #B89B5E; --auth-champagne: #D9C59A; isolation: isolate; }
+.mp-auth-page .mp-auth-image { isolation: isolate; background: #08121F; }
+.mp-auth-image::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(145deg, rgba(8,18,31,.88), rgba(16,28,44,.68), rgba(8,18,31,.91)), url("/images/museum-auth.jpg") center/cover no-repeat; animation: mp-auth-cinema 28s ease-in-out infinite alternate; }
+.mp-auth-image::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(217,197,154,.065) 1px, transparent 1px), linear-gradient(90deg, rgba(217,197,154,.065) 1px, transparent 1px), radial-gradient(ellipse at 75% 20%, rgba(184,155,94,.19), transparent 60%); background-size: 64px 64px,64px 64px,100% 100%; animation: mp-auth-grid 24s linear infinite; }
+.mp-auth-page .mp-auth-orb { opacity: .22; filter: blur(65px); }
+.mp-auth-page .mp-auth-brand-icon { color: #D9C59A; border-color: rgba(217,197,154,.45); animation: mp-auth-halo 5s ease-in-out infinite; }
+.mp-auth-page .mp-auth-image-heading h2, .mp-auth-page .mp-auth-welcome h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -.035em; }
+.mp-auth-page .mp-auth-image-tag { border-color: rgba(217,197,154,.35); }
+.mp-auth-page .mp-auth-feature { position: relative; overflow: hidden; border-color: rgba(217,197,154,.22); background: rgba(16,28,44,.48); transition: background .3s, border-color .3s, box-shadow .3s; }
+.mp-auth-page .mp-auth-feature:hover { background: rgba(52,70,90,.65); border-color: #B89B5E; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.mp-auth-feature::after, .mp-auth-submit::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 25%, rgba(217,197,154,.19) 50%, transparent 75%); transform: translateX(-120%); }
+.mp-auth-feature:hover::after, .mp-auth-submit:hover:not(:disabled)::after { animation: mp-auth-sweep .8s ease-out; }
+.mp-auth-page .mp-auth-form-section { background: radial-gradient(ellipse at 100% 0%, #EFE5D1, transparent 42%), #F8F6F0; }
+.mp-auth-page .mp-auth-tabs a.active { background: #101C2C; color: #FFF; box-shadow: 0 4px 14px rgba(16,28,44,.15); }
+.mp-auth-page .mp-auth-tabs a.active:hover { color: #FFF; }
+.mp-auth-page .mp-auth-welcome-icon { border: 1px solid #D9C59A; box-shadow: 0 6px 18px rgba(128,100,47,.10); }
+.mp-auth-page .mp-auth-input { box-shadow: 0 3px 10px rgba(16,28,44,.035); }
+.mp-auth-page .mp-auth-input:focus-within { border-color: #80642F; box-shadow: 0 0 0 4px rgba(184,155,94,.18); }
+.mp-auth-page .mp-auth-input:focus-within > svg { color: #80642F; }
+.mp-auth-page .mp-auth-input input { box-shadow: none; border: 0; background: transparent; }
+.mp-auth-page .mp-auth-submit { position: relative; overflow: hidden; background: linear-gradient(120deg,#101C2C,#34465A); color: #FFF; border: 1px solid #B89B5E; }
+.mp-auth-page .mp-auth-submit > svg:not(.mp-auth-spinner) { color: #D9C59A; transition: transform .25s; }
+.mp-auth-page .mp-auth-submit:hover:not(:disabled) > svg:not(.mp-auth-spinner) { transform: translate(3px,-3px); }
+.mp-auth-page .mp-auth-footer { background: transparent; border: 0; min-height: 0; padding: 15px 0 0; }
+@keyframes mp-auth-cinema { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes mp-auth-grid { to { background-position: 64px 64px,64px 64px,0 0; } }
+@keyframes mp-auth-halo { 0%,100% { box-shadow: 0 0 0 0 rgba(184,155,94,.15); } 50% { box-shadow: 0 0 0 9px rgba(184,155,94,.05); } }
+@keyframes mp-auth-sweep { to { transform: translateX(120%); } }
+@media (max-width: 768px) { .mp-auth-image::before, .mp-auth-image::after { animation: none; } .mp-auth-page .mp-auth-image { position: relative; } .mp-auth-page .mp-auth-form-section { min-width: 0; } }
+@media (prefers-reduced-motion: reduce) { .mp-auth-page *, .mp-auth-page *::before, .mp-auth-page *::after { animation: none !important; transition: none !important; } }

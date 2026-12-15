@@ -195,3 +195,4 @@ feedbackSchema.index({
   createdAt: -1,
 });
 export const Feedback = model("Feedback", feedbackSchema);
+export { Contact } from "./Contact.js";

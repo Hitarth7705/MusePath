@@ -1,407 +1,87 @@
-
-import React, {
-  useState,
-  useEffect,
-} from "react";
-import {
-  Link,
-  NavLink,
-  useNavigate,
-   useLocation,
-} from "react-router-dom";
-
-import {
-  Compass,
-  Menu,
-  X,
-  ArrowUpRight,
-  LogOut,
-  Linkedin,
-  Instagram,
-  Facebook,
-} from "lucide-react";
-
-import { motion } from "framer-motion";
-
+import React, { useState, useEffect, useRef } from "react";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { Compass, Menu, X, ArrowUpRight, ArrowUp, LogOut, ChevronDown, LayoutDashboard, Heart, Route, QrCode, Linkedin, Instagram, Facebook, Github } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useApp } from "../context/AppContext";
+import "./Layout.css";
 
-// ========================================
-// Social Media Configuration
-// ========================================
-
-const socialLinks = [
-  {
-    name: "LinkedIn",
-    icon: Linkedin,
-    url: "https://www.linkedin.com/in/hitarth-purani/",
-    className: "linkedin",
-  },
-  {
-    name: "Instagram",
-    icon: Instagram,
-    url: "https://www.instagram.com/hitarth_7705/",
-    className: "instagram",
-  },
-  {
-    name: "Facebook",
-    icon: Facebook,
-    url: "https://www.facebook.com/hitarth.yt",
-    className: "facebook",
-  },
+const socials = [
+  { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/hitarth-purani/" },
+  { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/hitarth_7705/" },
+  { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/hitarth.yt" },
+  { name: "GitHub", icon: Github, url: "https://github.com/Hitarth7705" },
 ];
-
-// ========================================
-// Main Layout
-// ========================================
+const publicLinks = [
+  { to: "/", label: "Home" },
+  { to: "/explore", label: "Explore exhibits" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact Us" },
+];
+const visitorLinks = [{ to: "/tours", label: "My tours", icon: Route }, { to: "/favorites", label: "Favorites", icon: Heart }];
 
 export default function Layout({ children }) {
-  const { user, logout, notice, builder } = useApp();
-
+  const { user, logout, notice, builder, authLoading } = useApp();
   const [open, setOpen] = useState(false);
-
+  const [profile, setProfile] = useState(false);
+  const profileRef = useRef(null);
+  const profileButton = useRef(null);
+  const menuButton = useRef(null);
   const navigate = useNavigate();
-const { pathname } = useLocation();
-
-// Close mobile navigation after page change.
-
-useEffect(() => {
-  setOpen(false);
-}, [pathname]);
-
-// Close navigation using Escape.
-
-useEffect(() => {
-  if (!open) return;
-
-  function handleEscape(event) {
-    if (event.key === "Escape") {
-      setOpen(false);
-    }
-  }
-
-  document.addEventListener(
-    "keydown",
-    handleEscape
-  );
-
-  return () => {
-    document.removeEventListener(
-      "keydown",
-      handleEscape
-    );
-  };
-
-}, [open]);
-  return (
-    <>
-    <a
-  href="#mp-main-content"
-  className="mp-skip-link"
->
-  Skip to main content
-</a>
-      {/* Navigation Bar */}
-
-      <header className="header">
-        <div className="shell nav">
-          <Link
-            to="/"
-            className="brand"
-            onClick={() => setOpen(false)}
-          >
-            <span className="brand-icon">
-              <Compass size={22} />
-            </span>
-
-            muse<span>path</span><i>.</i>
-          </Link>
-
-          <nav
-  id="mp-visitor-navigation"
-  aria-label="Main navigation"
-  className={
-    open ? "navlinks open" : "navlinks"
-  }
->
-  {user && (
-    <>
-      <NavLink
-        to="/about"
-        onClick={() => setOpen(false)}
-      >
-        About
-      </NavLink>
-
-      <NavLink
-        to="/explore"
-        onClick={() => setOpen(false)}
-      >
-        Explore exhibits
-      </NavLink>
-
-      <NavLink
-        to="/tours"
-        onClick={() => setOpen(false)}
-      >
-        My tours
-
-        {builder.length > 0 && (
-          <span className="count">
-            {builder.length}
-          </span>
-        )}
-      </NavLink>
-
-      <NavLink
-        to="/favorites"
-        onClick={() => setOpen(false)}
-      >
-        Favorites
-      </NavLink>
-
-      <NavLink
-        to="/scan"
-        onClick={() => setOpen(false)}
-      >
-        Scan code
-      </NavLink>
-    </>
-  )}
-</nav>
-
-          <div className="nav-right">
-            {user ? (
-              <>
-                <span className="hello">
-                  Hi, {user.name.split(" ")[0]}
-                </span>
-
-                <button
-                  className="icon-button"
-                  title="Sign out"
-                  onClick={() => {
-                    logout();
-                    navigate("/");
-                  }}
-                >
-                  <LogOut size={18} />
-                </button>
-              </>
-            ) : (
-              <Link
-                className="nav-signin"
-                to="/login"
-              >
-                Sign in
-                <ArrowUpRight size={15} />
-              </Link>
-            )}
-
-            {user && (
-  <button
-  type="button"
-  className="mobile-menu"
-  onClick={() =>
-    setOpen((previous) => !previous)
-  }
-  aria-label={
-    open
-      ? "Close navigation menu"
-      : "Open navigation menu"
-  }
-  aria-expanded={open}
-  aria-controls="mp-visitor-navigation"
->
-  {open
-    ? <X size={23} />
-    : <Menu size={23} />}
-</button>
-)}
-          </div>
+  const { pathname } = useLocation();
+  const reduced = useReducedMotion();
+  const visitor = user?.role === "visitor";
+  const admin = user?.role === "admin";
+  const name = user?.name || "Member";
+  const initials = name.trim().split(/\s+/).slice(0, 2).map(s => s[0] || "").join("").toUpperCase();
+  const links = [...publicLinks, ...(visitor ? visitorLinks : []), ...(user ? [{ to: "/scan", label: "Scan code", icon: QrCode }] : [])];
+  useEffect(() => { setOpen(false); setProfile(false); }, [pathname]);
+  useEffect(() => {
+    function key(e) { if (e.key === "Escape") { if (profile) profileButton.current?.focus(); else if (open) menuButton.current?.focus(); setOpen(false); setProfile(false); } }
+    function outside(e) { if (!profileRef.current?.contains(e.target)) setProfile(false); }
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", outside);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); };
+  }, [open, profile]);
+  function signOut() { logout(); setProfile(false); setOpen(false); navigate("/", { replace: true }); }
+  const reveal = { initial: reduced ? false : { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: reduced ? 0 : .5 } };
+  function navItems() { return links.map(({to,label}) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{label}{to === "/tours" && builder?.length > 0 && <span className="mh-count">{builder.length}</span>}</NavLink>); }
+  const brand = <><span className="mh-brand-icon"><Compass size={24}/></span><span>muse<span className="mh-gold">path.</span></span></>;
+  return <>
+    <a href="#mp-main-content" className="mp-skip-link">Skip to main content</a>
+    <header className="mh-header" data-layout="modern-heritage">
+      <div className="mh-nav-shell">
+        <Link to="/" className="mh-brand" onClick={() => setOpen(false)}>{brand}</Link>
+        <nav className="mh-desktop-nav" aria-label="Main navigation">{navItems()}</nav>
+        <div className="mh-actions">
+          {!authLoading && !user && <div className="mh-guest"><Link to="/login">Sign in</Link><Link className="mh-gold-button" to="/register">Create account <ArrowUpRight size={16}/></Link></div>}
+          {user && <div className="mh-profile" ref={profileRef}>
+            <button type="button" ref={profileButton} className="mh-profile-trigger" aria-expanded={profile} aria-controls="mh-profile-panel" onClick={() => {setProfile(p => !p); setOpen(false);}}><span className="mh-avatar">{initials}</span><span className="mh-profile-name">{name.split(" ")[0]}</span><ChevronDown size={16}/></button>
+            <AnimatePresence>{profile && <motion.div id="mh-profile-panel" className="mh-profile-panel" initial={reduced ? false : {opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:8}}>
+              <div className="mh-profile-details"><strong>{name}</strong><small>{user.email}</small><small>{admin ? "Administrator" : "Visitor"}</small></div>
+              {visitor && visitorLinks.map(({to,label,icon:Icon}) => <Link key={to} to={to} onClick={() => setProfile(false)}><Icon size={17}/>{label}</Link>)}
+              {admin && <Link to="/admin/dashboard" onClick={() => setProfile(false)}><LayoutDashboard size={17}/>Admin dashboard</Link>}
+              <button type="button" onClick={signOut}><LogOut size={17}/>Sign out</button>
+            </motion.div>}</AnimatePresence>
+          </div>}
+          <button ref={menuButton} type="button" className="mh-mobile-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mh-mobile-nav" onClick={() => {setOpen(v => !v); setProfile(false);}}>{open ? <X/> : <Menu/>}</button>
         </div>
-      </header>
-
-      {/* Notification */}
-
-      {notice && (
-  <div
-    className="toast"
-    role="status"
-    aria-live="polite"
-  >
-    {notice}
-  </div>
-)}
-
-      {/* Page Content */}
-
-<main
-  id="mp-main-content"
-  tabIndex={-1}
->
-  {children}
-</main>
-      {/* ========================================
-          Animated Footer
-      ======================================== */}
-
-      <footer className="footer">
-
-        <div
-          className="footer-glow"
-          aria-hidden="true"
-        />
-
-        <div className="shell footer-top">
-
-          {/* Footer Brand */}
-
-          <motion.div
-            className="footer-brand-section"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <Link
-              to="/"
-              className="brand footer-brand"
-            >
-              <span className="brand-icon">
-                <Compass size={20} />
-              </span>
-
-              muse<span>path</span><i>.</i>
-            </Link>
-
-            <p>
-              Art has a story. Find your way into it.
-            </p>
-          </motion.div>
-
-         {/* Quick Links */}
-
-<motion.div
-  className="footer-links"
-  initial={{ opacity: 0, y: 20 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  transition={{
-    duration: 0.6,
-    delay: 0.15,
-  }}
->
-  {user ? (
-    <>
-      <Link to="/explore">Explore</Link>
-
-      <Link to="/tours">Build a tour</Link>
-
-      <Link to="/scan">Scan an exhibit</Link>
-
-      <Link to="/favorites">Favorites</Link>
-    </>
-  ) : (
-    <>
-      <Link to="/">Home</Link>
-
-      <Link to="/login">Sign In</Link>
-
-      <Link to="/register">Create Account</Link>
-    </>
-  )}
-</motion.div>
-
-          {/* Social Media Links */}
-
-          <div className="footer-social-section">
-
-            <motion.h4
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              CONNECT WITH US
-            </motion.h4>
-
-            <div className="footer-socials">
-
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
-
-                return (
-                  <motion.a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className={
-                      `social-icon ${social.className}`
-                    }
-                    initial={{
-                      opacity: 0,
-                      scale: 0.5,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      scale: 1,
-                    }}
-                    viewport={{ once: true }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 220,
-                      damping: 16,
-                      delay: index * 0.15,
-                    }}
-                    whileHover={{
-                      y: -8,
-                      scale: 1.12,
-                      rotate: -8,
-                    }}
-                    whileTap={{
-                      scale: 0.88,
-                    }}
-                  >
-                    <Icon
-                      size={21}
-                      strokeWidth={1.8}
-                    />
-
-                    <span
-                      className="social-tooltip"
-                      aria-hidden="true"
-                    >
-                      {social.name}
-                    </span>
-                  </motion.a>
-                );
-              })}
-
-            </div>
-
-            <p className="footer-social-text">
-              Follow the journey.
-            </p>
-
-          </div>
+      </div>
+      <AnimatePresence>{open && <motion.nav id="mh-mobile-nav" className="mh-mobile-nav" aria-label="Mobile navigation" initial={reduced ? false : {opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}>{navItems()}{!authLoading && !user && <><Link to="/login" onClick={() => setOpen(false)}>Sign in</Link><Link to="/register" onClick={() => setOpen(false)}>Create account</Link></>}{admin && <Link to="/admin/dashboard">Admin dashboard</Link>}</motion.nav>}</AnimatePresence>
+    </header>
+    {notice && <div className="toast" role="status" aria-live="polite">{notice}</div>}
+    <main id="mp-main-content" tabIndex={-1}>{children}</main>
+    <footer className="mh-footer">
+      <div className="mh-footer-glow" aria-hidden="true"/>
+      <div className="mh-footer-shell">
+        <motion.div className="mh-footer-intro" {...reveal}><Link to="/" className="mh-brand">{brand}</Link><h2>History deserves to be discovered.</h2><p>Connecting people with art, culture and heritage through meaningful digital experiences.</p></motion.div>
+        <div className="mh-footer-grid">
+          <motion.div {...reveal}><h3>Discover</h3><Link to="/">Home</Link><Link to="/explore">Explore exhibits</Link><Link to="/about">About MusePath</Link></motion.div>
+          <motion.div {...reveal}><h3>Your experience</h3>{!admin && <><Link to={visitor ? "/tours" : "/login"}>Personal tours</Link><Link to={visitor ? "/favorites" : "/login"}>Saved favorites</Link></>}<Link to={user ? "/scan" : "/login"}>Scan an exhibit</Link></motion.div>
+          <motion.div {...reveal}><h3>Your account</h3>{user ? <>{admin && <Link to="/admin/dashboard">Admin dashboard</Link>}<button type="button" onClick={signOut}>Sign out</button></> : <><Link to="/login">Sign in</Link><Link to="/register">Create account</Link></>}</motion.div>
+          <motion.div {...reveal}><h3>Connect with us</h3><Link to="/contact">Contact Us</Link><p>Follow the journey.</p><div className="mh-socials">{socials.map(({name,icon:Icon,url}) => <motion.a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name} whileHover={reduced ? {} : {y:-5,rotate:-6}} whileTap={reduced ? {} : {scale:.94}}><Icon size={20}/></motion.a>)}</div></motion.div>
         </div>
-
-        {/* Footer Copyright */}
-
-        <div className="shell footer-bottom">
-          <span>
-            © {new Date().getFullYear()} MusePath.
-            Made with ❤️ by Hitarth Purani.
-          </span>
-
-          <span>
-            Discover more. Wander freely.
-          </span>
-        </div>
-
-      </footer>
-    </>
-  );
+        <div className="mh-footer-bottom"><div>© {new Date().getFullYear()} MusePath. All rights reserved.<small>Designed &amp; developed by Hitarth Purani.</small></div><button type="button" onClick={() => window.scrollTo({top:0,behavior:reduced ? "auto" : "smooth"})}>Back to top <ArrowUp size={17}/></button></div>
+      </div>
+    </footer>
+  </>;
 }

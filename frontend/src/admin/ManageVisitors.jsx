@@ -40,7 +40,7 @@ import "./ManageVisitors.css";
 const PAGE_SIZE = 12;
 
 const COLORS = [
-  "#7c3aed",
+  "#806332",
   "#2563eb",
   "#059669",
   "#db2777",
@@ -67,6 +67,7 @@ function formatDate(value) {
 }
 
 function getInitials(name = "") {
+  name = String(name ?? "");
   return (
     name
       .trim()
@@ -79,6 +80,7 @@ function getInitials(name = "") {
 }
 
 function getColor(name = "") {
+  name = String(name ?? "");
   const number = [...name].reduce(
     (sum, character) =>
       sum + character.charCodeAt(0),
@@ -278,7 +280,7 @@ export default function ManageVisitors() {
       label: "Total Visitors",
       value: analytics.totalVisitors,
       icon: Users,
-      color: "#7c3aed",
+      color: "#806332",
       description: "Registered museum visitors",
     },
     {
@@ -661,7 +663,7 @@ export default function ManageVisitors() {
           }
           transition={{
             duration: 5,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
           }}
         >
           <Users size={100} strokeWidth={1} />
@@ -839,7 +841,7 @@ export default function ManageVisitors() {
                     cy="70"
                     r="57"
                     fill="none"
-                    stroke="#ede9fe"
+                    stroke="#E5DED0"
                     strokeWidth="14"
                   />
 
@@ -848,7 +850,7 @@ export default function ManageVisitors() {
                     cy="70"
                     r="57"
                     fill="none"
-                    stroke="#7c3aed"
+                    stroke="#B89B5E"
                     strokeWidth="14"
                     strokeLinecap="round"
                     pathLength={1}

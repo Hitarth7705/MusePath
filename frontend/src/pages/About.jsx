@@ -115,6 +115,7 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 export default function About() {
+  const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
 
   const scaleX = useSpring(scrollYProgress, {
@@ -123,10 +124,10 @@ export default function About() {
   });
 
   return (
-    <main className="mp-about">
+    <div className="mp-about">
       <motion.div
         className="mp-about-progress"
-        style={{ scaleX }}
+        style={{ scaleX: reducedMotion ? scrollYProgress : scaleX }}
       />
 
       {/* HERO SECTION */}
@@ -139,13 +140,13 @@ export default function About() {
 
         <motion.div
           className="mp-about-hero-content"
-          initial={{ opacity: 0 }}
+          initial={reducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
           <motion.div
             className="mp-about-tag"
-            initial={{ y: -20, opacity: 0 }}
+            initial={reducedMotion ? false : { y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
           >
             <Sparkles size={15} />
@@ -153,7 +154,7 @@ export default function About() {
           </motion.div>
 
           <motion.h1
-            initial={{ y: 35, opacity: 0 }}
+            initial={reducedMotion ? false : { y: 35, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.7 }}
           >
@@ -162,7 +163,7 @@ export default function About() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
           >
@@ -171,7 +172,7 @@ export default function About() {
             with MusePath.
           </motion.p>
 
-          <Link to="/explore" className="mp-about-button">
+          <Link to="/" className="mp-about-button">
             Explore the Collection
             <ArrowRight size={19} />
           </Link>
@@ -230,7 +231,7 @@ export default function About() {
             connect with history in a meaningful way.
           </p>
 
-          <Link to="/explore" className="mp-about-text-link">
+          <Link to="/" className="mp-about-text-link">
             Start discovering <ArrowRight size={18} />
           </Link>
         </Reveal>
@@ -243,7 +244,7 @@ export default function About() {
           <Reveal key={stat.label} delay={index * 0.1}>
             <motion.div
               className="mp-about-stat"
-              whileHover={{ y: -6 }}
+              whileHover={reducedMotion ? undefined : { y: -6 }}
             >
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
@@ -271,7 +272,7 @@ export default function About() {
           <Reveal>
             <motion.article
               className="mp-about-mission-card"
-              whileHover={{ y: -8 }}
+              whileHover={reducedMotion ? undefined : { y: -8 }}
             >
               <div className="mp-about-icon">
                 <Target size={30} />
@@ -291,7 +292,7 @@ export default function About() {
           <Reveal delay={0.15}>
             <motion.article
               className="mp-about-mission-card"
-              whileHover={{ y: -8 }}
+              whileHover={reducedMotion ? undefined : { y: -8 }}
             >
               <div className="mp-about-icon">
                 <Eye size={30} />
@@ -336,7 +337,7 @@ export default function About() {
               >
                 <motion.article
                   className="mp-about-feature"
-                  whileHover={{ y: -8, scale: 1.02 }}
+                  whileHover={reducedMotion ? undefined : { y: -8, scale: 1.02 }}
                   transition={{
                     type: "spring",
                     stiffness: 250,
@@ -407,12 +408,12 @@ export default function About() {
           and unforgettable stories.
         </p>
 
-        <Link to="/explore" className="mp-about-button">
+        <Link to="/" className="mp-about-button">
           Begin Your Journey
           <ArrowRight size={20} />
         </Link>
       </Reveal>
       <AboutSections />
-    </main>
+    </div>
   );
 }

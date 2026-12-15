@@ -219,8 +219,14 @@ function AuthForm({ register }) {
     }
 
     if (!form.password) {
-      return "Please enter your password.";
-    }
+  return "Please enter your password.";
+}
+
+if (
+  new TextEncoder().encode(form.password).length > 72
+) {
+  return "Password must not exceed 72 bytes.";
+}
 
     if (register) {
       if (form.password.length < 8) {
@@ -273,13 +279,16 @@ function AuthForm({ register }) {
       }
 
       const response = await api.post(
-        register ? "/auth/register" : "/auth/login",
-        payload,
-        {
-          timeout: 20000,
-        }
-      );
-
+  register ? "/auth/register" : "/auth/login",
+  payload,
+  {
+    timeout: 20000,
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  }
+);
       const { user, token } = response.data;
 
       if (!user || !token) {
@@ -293,14 +302,14 @@ function AuthForm({ register }) {
       // Preserve role-based redirection
 
       if (user.role === "admin") {
-        navigate("/admin/dashboard", {
-          replace: true,
-        });
-      } else {
-        navigate("/explore", {
-          replace: true,
-        });
-      }
+  navigate("/admin/dashboard", {
+    replace: true,
+  });
+} else {
+  navigate("/", {
+    replace: true,
+  });
+}
 
     } catch (err) {
       if (err.response?.status === 401) {
@@ -472,9 +481,9 @@ function AuthForm({ register }) {
         <div className="mp-auth-top">
 
           <Link to="/" className="mp-auth-back">
-            <ArrowLeft size={17} />
-            Back to home
-          </Link>
+  <ArrowLeft size={17} />
+  Explore exhibits
+</Link>
 
           <span className="mp-auth-secure">
             <ShieldCheck size={16} />
@@ -707,9 +716,9 @@ function AuthForm({ register }) {
                         key={level}
                         animate={{
                           backgroundColor:
-                            level <= strength.score
-                              ? strength.color
-                              : "#e9e2f3",
+  level <= strength.score
+    ? strength.color
+    : "#E5DED0",
                         }}
                       />
 

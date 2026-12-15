@@ -135,99 +135,90 @@ export default function HeroArtifact() {
           />
         ))}
 
-        {/* Central floating crystal */}
+        {/* Central Golden Heritage Artifact */}
 
-        <motion.div
-          className="artifact-crystal"
-          animate={
-            reducedMotion
-              ? { y: 0 }
-              : {
-                  y: [0, -22, 0],
-                  rotate: [-3, 3, -3],
-                }
-          }
-          transition={{
-            duration: 6,
-            repeat: reducedMotion ? 0 : Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <svg
-            viewBox="0 0 200 240"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient
-                id="crystalGradient"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop
-                  offset="0%"
-                  stopColor="#ede9fe"
-                />
+<motion.div
+  className="artifact-crystal"
+  animate={
+    reducedMotion
+      ? { y: 0, rotate: 0 }
+      : {
+          y: [0, -22, 0],
+          rotate: [-3, 3, -3],
+        }
+  }
+  transition={{
+    duration: 6,
+    repeat: reducedMotion ? 0 : Infinity,
+    ease: "easeInOut",
+  }}
+>
+  <svg
+    viewBox="0 0 200 240"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient
+        id="crystalGradient"
+        x1="0%"
+        y1="0%"
+        x2="100%"
+        y2="100%"
+      >
+        <stop offset="0%" stopColor="#F5E8C8" />
 
-                <stop
-                  offset="45%"
-                  stopColor="#a78bfa"
-                />
+        <stop offset="45%" stopColor="#D9C59A" />
 
-                <stop
-                  offset="100%"
-                  stopColor="#4c1d95"
-                />
-              </linearGradient>
-            </defs>
+        <stop offset="100%" stopColor="#705323" />
+      </linearGradient>
+    </defs>
 
-            <polygon
-              points="100,5 180,75 165,175 100,235 35,175 20,75"
-              fill="url(#crystalGradient)"
-              stroke="#ddd6fe"
-              strokeWidth="1.5"
-            />
+    <polygon
+      points="100,5 180,75 165,175 100,235 35,175 20,75"
+      fill="url(#crystalGradient)"
+      stroke="#E9D6AD"
+      strokeWidth="1.5"
+    />
 
-            <polygon
-              points="100,5 100,120 20,75"
-              fill="#ddd6fe"
-            />
+    <polygon
+      points="100,5 100,120 20,75"
+      fill="#F5E8C8"
+    />
 
-            <polygon
-              points="100,5 180,75 100,120"
-              fill="#a78bfa"
-            />
+    <polygon
+      points="100,5 180,75 100,120"
+      fill="#D9C59A"
+    />
 
-            <polygon
-              points="20,75 100,120 35,175"
-              fill="#c4b5fd"
-            />
+    <polygon
+      points="20,75 100,120 35,175"
+      fill="#E9D6AD"
+    />
 
-            <polygon
-              points="180,75 100,120 165,175"
-              fill="#7c3aed"
-            />
+    <polygon
+      points="180,75 100,120 165,175"
+      fill="#B89B5E"
+    />
 
-            <polygon
-              points="35,175 100,120 100,235"
-              fill="#8b5cf6"
-            />
+    <polygon
+      points="35,175 100,120 100,235"
+      fill="#A48649"
+    />
 
-            <polygon
-              points="165,175 100,120 100,235"
-              fill="#4c1d95"
-            />
+    <polygon
+      points="165,175 100,120 100,235"
+      fill="#705323"
+    />
 
-            <path
-              d="M100 5V235 M20 75L165 175 M180 75L35 175"
-              stroke="#ffffff"
-              strokeWidth="1"
-              opacity="0.35"
-              fill="none"
-            />
-          </svg>
-        </motion.div>
+    <path
+      d="M100 5V235 M20 75L165 175 M180 75L35 175"
+      stroke="#FFF8E7"
+      strokeWidth="1"
+      opacity="0.45"
+      fill="none"
+    />
+  </svg>
+</motion.div>
 
         {/* Crystal platform */}
 

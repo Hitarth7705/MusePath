@@ -9,6 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
+  useReducedMotion,
 } from "framer-motion";
 
 import {
@@ -271,6 +272,7 @@ function extractCode(raw) {
 
 export default function Scan() {
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
 
   const { user } = useApp();
 
@@ -490,155 +492,49 @@ export default function Scan() {
   // Find Exhibit
   // ========================================
 
-  /* async function lookup(raw) {
+  async function lookup(raw) {
     if (lookupLock.current) return;
-
-    const value = extractCode(raw);
-
-    if (!value) {
-      setError("Please enter a valid exhibit code.");
+    const value = String(raw || "").trim();
+    if (!value || value.length > 200) {
+      setError("Enter a valid exhibit code or QR link.");
       return;
     }
-
-    if (value.length > 100) {
-      setError("The exhibit code is too long.");
-      return;
-    }
-
+    let exhibitId = null;
+    let extracted = extractCode(value);
+    try {
+      const url = new URL(value);
+      if (!["http:", "https:"].includes(url.protocol)) {
+        setError("Unsupported QR link.");
+        return;
+      }
+      const parts = url.pathname.split("/").filter(Boolean);
+      const last = parts[parts.length - 1];
+      if (!url.searchParams.get("code") && parts[parts.length - 2] === "exhibit" && /^[a-fA-F0-9]{24}$/.test(last || "")) exhibitId = last;
+    } catch { /* Plain exhibit code */ }
+    if (!extracted && !exhibitId) { setError("Invalid exhibit code."); return; }
     lookupLock.current = true;
-
     setError("");
     setSearching(true);
-
     stopCamera();
-
     const controller = new AbortController();
-
     requestRef.current = controller;
-
     try {
-      const response = await api.get(
-        `/exhibits/code/${encodeURIComponent(value)}`,
-        {
-          signal: controller.signal,
-        }
-      );
-
-      if (
-        !mountedRef.current ||
-        controller.signal.aborted
-      ) {
-        return;
-      }
-
-      const item = response.data;
-
-      if (!item?._id) {
-        throw new Error("Invalid exhibit response");
-      }
-
-      saveHistory(item, value);
-
-      navigate(`/exhibit/${item._id}`);
-
+      const endpoint = exhibitId ? `/exhibits/${exhibitId}` : `/exhibits/code/${encodeURIComponent(extracted)}`;
+      const { data } = await api.get(endpoint, { signal: controller.signal });
+      if (!mountedRef.current || controller.signal.aborted) return;
+      if (!data?._id) throw new Error("Invalid exhibit response");
+      saveHistory(data, extracted);
+      navigate(`/exhibit/${data._id}`);
     } catch (err) {
-      if (
-        controller.signal.aborted ||
-        !mountedRef.current
-      ) {
-        return;
-      }
-
-      if (err.response?.status === 404) {
-        setError(
-          `No exhibit found for "${value}". Check the code and try again.`
-        );
-
-      } else if (err.response?.status === 401) {
-        setError(
-          "Your session has expired. Please sign in again."
-        );
-
-      } else if (!err.response) {
-        setError(
-          "Unable to connect to MusePath. Check your internet or backend connection."
-        );
-
-      } else {
-        setError(
-          err.response?.data?.message ||
-          "Unable to find the exhibit. Please try again."
-        );
-      }
-
+      if (!mountedRef.current || controller.signal.aborted) return;
+      setError(err.response?.status === 404 ? "Exhibit not found. Check the code and try again." : err.response?.status === 401 ? "Your session has expired. Please sign in again." : !err.response ? "Unable to connect or read the exhibit. Please try again." : "Unable to find this exhibit. Please try again.");
     } finally {
+      if (requestRef.current === controller) requestRef.current = null;
       lookupLock.current = false;
-
-      if (mountedRef.current) {
-        setSearching(false);
-      }
+      if (mountedRef.current) setSearching(false);
     }
-  } */
-async function lookup(raw) {
-  const value = String(raw || "").trim();
-
-  if (!value) {
-    setError("Enter an exhibit code.");
-    return;
   }
 
-  setError("");
-
-  let extracted = value;
-  let exhibitId = null;
-
-  try {
-    const url = new URL(value);
-
-    const parts = url.pathname
-      .split("/")
-      .filter(Boolean);
-
-    const queryCode =
-      url.searchParams.get("code");
-
-    const lastPart =
-      parts[parts.length - 1];
-
-    if (queryCode) {
-      extracted = queryCode;
-    } else if (
-      parts[parts.length - 2] === "exhibit" &&
-      /^[a-fA-F0-9]{24}$/.test(lastPart || "")
-    ) {
-      exhibitId = lastPart;
-    } else {
-      extracted = lastPart || value;
-    }
-  } catch {
-    // The visitor entered a normal exhibit code.
-  }
-
-  try {
-    const endpoint = exhibitId
-      ? `/exhibits/${exhibitId}`
-      : `/exhibits/code/${
-          encodeURIComponent(
-            extracted.toUpperCase()
-          )
-        }`;
-
-    const { data } = await api.get(endpoint);
-
-    navigate(`/exhibit/${data._id}`);
-  } catch {
-    setError(
-      "Unable to find this exhibit. " +
-      "Please check the QR code or enter " +
-      "the exhibit code manually."
-    );
-  }
-}
   // ========================================
   // Start QR Scanner
   // ========================================
@@ -725,7 +621,6 @@ async function lookup(raw) {
             if (!isCurrent()) return;
 
             if (result && !lookupLock.current) {
-              scannerControls?.stop();
 
               lookup(result.getText());
             }
@@ -868,10 +763,10 @@ async function lookup(raw) {
 
         <motion.div
           className="mp-scan-hero-icon"
-          animate={{ y: [0, -10, 0] }}
+          animate={reduceMotion ? { y: 0 } : { y: [0, -10, 0] }}
           transition={{
             duration: 4,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
             ease: "easeInOut",
           }}
           aria-hidden="true"
@@ -887,7 +782,7 @@ async function lookup(raw) {
           Connection Status
       ======================================== */}
 
-      <div className={`mp-scan-status ${status.type}`}>
+      <div className={`mp-scan-status ${status.type}`} role="status">
 
         <StatusIcon size={21} />
 
@@ -974,7 +869,7 @@ async function lookup(raw) {
 
             )}
 
-            <div className="mp-scan-frame">
+            <div className="mp-scan-frame" aria-hidden="true">
 
               <span className="corner top-left" />
 
@@ -1579,7 +1474,7 @@ async function lookup(raw) {
 
         </div>
 
-        <Link to="/explore">
+        <Link to="/">
 
           Explore exhibits
 

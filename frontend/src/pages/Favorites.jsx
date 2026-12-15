@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
+  useReducedMotion,
 } from "framer-motion";
 
 import {
@@ -74,6 +75,7 @@ const stagger = {
 // ========================================
 
 export default function Favorites() {
+  const reduceMotion = useReducedMotion();
   const {
     favorites,
     user,
@@ -131,7 +133,7 @@ export default function Favorites() {
         setAllExhibits(
           Array.isArray(data)
             ? data
-            : Array.isArray(data.exhibits)
+            : Array.isArray(data?.exhibits)
             ? data.exhibits
             : []
         );
@@ -288,7 +290,7 @@ export default function Favorites() {
   // ========================================
 
   const distribution = useMemo(() => {
-    const counts = {};
+    const counts = Object.create(null);
 
     savedExhibits.forEach((item) => {
       const name = item.category || "Other";
@@ -443,7 +445,7 @@ export default function Favorites() {
           >
 
             <Link
-              to="/explore"
+              to="/"
               className="btn btn-dark"
             >
               <Compass size={18} />
@@ -469,11 +471,11 @@ export default function Favorites() {
         <motion.div
           className="mp-fav-hero-art"
           animate={{
-            y: [0, -10, 0],
+            y: reduceMotion ? 0 : [0, -10, 0],
           }}
           transition={{
             duration: 4,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
             ease: "easeInOut",
           }}
           aria-hidden="true"
@@ -487,17 +489,17 @@ export default function Favorites() {
 
             <motion.div
               animate={{
-                scale: [1, 1.1, 1],
+                scale: reduceMotion ? 1 : [1, 1.1, 1],
               }}
               transition={{
                 duration: 2.5,
-                repeat: Infinity,
+                repeat: reduceMotion ? 0 : Infinity,
               }}
             >
               <Heart
                 size={78}
                 strokeWidth={1.4}
-                fill="#ddd6fe"
+                fill="#D9C59A"
               />
             </motion.div>
 
@@ -538,7 +540,7 @@ export default function Favorites() {
               className="mp-fav-stat"
               key={stat.label}
               variants={reveal}
-              whileHover={{ y: -5 }}
+              whileHover={reduceMotion ? undefined : { y: -5 }}
             >
 
               <div className="mp-fav-stat-icon">
@@ -713,7 +715,7 @@ export default function Favorites() {
                 <motion.button
                   key={item}
                   type="button"
-                  whileTap={{ scale: 0.95 }}
+                  whileTap={reduceMotion ? undefined : { scale: 0.95 }}
                   className={
                     category === item
                       ? "active"
@@ -859,11 +861,11 @@ export default function Favorites() {
             <motion.div
               className="mp-fav-empty-icon"
               animate={{
-                scale: [1, 1.08, 1],
+                scale: reduceMotion ? 1 : [1, 1.08, 1],
               }}
               transition={{
                 duration: 3,
-                repeat: Infinity,
+                repeat: reduceMotion ? 0 : Infinity,
               }}
             >
               <Heart size={48} />
@@ -880,7 +882,7 @@ export default function Favorites() {
             </p>
 
             <Link
-              to={user ? "/explore" : "/login"}
+              to={user ? "/" : "/login"}
               className="btn btn-dark"
             >
               {user
@@ -1015,7 +1017,7 @@ export default function Favorites() {
 
               </div>
 
-              <Link to="/explore">
+              <Link to="/">
                 Discover more exhibits
 
                 <ArrowUpRight size={17} />
@@ -1060,7 +1062,7 @@ export default function Favorites() {
             </div>
 
             <Link
-              to="/explore"
+              to="/"
               className="mp-fav-text-link"
             >
               View all exhibits
@@ -1199,7 +1201,7 @@ export default function Favorites() {
                 className="mp-fav-tip"
                 key={tip.title}
                 variants={reveal}
-                whileHover={{ y: -5 }}
+                whileHover={reduceMotion ? undefined : { y: -5 }}
               >
 
                 <div className="mp-fav-tip-icon">
@@ -1248,7 +1250,7 @@ export default function Favorites() {
 
         </div>
 
-        <Link to="/explore">
+        <Link to="/">
           Explore collection
 
           <ArrowUpRight size={18} />

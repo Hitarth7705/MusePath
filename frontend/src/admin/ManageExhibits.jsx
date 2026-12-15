@@ -351,7 +351,7 @@ export default function ManageExhibits() {
   ).length;
 
   const audioCount = items.filter(
-    (item) => item.audioText?.trim()
+    (item) => (item.audioText?.trim() || item.audio)
   ).length;
 
   const statistics = [
@@ -359,15 +359,15 @@ export default function ManageExhibits() {
       title: "Total Exhibits",
       value: items.length,
       icon: Landmark,
-      color: "#7c3aed",
-      background: "#f3e8ff",
+      color: "#101C2C",
+      background: "#F1E8D6",
     },
     {
       title: "Categories",
       value: categories.length,
       icon: Layers,
-      color: "#2563eb",
-      background: "#eff6ff",
+      color: "#34465A",
+      background: "#E8EDF1",
     },
     {
       title: "Featured Exhibits",
@@ -809,7 +809,7 @@ export default function ManageExhibits() {
           }
           transition={{
             duration: 4,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
           }}
         >
           <Landmark
@@ -1018,7 +1018,7 @@ export default function ManageExhibits() {
           </button>
         </div>
 
-        <div className="mex-results">
+        <div className="mex-results" aria-live="polite">
           {filteredItems.length} exhibits found
         </div>
 
@@ -1169,14 +1169,14 @@ export default function ManageExhibits() {
                     <td>
                       <span
                         className={
-                          item.audioText?.trim()
+                          (item.audioText?.trim() || item.audio)
                             ? "mex-audio available"
                             : "mex-audio unavailable"
                         }
                       >
                         <Headphones size={13} />
 
-                        {item.audioText?.trim()
+                        {(item.audioText?.trim() || item.audio)
                           ? "Available"
                           : "Missing"}
                       </span>
@@ -1261,14 +1261,14 @@ export default function ManageExhibits() {
                   <div className="mex-card-footer">
                     <span
                       className={
-                        item.audioText?.trim()
+                        (item.audioText?.trim() || item.audio)
                           ? "mex-audio available"
                           : "mex-audio unavailable"
                       }
                     >
                       <Headphones size={14} />
 
-                      {item.audioText?.trim()
+                      {(item.audioText?.trim() || item.audio)
                         ? "Audio ready"
                         : "No audio"}
                     </span>
@@ -1395,7 +1395,7 @@ export default function ManageExhibits() {
             onClose={() => setModal(false)}
           >
             <form
-              className="mex-form"
+              className="mex-form" aria-busy={saving}
               onSubmit={saveExhibit}
             >
               <div className="mex-form-content">

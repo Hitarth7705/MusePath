@@ -40,7 +40,7 @@ const token = (user) =>
 
 r.post("/register", async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body || {};
 
     if (
       typeof name !== "string" ||
@@ -81,10 +81,11 @@ r.post("/register", async (req, res, next) => {
       role: "visitor",
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       user: safe(user),
       token: token(user),
     });
+
   } catch (error) {
     next(error);
   }
@@ -96,29 +97,53 @@ r.post("/register", async (req, res, next) => {
 
 r.post("/login", async (req, res, next) => {
   try {
-    const email = String(req.body.email || "")
-      .toLowerCase()
-      .trim();
 
-    const password = String(req.body.password || "");
-
-    const user = await User.findOne({
-      email,
-    });
+    // Validate incoming request
+    const { email, password } = req.body || {};
 
     if (
-      !user ||
-      !(await bcrypt.compare(password, user.password))
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof password !== "string" ||
+      !password ||
+      Buffer.byteLength(password, "utf8") > 72
     ) {
+      return res.status(400).json({
+        message: "Valid email and password are required",
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+
+    // Find registered user
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
+
+    if (!user) {
       return res.status(401).json({
         message: "Incorrect email or password",
       });
     }
 
-    res.json({
+    // Verify password
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      user.password
+    );
+
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        message: "Incorrect email or password",
+      });
+    }
+
+    // Return authenticated user
+    return res.status(200).json({
       user: safe(user),
       token: token(user),
     });
+
   } catch (error) {
     next(error);
   }
@@ -129,7 +154,7 @@ r.post("/login", async (req, res, next) => {
 // ========================================
 
 r.get("/me", auth, (req, res) => {
-  res.json(safe(req.user));
+  return res.json(safe(req.user));
 });
 
 export default r;

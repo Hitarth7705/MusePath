@@ -8,6 +8,7 @@ import React, {
 import {
   Link,
   useParams,
+  useNavigate,
 } from "react-router-dom";
 
 import {
@@ -88,6 +89,12 @@ const stagger = {
 
 export default function Exhibit() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const visitorAction = (action) => {
+    if (!user) { navigate("/login"); return; }
+    if (user.role !== "visitor") { setNotice("This feature is available to visitor accounts."); return; }
+    action();
+  };
 
   const {
     user,
@@ -139,6 +146,7 @@ const activeId = useRef(id);
     activeId.current = id;
 
     const controller = new AbortController();
+    const previousAudio = recordedAudioRef.current;
 
     setLoading(true);
     setError("");
@@ -241,6 +249,8 @@ const activeId = useRef(id);
 
     return () => {
       controller.abort();
+      previousAudio?.pause();
+      recordedAudioRef.current?.pause();
       activeId.current = null;
 
       utterance.current = null;
@@ -428,7 +438,12 @@ const activeId = useRef(id);
     e.preventDefault();
 
     if (!user) {
-      setNotice("Sign in to leave feedback.");
+      navigate("/login");
+      return;
+    }
+
+    if (user.role !== "visitor") {
+      setNotice("Only visitors can leave feedback.");
       return;
     }
 
@@ -531,7 +546,7 @@ const activeId = useRef(id);
           </button>
 
           <Link
-            to="/explore"
+            to="/"
             className="btn btn-secondary"
           >
             Back to collection
@@ -615,7 +630,7 @@ const activeId = useRef(id);
           <motion.div variants={reveal}>
 
             <Link
-              to="/explore"
+              to="/"
               className="mp-detail-back"
             >
               <ArrowLeft size={17} />
@@ -671,7 +686,7 @@ const activeId = useRef(id);
               </span>
             )}
 
-            {narration && (
+            {(narration || item.audio) && (
               <span>
                 <Headphones size={17} />
                 Audio narration available
@@ -698,7 +713,7 @@ const activeId = useRef(id);
 
       <div className="shell mp-detail-layout">
 
-        <main className="mp-detail-main">
+        <div className="mp-detail-main">
 
           {/* Historical Story */}
 
@@ -982,6 +997,7 @@ const activeId = useRef(id);
 
             {/* Feedback Form */}
 
+            {user?.role === "visitor" ? (
             <form
               className="mp-feedback-form"
               onSubmit={submit}
@@ -1038,6 +1054,7 @@ const activeId = useRef(id);
               </div>
 
               <textarea
+                aria-label="Your exhibit feedback"
                 required
                 maxLength={1000}
                 value={comment}
@@ -1070,6 +1087,13 @@ const activeId = useRef(id);
               </div>
 
             </form>
+            ) : (
+              <div className="mp-feedback-form mp-review-signin">
+                <h3>Share your experience</h3>
+                <p>{user ? "Feedback is available to visitor accounts." : "Sign in to rate this exhibit and share your discoveries."}</p>
+                {!user && <Link className="mp-detail-action primary" to="/login">Sign in to review <ArrowUpRight size={16} /></Link>}
+              </div>
+            )}
 
             {/* Visitor Reviews */}
 
@@ -1178,7 +1202,7 @@ const activeId = useRef(id);
 
           </motion.section>
 
-        </main>
+        </div>
 
         {/* ========================================
             Exhibit Sidebar
@@ -1264,7 +1288,9 @@ const activeId = useRef(id);
               type="button"
               whileTap={{ scale: 0.97 }}
               className="mp-detail-action primary"
-              onClick={() => toggleBuilder(item)}
+              onClick={() => visitorAction(() => toggleBuilder(item))}
+              aria-pressed={added}
+              disabled={Boolean(user && user.role !== "visitor")}
             >
 
               {added
@@ -1284,7 +1310,9 @@ const activeId = useRef(id);
                 "mp-detail-action secondary " +
                 (saved ? "saved" : "")
               }
-              onClick={() => toggleFavorite(id)}
+              onClick={() => visitorAction(() => toggleFavorite(id))}
+              aria-pressed={saved}
+              disabled={Boolean(user && user.role !== "visitor")}
             >
 
               <Heart
@@ -1575,11 +1603,11 @@ const activeId = useRef(id);
             </div>
 
             <Link
-              to="/tours"
+              to={user?.role === "visitor" ? "/tours" : user ? "/admin/dashboard" : "/login"}
               className="mp-sidebar-link"
             >
 
-              Explore my tours
+              {user?.role === "visitor" ? "Explore my tours" : user ? "Admin dashboard" : "Sign in to plan a tour"}
 
               <ArrowUpRight size={17} />
 
@@ -1627,7 +1655,7 @@ const activeId = useRef(id);
             </div>
 
             <Link
-              to="/explore"
+              to="/"
               className="btn btn-secondary"
             >
 

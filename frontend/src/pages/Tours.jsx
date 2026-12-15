@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
+  useReducedMotion,
 } from "framer-motion";
 
 import {
@@ -61,8 +62,8 @@ const tourThemes = [
       "Archaeology",
     ],
     icon: Landmark,
-    color: "#7c3aed",
-    background: "#f3e8ff",
+    color: "#806332",
+    background: "#F2EBDD",
     level: "Beginner friendly",
   },
   {
@@ -75,8 +76,8 @@ const tourThemes = [
       "Sculpture",
     ],
     icon: Palette,
-    color: "#db2777",
-    background: "#fce7f3",
+    color: "#805C42",
+    background: "#F2E7DC",
     level: "Creative exploration",
   },
   {
@@ -90,8 +91,8 @@ const tourThemes = [
       "Technology",
     ],
     icon: Telescope,
-    color: "#2563eb",
-    background: "#dbeafe",
+    color: "#34465A",
+    background: "#E6EBEF",
     level: "Curious minds",
   },
   {
@@ -105,8 +106,8 @@ const tourThemes = [
       "Heritage",
     ],
     icon: Globe,
-    color: "#059669",
-    background: "#d1fae5",
+    color: "#536B58",
+    background: "#E5ECE4",
     level: "Cultural discovery",
   },
 ];
@@ -153,6 +154,7 @@ function getDuration(exhibits) {
 // ========================================
 
 export default function Tours() {
+  const reduceMotion = useReducedMotion();
   const {
     user,
     builder,
@@ -313,7 +315,7 @@ export default function Tours() {
     document
       .getElementById("mp-tour-builder")
       ?.scrollIntoView({
-        behavior: "smooth",
+        behavior: reduceMotion ? "auto" : "smooth",
         block: "start",
       });
   }
@@ -502,7 +504,7 @@ export default function Tours() {
       document
         .getElementById("mp-active-tour")
         ?.scrollIntoView({
-          behavior: "smooth",
+          behavior: reduceMotion ? "auto" : "smooth",
         });
     }, 100);
   }
@@ -602,7 +604,7 @@ export default function Tours() {
           >
 
             <Link
-              to="/explore"
+              to="/"
               className="btn btn-dark"
             >
               <Plus size={18} />
@@ -626,12 +628,12 @@ export default function Tours() {
         <motion.div
           className="mp-tour-hero-art"
           animate={{
-            y: [0, -12, 0],
-            rotate: [0, 4, 0],
+            y: reduceMotion ? 0 : [0, -12, 0],
+            rotate: reduceMotion ? 0 : [0, 4, 0],
           }}
           transition={{
             duration: 5,
-            repeat: Infinity,
+            repeat: reduceMotion ? 0 : Infinity,
             ease: "easeInOut",
           }}
           aria-hidden="true"
@@ -1038,11 +1040,11 @@ export default function Tours() {
                 <motion.div
                   className="mp-builder-empty-icon"
                   animate={{
-                    y: [0, -7, 0],
+                    y: reduceMotion ? 0 : [0, -7, 0],
                   }}
                   transition={{
                     duration: 3,
-                    repeat: Infinity,
+                    repeat: reduceMotion ? 0 : Infinity,
                   }}
                 >
                   <Compass size={52} />
@@ -1059,7 +1061,7 @@ export default function Tours() {
                 </p>
 
                 <Link
-                  to="/explore"
+                  to="/"
                   className="btn btn-secondary"
                 >
                   Browse exhibits
@@ -1672,7 +1674,7 @@ export default function Tours() {
 
         </div>
 
-        <Link to="/explore">
+        <Link to="/">
           Explore collection
 
           <ArrowUpRight size={18} />

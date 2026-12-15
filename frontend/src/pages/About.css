@@ -1,28 +1,14 @@
-
-/* =========================================
-   MUSEPATH — ABOUT PAGE
-   Matches modern-theme.css
-========================================= */
-
+/* MusePath — Modern Heritage About page */
 .mp-about {
-  --about-primary: var(--modern-primary, #6d28d9);
-  --about-secondary: var(--modern-secondary, #9333ea);
-  --about-bg: var(--modern-bg, #f7f7fc);
-  --about-card: var(--modern-white, #ffffff);
-  --about-text: var(--modern-text, #17172f);
-  --about-muted: var(--modern-muted, #64748b);
-  --about-border: var(--modern-border, #e5e1f0);
-
-  --about-gradient: var(
-    --modern-gradient,
-    linear-gradient(135deg, #6d28d9, #9333ea)
-  );
-
-  --about-shadow: var(
-    --modern-shadow,
-    0 15px 45px rgba(30, 27, 75, 0.08)
-  );
-
+  --about-primary: #806332;
+  --about-secondary: #B89B5E;
+  --about-bg: #F8F6F0;
+  --about-card: #FFFFFF;
+  --about-text: #101C2C;
+  --about-muted: #34465A;
+  --about-border: #E5DED0;
+  --about-gradient: linear-gradient(135deg, #101C2C, #34465A);
+  --about-shadow: 0 15px 45px rgba(16,28,44,.08);
   position: relative;
   min-height: 100vh;
   background: transparent;
@@ -63,9 +49,9 @@
 
   background: linear-gradient(
     90deg,
-    #7c3aed,
-    #c084fc,
-    #2dd4bf
+    #B89B5E,
+    #D9C59A,
+    #806332
   );
 }
 
@@ -104,8 +90,8 @@
   gap: 8px;
   padding: 10px 17px;
   border-radius: 30px;
-  background: #ede9fe;
-  border: 1px solid #ddd6fe;
+  background: #F1EBDD;
+  border: 1px solid #E5DED0;
   color: var(--about-primary);
   font-size: 11px;
   font-weight: 700;
@@ -126,9 +112,9 @@
 
   background: linear-gradient(
     100deg,
-    #6d28d9,
-    #9333ea,
-    #7c3aed
+    #806332,
+    #A17D40,
+    #B89B5E
   );
 
   background-size: 200% 200%;
@@ -167,19 +153,19 @@
   filter: blur(75px);
 }
 
-.mp-orbit-one {
+.mp-about-hero .mp-about-orbit.mp-orbit-one {
   width: 260px;
   height: 260px;
-  background: rgba(167, 139, 250, 0.16);
+  background: rgba(184, 155, 94, 0.16);
   top: -100px;
   right: -60px;
   animation: aboutFloat 8s ease-in-out infinite;
 }
 
-.mp-orbit-two {
+.mp-about-hero .mp-about-orbit.mp-orbit-two {
   width: 240px;
   height: 240px;
-  background: rgba(45, 212, 191, 0.12);
+  background: rgba(217, 197, 154, 0.12);
   bottom: -100px;
   left: -60px;
   animation: aboutFloat 10s ease-in-out infinite reverse;
@@ -217,7 +203,7 @@
   font-weight: 600;
   text-decoration: none;
 
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.22);
+  box-shadow: 0 6px 18px rgba(16, 28, 44, 0.22);
 
   transition:
     transform 0.3s ease,
@@ -229,12 +215,12 @@
   color: #ffffff;
   background: linear-gradient(
     135deg,
-    #5b21b6,
-    #7e22ce
+    #08121F,
+    #34465A
   );
 
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.3);
+  box-shadow: 0 12px 30px rgba(16, 28, 44, 0.3);
 }
 
 .mp-about-button svg {
@@ -299,7 +285,7 @@
   min-width: 0;
   border-radius: 20px;
   overflow: hidden;
-  background: #ede9fe;
+  background: #F1EBDD;
   border: 1px solid var(--about-border);
   box-shadow: var(--about-shadow);
 }
@@ -413,8 +399,8 @@
 }
 
 .mp-about-stat:hover {
-  border-color: #c4b5fd;
-  box-shadow: 0 15px 35px rgba(124, 58, 237, 0.12);
+  border-color: #D9C59A;
+  box-shadow: 0 15px 35px rgba(16, 28, 44, 0.12);
 }
 
 .mp-about-stat::before {
@@ -465,8 +451,8 @@
 }
 
 .mp-about-mission-card:hover {
-  border-color: #c4b5fd;
-  box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+  border-color: #D9C59A;
+  box-shadow: 0 20px 45px rgba(16, 28, 44, 0.12);
 }
 
 .mp-about-icon {
@@ -477,7 +463,7 @@
   align-items: center;
   justify-content: center;
 
-  background: #ede9fe;
+  background: #F1EBDD;
   color: var(--about-primary);
   border-radius: 15px;
   margin-bottom: 22px;
@@ -490,8 +476,8 @@
 
 .mp-about-mission-grid > div:nth-child(2)
 .mp-about-icon {
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #E8EDF0;
+  color: #34465A;
 }
 
 .mp-about-mission-card:hover .mp-about-icon {
@@ -528,7 +514,7 @@
   background: var(--about-card);
   border: 1px solid var(--about-border);
   border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(30, 27, 75, 0.04);
+  box-shadow: 0 5px 20px rgba(16, 28, 44, 0.04);
   overflow: hidden;
 
   transition:
@@ -538,8 +524,8 @@
 }
 
 .mp-about-feature:hover {
-  background: #faf8ff;
-  border-color: #c4b5fd;
+  background: #FBF9F4;
+  border-color: #D9C59A;
   box-shadow: var(--about-shadow);
 }
 
@@ -547,7 +533,7 @@
   position: absolute;
   right: 22px;
   top: 22px;
-  color: #ddd6fe;
+  color: #E5DED0;
   font-size: 32px;
   font-weight: 750;
 }
@@ -570,14 +556,14 @@
 
 .mp-about-feature-grid > div:nth-child(3n + 2)
 .mp-about-icon {
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #E8EDF0;
+  color: #34465A;
 }
 
 .mp-about-feature-grid > div:nth-child(3n)
 .mp-about-icon {
-  background: #fce7f3;
-  color: #be185d;
+  background: #F1EBDD;
+  color: #806332;
 }
 
 .mp-about-feature:hover .mp-about-icon {
@@ -594,7 +580,7 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: rgba(124, 58, 237, 0.04);
+  background: rgba(16, 28, 44, 0.04);
   pointer-events: none;
   transition: transform 0.5s;
 }
@@ -623,9 +609,9 @@
 
   background: linear-gradient(
     180deg,
-    #ddd6fe,
-    #7c3aed,
-    #2dd4bf
+    #E5DED0,
+    #B89B5E,
+    #806332
   );
 }
 
@@ -652,7 +638,7 @@
   font-size: 15px;
   font-weight: 700;
 
-  box-shadow: 0 5px 18px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 5px 18px rgba(16, 28, 44, 0.2);
 }
 
 .mp-about-timeline-card {
@@ -670,7 +656,7 @@
 }
 
 .mp-about-timeline-card:hover {
-  border-color: #c4b5fd;
+  border-color: #D9C59A;
   transform: translateX(5px);
 }
 
@@ -700,12 +686,12 @@
 
   background: linear-gradient(
     135deg,
-    #ede9fe,
-    #faf8ff,
-    #f0fdfa
+    #F1EBDD,
+    #FBF9F4,
+    #F8F6F0
   );
 
-  border: 1px solid #ddd6fe;
+  border: 1px solid #E5DED0;
 }
 
 .mp-about-cta > svg {
@@ -862,3 +848,31 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Editorial heritage treatment */
+.mp-about h1, .mp-about h2, .mp-about h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.mp-about .mp-about-hero { max-width: none; margin: 0; min-height: 520px; padding: clamp(75px, 12vw, 150px) 24px; display: grid; place-items: center; background: #101C2C; }
+.mp-about .mp-about-overlay { display: block; position: absolute; inset: 0; z-index: -2; background: linear-gradient(110deg, rgba(8,18,31,.94), rgba(16,28,44,.72)), url('/images/about-museum.jpg') center/cover no-repeat; animation: aboutCinema 25s ease-in-out infinite alternate; }
+@keyframes aboutCinema { from { transform: scale(1); } to { transform: scale(1.09); } }
+.mp-about .mp-about-hero h1 { color: #fff; font-size: clamp(38px, 6vw, 78px); letter-spacing: -.035em; }
+.mp-about .mp-about-hero h1 span { background-image: linear-gradient(100deg,#D9C59A,#F8E8C4,#B89B5E); }
+.mp-about .mp-about-hero p { color: #E5DED0; }
+.mp-about .mp-about-tag { background: rgba(16,28,44,.75); color: #D9C59A; border-color: rgba(217,197,154,.5); }
+.mp-about .mp-about-hero .mp-about-button, .mp-about .mp-about-cta .mp-about-button { background: #D9C59A; color: #101C2C; border-color: #D9C59A; }
+.mp-about .mp-about-button { position: relative; overflow: hidden; border-radius: 6px; }
+.mp-about .mp-about-button::after, .mp-about .mp-about-feature::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%); transform: translateX(-120%); transition: transform .85s ease; }
+.mp-about .mp-about-button:hover::after, .mp-about .mp-about-feature:hover::before { transform: translateX(120%); }
+.mp-about .mp-about-image-wrap { border: 5px solid #fff; outline: 1px solid #B89B5E; border-radius: 8px; }
+.mp-about .mp-about-stat { background: #101C2C; border-color: #34465A; border-radius: 8px; }
+.mp-about .mp-about-stat strong { color: #D9C59A; font-family: Georgia, serif; }
+.mp-about .mp-about-stat span { color: #F8F6F0; }
+.mp-about .mp-about-stat::before { background: linear-gradient(90deg,#806332,#D9C59A,#806332); }
+.mp-about .mp-about-feature, .mp-about .mp-about-mission-card, .mp-about .mp-about-timeline-card { border-radius: 10px; }
+.mp-about .mp-about-feature-number { color: #A17D40; font-family: Georgia, serif; }
+.mp-about .mp-about-cta { background: radial-gradient(ellipse at top right,#34465A,#101C2C 65%); border-color: #B89B5E; }
+.mp-about .mp-about-cta h2 { color: #fff; }
+.mp-about .mp-about-cta p { color: #E5DED0; }
+.mp-about .mp-about-cta > svg, .mp-about .mp-about-cta .mp-about-eyebrow { color: #D9C59A; }
+.mp-about a:focus-visible { outline: 3px solid #B89B5E; outline-offset: 4px; }
+@media(max-width: 550px) { .mp-about .mp-about-hero { min-height: 440px; padding: 65px 18px; } .mp-about .mp-about-tag { white-space: normal; } }
+@media(prefers-reduced-motion: reduce) { .mp-about *, .mp-about *::before, .mp-about *::after { animation: none !important; transition: none !important; } }

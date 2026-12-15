@@ -60,13 +60,13 @@ import "./AdminDashboard.css";
 // ========================================
 
 const COLORS = [
-  "#7c3aed",
-  "#a78bfa",
-  "#2563eb",
-  "#14b8a6",
-  "#f59e0b",
-  "#ec4899",
-  "#6366f1",
+  "#806332",
+  "#B89B5E",
+  "#34465A",
+  "#527D78",
+  "#B89B5E",
+  "#986B59",
+  "#64788A",
   "#64748b",
 ];
 
@@ -177,7 +177,7 @@ function formatChartDate(value) {
 
 function Avatar({ name = "Visitor" }) {
 
-  const initials = name
+  const initials = String(name || "Visitor")
     .trim()
     .split(/\s+/)
     .slice(0, 2)
@@ -359,8 +359,8 @@ export default function AdminDashboard() {
       title: "Total Exhibits",
       value: stats.totalExhibits,
       icon: Images,
-      color: "#7c3aed",
-      background: "#f3e8ff",
+      color: "#806332",
+      background: "#F0E8D8",
       description: "Museum collection",
       path: "/admin/exhibits",
     },
@@ -368,8 +368,8 @@ export default function AdminDashboard() {
       title: "Registered Visitors",
       value: stats.totalVisitors,
       icon: Users,
-      color: "#2563eb",
-      background: "#eff6ff",
+      color: "#34465A",
+      background: "#E8EDF2",
       description: "Visitor accounts",
       path: "/admin/visitors",
     },
@@ -377,8 +377,8 @@ export default function AdminDashboard() {
       title: "Museum Tours",
       value: stats.totalTours,
       icon: Route,
-      color: "#d97706",
-      background: "#fff7ed",
+      color: "#94733D",
+      background: "#F8F1E3",
       description: "Saved visitor tours",
       path: "/admin/tours",
     },
@@ -386,8 +386,8 @@ export default function AdminDashboard() {
       title: "Total Feedback",
       value: stats.totalFeedback,
       icon: MessageSquare,
-      color: "#059669",
-      background: "#ecfdf5",
+      color: "#376B59",
+      background: "#E8F2EC",
       description: "Visitor reviews",
       path: "/admin/feedback",
     },
@@ -599,6 +599,7 @@ export default function AdminDashboard() {
 
         <motion.div
           className="mp-dash-banner-art"
+          aria-hidden="true"
           animate={
             reduceMotion
               ? {}
@@ -631,7 +632,7 @@ export default function AdminDashboard() {
       <div className="mp-dash-update">
 
         <span>
-          <span className="mp-dash-live-dot" />
+          <span className="mp-dash-live-dot" aria-hidden="true" />
 
           {loading
             ? "Refreshing database statistics..."
@@ -823,13 +824,13 @@ export default function AdminDashboard() {
 
                     <stop
                       offset="0%"
-                      stopColor="#7c3aed"
+                      stopColor="#806332"
                       stopOpacity={0.35}
                     />
 
                     <stop
                       offset="100%"
-                      stopColor="#7c3aed"
+                      stopColor="#806332"
                       stopOpacity={0.02}
                     />
 
@@ -839,7 +840,7 @@ export default function AdminDashboard() {
 
                 <CartesianGrid
                   strokeDasharray="4 4"
-                  stroke="#eee8f5"
+                  stroke="#E5DED0"
                   vertical={false}
                 />
 
@@ -848,7 +849,7 @@ export default function AdminDashboard() {
                   tickFormatter={formatChartDate}
                   tick={{
                     fontSize: 11,
-                    fill: "#756b85",
+                    fill: "#536273",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -858,7 +859,7 @@ export default function AdminDashboard() {
                   allowDecimals={false}
                   tick={{
                     fontSize: 11,
-                    fill: "#756b85",
+                    fill: "#536273",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -868,7 +869,7 @@ export default function AdminDashboard() {
                   labelFormatter={formatChartDate}
                   contentStyle={{
                     borderRadius: "12px",
-                    border: "1px solid #e9e2f3",
+                    border: "1px solid #E5DED0",
                     boxShadow:
                       "0 5px 20px rgba(0,0,0,0.06)",
                   }}
@@ -878,14 +879,14 @@ export default function AdminDashboard() {
                   type="monotone"
                   dataKey="visitors"
                   name="Registrations"
-                  stroke="#7c3aed"
+                  stroke="#806332"
                   strokeWidth={3}
                   fill="url(#mpVisitorGradient)"
                   animationDuration={1200}
                   isAnimationActive={!reduceMotion}
                   activeDot={{
                     r: 6,
-                    fill: "#7c3aed",
+                    fill: "#806332",
                   }}
                 />
 
@@ -1004,6 +1005,7 @@ export default function AdminDashboard() {
                   <button
                     type="button"
                     className="mp-dash-legend-item"
+                    aria-pressed={activeCategory === index}
                     key={category.name}
                     onMouseEnter={() =>
                       setActiveCategory(index)
@@ -1109,10 +1111,10 @@ export default function AdminDashboard() {
                     star <= Math.round(
                       stats.averageRating || 0
                     )
-                      ? "#f59e0b"
+                      ? "#B89B5E"
                       : "none"
                   }
-                  color="#f59e0b"
+                  color="#B89B5E"
                 />
 
               ))}
@@ -1225,8 +1227,8 @@ export default function AdminDashboard() {
               style={{
                 background:
                   `conic-gradient(
-                    #7c3aed ${audioCoverage}%,
-                    #eee8f5 ${audioCoverage}%
+                    #806332 ${audioCoverage}%,
+                    #E5DED0 ${audioCoverage}%
                   )`,
               }}
             >
@@ -1587,7 +1589,7 @@ export default function AdminDashboard() {
 
                       <Star
                         size={15}
-                        fill="#f59e0b"
+                        fill="#B89B5E"
                       />
 
                       {feedback.rating}/5

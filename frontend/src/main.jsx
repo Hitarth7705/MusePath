@@ -12,7 +12,6 @@ import {
   Route,
   Navigate,
   Outlet,
-  useLocation,
 } from "react-router-dom";
 
 import { Toaster } from "react-hot-toast";
@@ -59,6 +58,7 @@ import "./design-system.css";
 // ========================================
 
 const Home = lazy(() => import("./pages/Home"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 const About = lazy(() => import("./pages/About"));
 
@@ -102,6 +102,8 @@ const ManageFeedback = lazy(
   () => import("./admin/ManageFeedback")
 );
 
+const ManageContacts = lazy(() => import("./admin/ManageContacts"));
+
 const ManageQR = lazy(
   () => import("./admin/ManageQR")
 );
@@ -119,31 +121,14 @@ const AdminProfile = lazy(
 // ========================================
 
 function VisitorPageContent() {
-  const { pathname } = useLocation();
-
-  const isHomePage = pathname === "/";
-
-  if (isHomePage) {
-    return (
-      <PageMotion>
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
-      </PageMotion>
-    );
-  }
-
   return (
     <div className="mp-inner-page">
-
       <AnimatedBackground />
-
       <PageMotion>
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
       </PageMotion>
-
     </div>
   );
 }
@@ -163,7 +148,6 @@ function VisitorLayout() {
 // ========================================
 // Guest Authentication Route
 // ========================================
-
 function GuestRoute({ register = false }) {
   const { user, authLoading } = useApp();
 
@@ -185,7 +169,7 @@ function GuestRoute({ register = false }) {
   if (user?.role === "visitor") {
     return (
       <Navigate
-        to="/explore"
+        to="/"
         replace
       />
     );
@@ -281,10 +265,10 @@ function App() {
                 Public Routes
             ======================================== */}
 
-            <Route
-              path="/"
-              element={<Home />}
-            />
+            <Route path="/" element={<Home />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
 
             <Route
               path="/login"
@@ -301,16 +285,6 @@ function App() {
             ======================================== */}
 
             <Route element={<ProtectedRoute />}>
-
-              <Route
-                path="/about"
-                element={<About />}
-              />
-
-              <Route
-                path="/explore"
-                element={<Explore />}
-              />
 
               <Route
                 path="/exhibit/:id"
@@ -411,6 +385,8 @@ function App() {
                 path="feedback"
                 element={<ManageFeedback />}
               />
+
+              <Route path="contacts" element={<ManageContacts />} />
 
               <Route
                 path="qr"
