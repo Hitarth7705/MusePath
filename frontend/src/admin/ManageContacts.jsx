@@ -11,7 +11,7 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
-
+import { createPortal } from "react-dom";
 import {
   Mail,
   MailOpen,
@@ -963,10 +963,12 @@ function retryReply(id, replyId) {
 
       {/* Contact Details Modal */}
 
-      <AnimatePresence>
-        {current && (
-          <motion.div
-            className="mc-overlay"
+
+{createPortal(
+  <AnimatePresence>
+    {current && (
+      <motion.div
+        className="mc-overlay mc-page"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1369,10 +1371,12 @@ function retryReply(id, replyId) {
                   Close
                 </button>
               </div>
-            </motion.section>
+                        </motion.section>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+    )}
     </section>
   );
 }
