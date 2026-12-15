@@ -1,7 +1,21 @@
 import { Router } from "express";
+import rateLimit from "express-rate-limit";
+
 import { Contact } from "../models/index.js";
 
+import {
+  sendContactEmails,
+} from "../services/contactEmailService.js";
+
+import {
+  getReferenceId,
+} from "../templates/emailTemplates.js";
+
 const router = Router();
+
+// ========================================
+// Allowed Subjects
+// ========================================
 
 const subjects = [
   "General enquiry",
@@ -13,143 +27,220 @@ const subjects = [
 ];
 
 // ========================================
-// Basic Rate Limiting
+// Contact Form Rate Limiting
 // ========================================
 
-const requests = new Map();
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
 
-const WINDOW_MS = 15 * 60 * 1000;
-const MAX_REQUESTS = 5;
+  limit: 5,
 
-const cleanupTimer = setInterval(() => {
-  const now = Date.now();
+  standardHeaders: "draft-7",
 
-  for (const [key, value] of requests) {
-    if (value.expires <= now) {
-      requests.delete(key);
-    }
-  }
-}, WINDOW_MS);
+  legacyHeaders: false,
 
-cleanupTimer.unref();
+  message: {
+    success: false,
 
-function contactLimiter(req, res, next) {
-  const key = req.ip || "unknown";
-  const now = Date.now();
-
-  let record = requests.get(key);
-
-  if (!record || record.expires <= now) {
-    record = {
-      count: 0,
-      expires: now + WINDOW_MS,
-    };
-  }
-
-  if (record.count >= MAX_REQUESTS) {
-    res.set(
-      "Retry-After",
-      String(Math.ceil((record.expires - now) / 1000))
-    );
-
-    return res.status(429).json({
-      message:
-        "Too many submissions. Please try again later.",
-    });
-  }
-
-  record.count++;
-  requests.set(key, record);
-
-  next();
-}
+    message:
+      "Too many contact submissions. Please try again after 15 minutes.",
+  },
+});
 
 // ========================================
 // Submit Contact Message
 // ========================================
 
-router.post("/", contactLimiter, async (req, res, next) => {
-  try {
-    const {
-      name,
-      email,
-      subject,
-      message,
-      website,
-    } = req.body || {};
+router.post(
+  "/",
+  contactLimiter,
+  async (req, res, next) => {
+    try {
+      const {
+        name,
+        email,
+        subject,
+        message,
+        website,
+      } = req.body || {};
 
-    // Honeypot spam protection
-    if (website) {
-      return res.status(400).json({
-        message: "Invalid submission.",
+      // ====================================
+      // Honeypot Spam Protection
+      // ====================================
+
+      if (website) {
+        return res.status(400).json({
+          message: "Invalid submission.",
+        });
+      }
+
+      // ====================================
+      // Validate Required Fields
+      // ====================================
+
+      if (
+        typeof name !== "string" ||
+        typeof email !== "string" ||
+        typeof subject !== "string" ||
+        typeof message !== "string"
+      ) {
+        return res.status(400).json({
+          message: "All fields are required.",
+        });
+      }
+
+      const cleanName = name.trim();
+
+      const cleanEmail =
+        email.trim().toLowerCase();
+
+      const cleanSubject = subject.trim();
+
+      const cleanMessage = message.trim();
+
+      // ====================================
+      // Validate Name
+      // ====================================
+
+      if (
+        cleanName.length < 2 ||
+        cleanName.length > 100
+      ) {
+        return res.status(400).json({
+          message:
+            "Name must contain 2–100 characters.",
+        });
+      }
+
+      // ====================================
+      // Validate Email
+      // ====================================
+
+      if (
+        cleanEmail.length > 254 ||
+        !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(
+          cleanEmail
+        )
+      ) {
+        return res.status(400).json({
+          message:
+            "Please enter a valid email address.",
+        });
+      }
+
+      // ====================================
+      // Validate Subject
+      // ====================================
+
+      if (!subjects.includes(cleanSubject)) {
+        return res.status(400).json({
+          message:
+            "Please select a valid subject.",
+        });
+      }
+
+      // ====================================
+      // Validate Message
+      // ====================================
+
+      if (
+        cleanMessage.length < 10 ||
+        cleanMessage.length > 2000
+      ) {
+        return res.status(400).json({
+          message:
+            "Message must contain 10–2000 characters.",
+        });
+      }
+
+      // ====================================
+      // Limit Recent Enquiries Per Email
+      // ====================================
+
+      const recentSubmissions =
+        await Contact.countDocuments({
+          email: cleanEmail,
+
+          createdAt: {
+            $gte: new Date(
+              Date.now() - 60 * 60 * 1000
+            ),
+          },
+        });
+
+      if (recentSubmissions >= 3) {
+        return res.status(429).json({
+          success: false,
+
+          message:
+            "Too many recent enquiries. Please try again later.",
+        });
+      }
+
+      // ====================================
+      // Save Contact Message First
+      // ====================================
+
+      const contact = await Contact.create({
+        name: cleanName,
+
+        email: cleanEmail,
+
+        subject: cleanSubject,
+
+        message: cleanMessage,
+
+        status: "new",
+
+        adminNotification: {
+          status: "pending",
+          attempts: 0,
+        },
+
+        visitorConfirmation: {
+          status: "pending",
+          attempts: 0,
+        },
       });
-    }
 
-    if (
-      typeof name !== "string" ||
-      typeof email !== "string" ||
-      typeof subject !== "string" ||
-      typeof message !== "string"
-    ) {
-      return res.status(400).json({
-        message: "All fields are required.",
-      });
-    }
+      const referenceId =
+        getReferenceId(contact);
 
-    const cleanName = name.trim();
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanSubject = subject.trim();
-    const cleanMessage = message.trim();
+      console.log(
+        "New contact enquiry saved:",
+        referenceId
+      );
 
-    if (
-      cleanName.length < 2 ||
-      cleanName.length > 100
-    ) {
-      return res.status(400).json({
-        message: "Name must contain 2–100 characters.",
-      });
-    }
+      // ====================================
+      // Return Successful Response
+      // ====================================
 
-    if (
-      cleanEmail.length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
-    ) {
-      return res.status(400).json({
-        message: "Please enter a valid email address.",
-      });
-    }
+      res.status(201).json({
+        success: true,
 
-    if (!subjects.includes(cleanSubject)) {
-      return res.status(400).json({
-        message: "Please select a valid subject.",
-      });
-    }
-
-    if (
-      cleanMessage.length < 10 ||
-      cleanMessage.length > 2000
-    ) {
-      return res.status(400).json({
         message:
-          "Message must contain 10–2000 characters.",
+          "Your message has been submitted successfully.",
+
+        referenceId,
       });
+
+      // ====================================
+      // Send Emails Without Blocking Visitor
+      // ====================================
+
+      void sendContactEmails(contact).catch(
+        (error) => {
+          console.error(
+            "Contact email processing failed:",
+            referenceId,
+            error.name
+          );
+        }
+      );
+    } catch (error) {
+      next(error);
     }
-
-    await Contact.create({
-      name: cleanName,
-      email: cleanEmail,
-      subject: cleanSubject,
-      message: cleanMessage,
-      status: "new",
-    });
-
-    return res.status(201).json({
-      success: true,
-      message: "Your message has been submitted successfully.",
-    });
-  } catch (error) {
-    next(error);
   }
-});
+);
 
 export default router;
