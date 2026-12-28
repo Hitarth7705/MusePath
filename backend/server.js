@@ -4,7 +4,6 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import http from "node:http";
-
 import {
   Exhibit,
   User,
@@ -31,6 +30,7 @@ import {
 import authRoutes from "./routes/auth.js";
 import exhibitRoutes from "./routes/exhibits.js";
 import visitorRoutes from "./routes/visitor.js";
+import paymentRoutes from "./routes/payments.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import contactRoutes from "./routes/contact.js";
 
@@ -48,7 +48,6 @@ dns.setServers([
 // ========================================
 
 const app = express();
-
 // ========================================
 // Reverse Proxy Configuration
 // ========================================
@@ -181,6 +180,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/exhibits", exhibitRoutes);
 
 app.use("/api/visitor", visitorRoutes);
+
+app.use("/api/payments", paymentRoutes);
 
 app.use("/api/admin", adminRoutes);
 

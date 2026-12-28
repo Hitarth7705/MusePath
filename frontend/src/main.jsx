@@ -27,7 +27,6 @@ import ScrollToTop from "./components/ScrollToTop";
 import PageLoader from "./components/PageLoader";
 import PerformanceManager from "./components/PerformanceManager";
 import ProtectedRoute from "./components/ProtectedRoute";
-
 import {
   PageMotion,
   MotionObserver,
@@ -71,7 +70,13 @@ const Tours = lazy(() => import("./pages/Tours"));
 const Favorites = lazy(() => import("./pages/Favorites"));
 
 const Scan = lazy(() => import("./pages/Scan"));
+const VisitorDashboard = lazy(() =>
+  import("./pages/VisitorDashboard")
+);
 
+const Payment = lazy(() =>
+  import("./pages/Payment")
+);
 const Auth = lazy(() => import("./pages/Auth"));
 
 // ========================================
@@ -305,9 +310,18 @@ function App() {
             <Route
               element={
                 <ProtectedRoute role="visitor" />
+                
               }
             >
+<Route
+  path="/dashboard"
+  element={<VisitorDashboard />}
+/>
 
+<Route
+  path="/payment"
+  element={<Payment />}
+/>
               <Route
                 path="/tours"
                 element={<Tours />}

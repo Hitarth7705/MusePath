@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { Compass, Menu, X, ArrowUpRight, ArrowUp, LogOut, ChevronDown, LayoutDashboard, Heart, Route, QrCode, Linkedin, Instagram, Facebook, Github } from "lucide-react";
+import { Compass, Menu, X, ArrowUpRight, ArrowUp, LogOut, ChevronDown, LayoutDashboard, Heart, Route, QrCode, Linkedin, Instagram, Facebook, Github, CreditCard } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useApp } from "../context/AppContext";
 import "./Layout.css";
@@ -16,9 +16,28 @@ const publicLinks = [
   { to: "/explore", label: "Explore exhibits" },
   { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact Us" },
+];const visitorLinks = [
+  {
+    to: "/dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    to: "/tours",
+    label: "My Tours",
+    icon: Route,
+  },
+  {
+    to: "/favorites",
+    label: "Favorites",
+    icon: Heart,
+  },
+  {
+    to: "/payment",
+    label: "Payments",
+    icon: CreditCard,
+  },
 ];
-const visitorLinks = [{ to: "/tours", label: "My tours", icon: Route }, { to: "/favorites", label: "Favorites", icon: Heart }];
-
 export default function Layout({ children }) {
   const { user, logout, notice, builder, authLoading } = useApp();
   const [open, setOpen] = useState(false);
