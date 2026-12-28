@@ -106,3 +106,29 @@
   .va-stat-arrow { top: 18px; right: 13px; }
 }
 @media(prefers-reduced-motion: reduce) { .va-page * { transition: none !important; animation: none !important; } }
+.va-exhibit-order-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.va-exhibit-order-list .va-order-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.va-exhibit-order-list .va-order-line span {
+  flex: 1;
+}
+
+.va-purchased-exhibits {
+  display: grid;
+  gap: 5px;
+}
+
+.va-purchased-exhibits small {
+  display: block;
+  color: inherit;
+}

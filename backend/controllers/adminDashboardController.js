@@ -1,3 +1,4 @@
+
 import {
   Exhibit,
   User,
@@ -10,7 +11,6 @@ import {
 
 export const getDashboardStats = async (req, res) => {
   try {
-
     // ========================================
     // Date Range
     // ========================================
@@ -38,6 +38,8 @@ export const getDashboardStats = async (req, res) => {
       totalFeedback,
       featuredExhibits,
       audioExhibits,
+      paidExhibits,
+      potentialExhibitRevenue,
       tourStats,
       recentExhibits,
       recentFeedback,
@@ -66,6 +68,32 @@ export const getDashboardStats = async (req, res) => {
           $regex: /\S/,
         },
       }),
+
+      // Paid exhibits
+
+      Exhibit.countDocuments({
+        isPaid: true,
+        price: { $gt: 0 },
+      }),
+
+      // Potential revenue from paid exhibit prices
+
+      Exhibit.aggregate([
+        {
+          $match: {
+            isPaid: true,
+            price: { $gt: 0 },
+          },
+        },
+        {
+          $group: {
+            _id: null,
+            total: {
+              $sum: "$price",
+            },
+          },
+        },
+      ]),
 
       // Total saved tours
 
@@ -227,6 +255,18 @@ export const getDashboardStats = async (req, res) => {
     ]);
 
     // ========================================
+    // Pricing Statistics
+    // ========================================
+
+    const freeExhibits =
+      totalExhibits - paidExhibits;
+
+    const totalPotentialRevenue =
+      Number(
+        potentialExhibitRevenue[0]?.total || 0
+      );
+
+    // ========================================
     // Tour and Favorite Statistics
     // ========================================
 
@@ -243,7 +283,6 @@ export const getDashboardStats = async (req, res) => {
     const visitorAnalytics = [];
 
     for (let i = 0; i < 7; i++) {
-
       const date = new Date(startDate);
 
       date.setUTCDate(
@@ -287,7 +326,6 @@ export const getDashboardStats = async (req, res) => {
 
     const ratingDistribution =
       [5, 4, 3, 2, 1].map((rating) => {
-
         const record = ratingStats.find(
           (item) => item._id === rating
         );
@@ -361,6 +399,12 @@ export const getDashboardStats = async (req, res) => {
       audioExhibits,
       audioCoverage,
 
+      // Pricing statistics
+      paidExhibits,
+      freeExhibits,
+      potentialExhibitRevenue:
+        Number(totalPotentialRevenue.toFixed(2)),
+
       totalCategories:
         categoryAnalytics.length,
 
@@ -382,7 +426,6 @@ export const getDashboardStats = async (req, res) => {
     });
 
   } catch (error) {
-
     console.error(
       "Dashboard Error:",
       error.message

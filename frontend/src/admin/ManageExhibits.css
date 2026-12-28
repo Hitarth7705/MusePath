@@ -1596,3 +1596,73 @@
 .mex-page :is(button,a,input,textarea,select):focus-visible {outline:2px solid #B89B5E;outline-offset:3px;}
 @media(max-width:768px){.mex-modal{max-height:94dvh}.mex-toolbar select{min-width:0}.mex-panel-heading{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.mex-page *,.mex-page *::before,.mex-page *::after{animation:none!important;transition:none!important}.mex-card:hover img{transform:none}}
+
+/* ========================================
+   Exhibit Price Display
+======================================== */
+
+.mex-price {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mex-price.paid {
+  color: #6d28d9;
+  background: #f3e8ff;
+}
+
+.mex-price.free {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.mex-card-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+}
+
+.mex-card-price-row > span:first-child {
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Exhibit pricing */
+
+.mex-price {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mex-price.paid {
+  color: #6d28d9;
+  background: #f3e8ff;
+}
+
+.mex-price.free {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.mex-card-price {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+}

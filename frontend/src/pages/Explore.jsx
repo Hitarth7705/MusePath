@@ -34,7 +34,7 @@ import {
   Headphones,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { api, useApp } from "../context/AppContext";
 import ExhibitCard from "../components/ExhibitCard";
@@ -133,8 +133,27 @@ const cardVariants = {
 
 export default function Explore() {
   const { user } = useApp();
+  const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
+
   const [items, setItems] = useState([]);
+
+  // Paid exhibit booking selection
+  const [selectedExhibits, setSelectedExhibits] = useState([]);
+
+  const toggleExhibitSelection = (item) => {
+    setSelectedExhibits((previous) =>
+      previous.some((exhibit) => exhibit._id === item._id)
+        ? previous.filter((exhibit) => exhibit._id !== item._id)
+        : [...previous, item]
+    );
+  };
+
+  // Exhibit prices are stored in rupees. Convert to paise for exact totals.
+  const selectedTotal = selectedExhibits.reduce(
+    (total, exhibit) => total + Math.round(Number(exhibit.price) * 100),
+    0
+  );
 
   const [q, setQ] = useState("");
 
@@ -159,63 +178,60 @@ export default function Explore() {
   const [reloadKey, setReloadKey] =
     useState(0);
 
-// ========================================
-// Fetch Exhibits from MongoDB API
-// ========================================
+  // ========================================
+  // Fetch Exhibits from MongoDB API
+  // ========================================
 
-useEffect(() => {
-  const controller = new AbortController();
+  useEffect(() => {
+    const controller = new AbortController();
 
-  async function loadExhibits() {
-    try {
-      setLoading(true);
-      setError("");
+    async function loadExhibits() {
+      try {
+        setLoading(true);
+        setError("");
 
-      const response = await api.get("/exhibits", {
-        signal: controller.signal,
-      });
+        const response = await api.get("/exhibits", {
+          signal: controller.signal,
+        });
 
-      if (!controller.signal.aborted) {
-        if (!Array.isArray(response.data)) {
-          throw new Error("Invalid exhibit response");
+        if (!controller.signal.aborted) {
+          if (!Array.isArray(response.data)) {
+            throw new Error("Invalid exhibit response");
+          }
+
+          setItems(response.data);
+        }
+      } catch (error) {
+        if (
+          controller.signal.aborted ||
+          error.code === "ERR_CANCELED"
+        ) {
+          return;
         }
 
-        setItems(response.data);
-      }
+        console.error(
+          "MusePath exhibit loading error:",
+          error
+        );
 
-    } catch (error) {
-      if (
-        controller.signal.aborted ||
-        error.code === "ERR_CANCELED"
-      ) {
-        return;
-      }
-
-      console.error(
-        "MusePath exhibit loading error:",
-        error
-      );
-
-      setError(
-        error.response?.data?.message ||
-        error.message ||
-        "Unable to load exhibits."
-      );
-
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoading(false);
+        setError(
+          error.response?.data?.message ||
+          error.message ||
+          "Unable to load exhibits."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
-  }
 
-  loadExhibits();
+    loadExhibits();
 
-  return () => {
-    controller.abort();
-  };
-
-}, [reloadKey]);
+    return () => {
+      controller.abort();
+    };
+  }, [reloadKey]);
 
   // ========================================
   // Dynamic Categories
@@ -373,7 +389,6 @@ useEffect(() => {
     }
 
     return result;
-
   }, [
     items,
     q,
@@ -947,6 +962,29 @@ useEffect(() => {
 
                   <ExhibitCard item={item} />
 
+                  {item.isPaid && Number(item.price) > 0 && (
+                    <button
+                      type="button"
+                      className={`mp-book-exhibit ${
+                        selectedExhibits.some(
+                          (exhibit) => exhibit._id === item._id
+                        )
+                          ? "selected"
+                          : ""
+                      }`}
+                      aria-pressed={selectedExhibits.some(
+                        (exhibit) => exhibit._id === item._id
+                      )}
+                      onClick={() => toggleExhibitSelection(item)}
+                    >
+                      {selectedExhibits.some(
+                        (exhibit) => exhibit._id === item._id
+                      )
+                        ? "✓ Selected"
+                        : `Add to booking · ₹${Number(item.price).toFixed(2)}`}
+                    </button>
+                  )}
+
                 </motion.div>
 
               ))}
@@ -1087,6 +1125,42 @@ useEffect(() => {
         </div>
 
       </section>
+
+      {/* ========================================
+          Selected Exhibits Booking Summary
+      ======================================== */}
+
+      {selectedExhibits.length > 0 && (
+        <div className="mp-booking-bar">
+          <div>
+            <strong>
+              {selectedExhibits.length}{" "}
+              {selectedExhibits.length === 1 ? "exhibit" : "exhibits"} selected
+            </strong>
+            <span>
+              Total: ₹{(selectedTotal / 100).toFixed(2)}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (user?.role !== "visitor") {
+                navigate("/login");
+                return;
+              }
+
+              navigate("/payment", {
+                state: {
+                  exhibitIds: selectedExhibits.map((item) => item._id),
+                },
+              });
+            }}
+          >
+            Continue to payment →
+          </button>
+        </div>
+      )}
 
     </div>
   );

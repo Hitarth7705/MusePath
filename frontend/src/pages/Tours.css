@@ -1278,3 +1278,51 @@
 @keyframes mpTourCelebrate {0%{transform:scale(.6);}65%{transform:scale(1.2);}100%{transform:scale(1);}}
 @media(max-width:900px){.mp-tours-page .mp-tour-orbit.orbit-two{width:200px;height:200px;}.mp-tours-page .mp-tour-orbit.orbit-one{width:175px;height:175px;}}
 @media(prefers-reduced-motion:reduce){.mp-tours-page *, .mp-tours-page *::before,.mp-tours-page *::after{animation:none!important;transition:none!important;}}
+.mp-builder-price {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #f2eadc;
+  color: #806332;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mp-tour-payment-total {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #f2eadc;
+}
+
+.mp-tour-payment-total span {
+  color: #665b48;
+  font-size: 14px;
+}
+
+.mp-tour-payment-total strong {
+  color: #172033;
+  font-size: 28px;
+  font-family: Georgia, serif;
+}
+
+.mp-tour-payment-total small {
+  color: #766b59;
+  font-size: 12px;
+}
+
+.mp-proceed-payment {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.mp-proceed-payment:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

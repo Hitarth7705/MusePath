@@ -108,7 +108,9 @@ const ManageFeedback = lazy(
 );
 
 const ManageContacts = lazy(() => import("./admin/ManageContacts"));
-
+const ManagePayments = lazy(
+  () => import("./admin/ManagePayments")
+);
 const ManageQR = lazy(
   () => import("./admin/ManageQR")
 );
@@ -394,7 +396,10 @@ function App() {
                 path="visitors"
                 element={<ManageVisitors />}
               />
-
+<Route
+  path="payments"
+  element={<ManagePayments />}
+/>
               <Route
                 path="feedback"
                 element={<ManageFeedback />}

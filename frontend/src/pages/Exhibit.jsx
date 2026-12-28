@@ -86,15 +86,9 @@ const stagger = {
 // ========================================
 // Main Exhibit Page
 // ========================================
-
 export default function Exhibit() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const visitorAction = (action) => {
-    if (!user) { navigate("/login"); return; }
-    if (user.role !== "visitor") { setNotice("This feature is available to visitor accounts."); return; }
-    action();
-  };
 
   const {
     user,
@@ -104,6 +98,22 @@ export default function Exhibit() {
     toggleBuilder,
     setNotice,
   } = useApp();
+
+  const visitorAction = (action) => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    if (user.role !== "visitor") {
+      setNotice(
+        "This feature is available to visitor accounts."
+      );
+      return;
+    }
+
+    action();
+  };
 
   const [item, setItem] = useState(null);
   const [related, setRelated] = useState([]);
@@ -1618,75 +1628,56 @@ const activeId = useRef(id);
         </aside>
 
       </div>
+{/* ========================================
+    Related Exhibits
+======================================== */}
 
-      {/* ========================================
-          Related Exhibits
-      ======================================== */}
+{related.length > 0 && (
+  <motion.section
+    className="shell mp-related-section"
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    variants={stagger}
+  >
+    <div className="mp-related-header">
+      <div>
+        <div className="mp-detail-eyebrow">
+          <Sparkles size={17} />
+          CONTINUE YOUR DISCOVERY
+        </div>
 
-      {related.length > 0 && (
+        <h2>
+          You may also <em>like.</em>
+        </h2>
 
-        <motion.section
-          className="shell mp-related-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
+        <p>
+          Explore more exhibits from the{" "}
+          {item.category} collection.
+        </p>
+      </div>
+
+      <Link
+        to="/"
+        className="btn btn-secondary"
+      >
+        View collection
+        <ArrowUpRight size={17} />
+      </Link>
+    </div>
+
+    <div className="mp-related-grid">
+      {related.map((exhibit) => (
+        <motion.div
+          key={exhibit._id}
+          variants={reveal}
         >
-
-          <div className="mp-related-header">
-
-            <div>
-
-              <div className="mp-detail-eyebrow">
-                <Sparkles size={17} />
-
-                CONTINUE YOUR DISCOVERY
-              </div>
-
-              <h2>
-                You may also <em>like.</em>
-              </h2>
-
-              <p>
-                Explore more exhibits from the{" "}
-                {item.category} collection.
-              </p>
-
-            </div>
-
-            <Link
-              to="/"
-              className="btn btn-secondary"
-            >
-
-              View collection
-
-              <ArrowUpRight size={17} />
-
-            </Link>
-
-          </div>
-
-          <div className="mp-related-grid">
-
-            {related.map((exhibit) => (
-
-              <motion.div
-                key={exhibit._id}
-                variants={reveal}
-              >
-
-                <ExhibitCard item={exhibit} />
-
-              </motion.div>
-
-            ))}
-
-          </div>
-
-        </motion.section>
-
-      )}
+          <ExhibitCard item={exhibit} />
+        </motion.div>
+      ))}
+    </div>
+  </motion.section>
+)}
 
     </div>
   );

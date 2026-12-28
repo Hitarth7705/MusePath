@@ -25,6 +25,8 @@ const allowedFields = [
   "audio",
   "highlights",
   "featured",
+  "price",
+"isPaid",
 ];
 
 // ========================================

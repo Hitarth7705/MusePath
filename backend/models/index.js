@@ -74,6 +74,20 @@ audio: {
       type: Boolean,
       default: false,
     },
+    price: {
+  type: Number,
+  default: 0,
+  min: 0,
+  validate: {
+    validator: Number.isFinite,
+    message: "Price must be a valid number",
+  },
+},
+
+isPaid: {
+  type: Boolean,
+  default: false,
+},
   },
   {
     timestamps: true,

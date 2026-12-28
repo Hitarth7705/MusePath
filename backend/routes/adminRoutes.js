@@ -1,7 +1,9 @@
 import { Router } from "express";
 
 import { auth, admin } from "../middleware/auth.js";
-
+import {
+  getAdminPayments,
+} from "../controllers/adminPaymentsController.js";
 import {
   getAdminProfile,
   updateAdminProfile,
@@ -60,7 +62,11 @@ router.use(auth, admin);
 // ========================================
 
 router.get("/dashboard", getDashboardStats);
+// ========================================
+// Payment Management
+// ========================================
 
+router.get("/payments", getAdminPayments);
 // ========================================
 // Admin Profile
 // ========================================

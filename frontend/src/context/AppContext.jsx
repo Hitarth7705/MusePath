@@ -1,3 +1,4 @@
+
 import React, {
   createContext,
   useContext,
@@ -8,20 +9,19 @@ import React, {
 import axios from "axios";
 
 // ========================================
-// Optimized API Configuration
+// API Configuration
 // ========================================
 
 const apiURL = (
   import.meta.env.VITE_API_URL ||
   "http://127.0.0.1:5001/api"
 ).replace(/\/+$/, "");
+
 export const api = axios.create({
   baseURL: apiURL.endsWith("/api")
     ? apiURL
     : `${apiURL}/api`,
-
   timeout: 20000,
-
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -34,28 +34,20 @@ export const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem(
-      "musepath_token"
-    );
+    const token = localStorage.getItem("musepath_token");
 
     if (token) {
-      config.headers.Authorization =
-        `Bearer ${token}`;
+      config.headers.Authorization = `Bearer ${token}`;
     }
 
     return config;
   },
-
   (error) => Promise.reject(error)
 );
 
 if (import.meta.env.DEV) {
-  console.log(
-    "MusePath API URL:",
-    api.defaults.baseURL
-  );
+  console.log("MusePath API URL:", api.defaults.baseURL);
 }
-
 
 // ========================================
 // API Error Debugging
@@ -90,16 +82,42 @@ export const useApp = () => useContext(Context);
 
 export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
-
   const [authLoading, setAuthLoading] = useState(true);
-
   const [favorites, setFavorites] = useState([]);
-
   const [tours, setTours] = useState([]);
-
   const [notice, setNotice] = useState("");
-
   const [builder, setBuilder] = useState([]);
+
+  // ========================================
+  // Tour Builder Price Calculations
+  // ========================================
+
+  const builderPaidExhibits = builder.filter(
+    (item) =>
+      Boolean(item.isPaid) &&
+      Number(item.price) > 0
+  );
+
+  const builderFreeExhibits = builder.filter(
+    (item) =>
+      !item.isPaid ||
+      Number(item.price) <= 0
+  );
+
+  const builderPaidCount = builderPaidExhibits.length;
+  const builderFreeCount = builderFreeExhibits.length;
+
+  // Prices are stored in rupees.
+  const builderTotal = builderPaidExhibits.reduce(
+    (total, item) =>
+      total + Number(item.price || 0),
+    0
+  );
+
+  // Convert rupees to paise for payment APIs.
+  const builderTotalPaise = Math.round(
+    builderTotal * 100
+  );
 
   // ========================================
   // Login
@@ -129,28 +147,21 @@ export function AppProvider({ children }) {
 
   function logout() {
     localStorage.removeItem("musepath_token");
-
     localStorage.removeItem("musepath_user");
 
     sessionStorage.removeItem("adminToken");
-
     sessionStorage.removeItem("adminUser");
 
     setUser(null);
-
     setFavorites([]);
-
     setTours([]);
-
     setBuilder([]);
-
     setNotice("");
-
     setAuthLoading(false);
   }
 
   // ========================================
-  // Update Common User Profile
+  // Update User Profile
   // ========================================
 
   function updateUser(data) {
@@ -178,7 +189,6 @@ export function AppProvider({ children }) {
         if (active) {
           setAuthLoading(false);
         }
-
         return;
       }
 
@@ -199,7 +209,9 @@ export function AppProvider({ children }) {
           if (error.response?.status === 401) {
             logout();
           } else {
-            setNotice("Unable to verify login session");
+            setNotice(
+              "Unable to verify login session"
+            );
           }
         }
       } finally {
@@ -230,18 +242,18 @@ export function AppProvider({ children }) {
     }
 
     try {
-      const [favoritesResponse, toursResponse] =
-        await Promise.all([
-          api.get("/visitor/favorites"),
-
-          api.get("/visitor/tours"),
-        ]);
+      const [
+        favoritesResponse,
+        toursResponse,
+      ] = await Promise.all([
+        api.get("/visitor/favorites"),
+        api.get("/visitor/tours"),
+      ]);
 
       if (
         localStorage.getItem("musepath_token") === token
       ) {
         setFavorites(favoritesResponse.data);
-
         setTours(toursResponse.data);
       }
     } catch (error) {
@@ -263,7 +275,6 @@ export function AppProvider({ children }) {
       refresh();
     } else {
       setFavorites([]);
-
       setTours([]);
     }
   }, [user?.id, user?.role]);
@@ -273,13 +284,13 @@ export function AppProvider({ children }) {
   // ========================================
 
   useEffect(() => {
-    if (notice) {
-      const timer = setTimeout(() => {
-        setNotice("");
-      }, 4000);
+    if (!notice) return;
 
-      return () => clearTimeout(timer);
-    }
+    const timer = setTimeout(() => {
+      setNotice("");
+    }, 4000);
+
+    return () => clearTimeout(timer);
   }, [notice]);
 
   // ========================================
@@ -287,15 +298,19 @@ export function AppProvider({ children }) {
   // ========================================
 
   function toggleBuilder(item) {
-    setBuilder((previous) =>
-      previous.some(
+    setBuilder((previous) => {
+      const exists = previous.some(
         (exhibit) => exhibit._id === item._id
-      )
-        ? previous.filter(
-            (exhibit) => exhibit._id !== item._id
-          )
-        : [...previous, item]
-    );
+      );
+
+      if (exists) {
+        return previous.filter(
+          (exhibit) => exhibit._id !== item._id
+        );
+      }
+
+      return [...previous, item];
+    });
   }
 
   // ========================================
@@ -305,19 +320,18 @@ export function AppProvider({ children }) {
   async function toggleFavorite(id) {
     if (!user) {
       setNotice("Sign in to save favorites");
-
       return;
     }
 
     if (user.role !== "visitor") {
-      setNotice("Favorites are available to visitors");
-
+      setNotice(
+        "Favorites are available to visitors"
+      );
       return;
     }
 
     try {
       await api.post(`/visitor/favorites/${id}`);
-
       await refresh();
     } catch (error) {
       setNotice(
@@ -339,14 +353,26 @@ export function AppProvider({ children }) {
         login,
         logout,
         updateUser,
+
         favorites,
         tours,
         refresh,
+
         notice,
         setNotice,
+
         builder,
         setBuilder,
         toggleBuilder,
+
+        // Tour pricing information
+        builderPaidExhibits,
+        builderFreeExhibits,
+        builderPaidCount,
+        builderFreeCount,
+        builderTotal,
+        builderTotalPaise,
+
         toggleFavorite,
       }}
     >

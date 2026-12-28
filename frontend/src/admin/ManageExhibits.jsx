@@ -1,3 +1,4 @@
+
 import React, {
   useEffect,
   useMemo,
@@ -36,6 +37,7 @@ import {
   LayoutGrid,
   List,
   ArrowUpRight,
+  CreditCard,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -77,9 +79,14 @@ const INITIAL_FORM = {
   audioText: "",
   highlights: "",
   featured: false,
+  price: 0,
+  isPaid: false,
 };
 
 const PAGE_SIZE = 8;
+
+const formatPrice = (price) =>
+  `₹${Number(price || 0).toFixed(2)}`;
 
 // ========================================
 // Image Preview
@@ -135,7 +142,6 @@ function Modal({
       document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
-
     dialogRef.current?.focus();
 
     return () => {
@@ -164,8 +170,10 @@ function Modal({
 
       if (
         event.shiftKey &&
-        (document.activeElement === first ||
-          document.activeElement === dialogRef.current)
+        (
+          document.activeElement === first ||
+          document.activeElement === dialogRef.current
+        )
       ) {
         event.preventDefault();
         last.focus();
@@ -209,11 +217,19 @@ function Modal({
             ? false
             : { opacity: 0, scale: 0.95, y: 25 }
         }
-        animate={{ opacity: 1, scale: 1, y: 0 }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+          y: 0,
+        }}
         exit={
           reduceMotion
             ? { opacity: 0 }
-            : { opacity: 0, scale: 0.95, y: 25 }
+            : {
+                opacity: 0,
+                scale: 0.95,
+                y: 25,
+              }
         }
       >
         <div className="mex-modal-header">
@@ -254,6 +270,7 @@ export default function ManageExhibits() {
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+
   const [featuredFilter, setFeaturedFilter] =
     useState("All");
 
@@ -265,6 +282,7 @@ export default function ManageExhibits() {
 
   const [modal, setModal] = useState(false);
   const [editing, setEditing] = useState(null);
+
   const [deleteTarget, setDeleteTarget] =
     useState(null);
 
@@ -351,7 +369,14 @@ export default function ManageExhibits() {
   ).length;
 
   const audioCount = items.filter(
-    (item) => (item.audioText?.trim() || item.audio)
+    (item) =>
+      item.audioText?.trim() || item.audio
+  ).length;
+
+  const paidCount = items.filter(
+    (item) =>
+      item.isPaid &&
+      Number(item.price) > 0
   ).length;
 
   const statistics = [
@@ -377,11 +402,11 @@ export default function ManageExhibits() {
       background: "#fff7ed",
     },
     {
-      title: "Audio Guides",
-      value: audioCount,
-      icon: Headphones,
-      color: "#059669",
-      background: "#ecfdf5",
+      title: "Paid Exhibits",
+      value: paidCount,
+      icon: CreditCard,
+      color: "#6d28d9",
+      background: "#f3e8ff",
     },
   ];
 
@@ -416,10 +441,14 @@ export default function ManageExhibits() {
 
       const matchesFeatured =
         featuredFilter === "All" ||
-        (featuredFilter === "Featured" &&
-          item.featured) ||
-        (featuredFilter === "Standard" &&
-          !item.featured);
+        (
+          featuredFilter === "Featured" &&
+          item.featured
+        ) ||
+        (
+          featuredFilter === "Standard" &&
+          !item.featured
+        );
 
       return (
         matchesSearch &&
@@ -490,7 +519,10 @@ export default function ManageExhibits() {
     Math.ceil(filteredItems.length / PAGE_SIZE)
   );
 
-  const currentPage = Math.min(page, totalPages);
+  const currentPage = Math.min(
+    page,
+    totalPages
+  );
 
   const startIndex =
     (currentPage - 1) * PAGE_SIZE;
@@ -542,10 +574,14 @@ export default function ManageExhibits() {
         description: item.description || "",
         story: item.story || "",
         audioText: item.audioText || "",
+
         highlights: Array.isArray(item.highlights)
           ? item.highlights.join("\n")
           : "",
+
         featured: Boolean(item.featured),
+        price: item.price ?? 0,
+        isPaid: Boolean(item.isPaid),
       });
     } else {
       setForm({ ...INITIAL_FORM });
@@ -570,7 +606,10 @@ export default function ManageExhibits() {
 
     if (saving) return;
 
-    if (!form.title.trim() || !form.code.trim()) {
+    if (
+      !form.title.trim() ||
+      !form.code.trim()
+    ) {
       toast.error(
         "Exhibit title and code are required."
       );
@@ -578,7 +617,9 @@ export default function ManageExhibits() {
     }
 
     if (!form.description.trim()) {
-      toast.error("Please enter a description.");
+      toast.error(
+        "Please enter a description."
+      );
       return;
     }
 
@@ -594,17 +635,34 @@ export default function ManageExhibits() {
       return;
     }
 
+    const price = Number(form.price);
+
+    if (
+      !Number.isFinite(price) ||
+      price < 0 ||
+      Math.round(price * 100) !== price * 100
+    ) {
+      toast.error(
+        "Enter a valid price with up to 2 decimal places."
+      );
+      return;
+    }
+
+    if (form.isPaid && price <= 0) {
+      toast.error(
+        "Enter a price greater than ₹0 for a paid exhibit."
+      );
+      return;
+    }
+
     const payload = {
       ...form,
 
       title: form.title.trim(),
-
       code: form.code.trim().toUpperCase(),
-
       category: form.category.trim(),
 
       duration,
-
       image: form.image.trim(),
 
       highlights: form.highlights
@@ -613,6 +671,8 @@ export default function ManageExhibits() {
         .filter(Boolean),
 
       featured: Boolean(form.featured),
+      price,
+      isPaid: Boolean(form.isPaid),
     };
 
     setSaving(true);
@@ -640,7 +700,10 @@ export default function ManageExhibits() {
 
       setModal(false);
       setEditing(null);
-      setReloadKey((previous) => previous + 1);
+
+      setReloadKey(
+        (previous) => previous + 1
+      );
     } catch (err) {
       toast.error(
         err.response?.data?.message ||
@@ -670,7 +733,10 @@ export default function ManageExhibits() {
       );
 
       setDeleteTarget(null);
-      setReloadKey((previous) => previous + 1);
+
+      setReloadKey(
+        (previous) => previous + 1
+      );
     } catch (err) {
       toast.error(
         err.response?.data?.message ||
@@ -679,6 +745,28 @@ export default function ManageExhibits() {
     } finally {
       setDeleting(false);
     }
+  }
+
+  // ========================================
+  // Price Badge
+  // ========================================
+
+  function renderPrice(item) {
+    const paid =
+      Boolean(item.isPaid) &&
+      Number(item.price) > 0;
+
+    return (
+      <span
+        className={`mex-price ${
+          paid ? "paid" : "free"
+        }`}
+      >
+        {paid
+          ? formatPrice(item.price)
+          : "Free"}
+      </span>
+    );
   }
 
   // ========================================
@@ -834,7 +922,10 @@ export default function ManageExhibits() {
                   ? false
                   : { opacity: 0, y: 15 }
               }
-              animate={{ opacity: 1, y: 0 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
               transition={{
                 delay: reduceMotion
                   ? 0
@@ -1018,7 +1109,10 @@ export default function ManageExhibits() {
           </button>
         </div>
 
-        <div className="mex-results" aria-live="polite">
+        <div
+          className="mex-results"
+          aria-live="polite"
+        >
           {filteredItems.length} exhibits found
         </div>
 
@@ -1039,7 +1133,10 @@ export default function ManageExhibits() {
             <p>Loading museum collection...</p>
           </div>
         ) : error ? (
-          <div className="mex-empty" role="alert">
+          <div
+            className="mex-empty"
+            role="alert"
+          >
             <AlertTriangle size={45} />
 
             <h3>Unable to load exhibits</h3>
@@ -1060,7 +1157,10 @@ export default function ManageExhibits() {
           </div>
         ) : !visibleItems.length ? (
           <div className="mex-empty">
-            <Landmark size={55} strokeWidth={1} />
+            <Landmark
+              size={55}
+              strokeWidth={1}
+            />
 
             <h3>No exhibits found</h3>
 
@@ -1083,7 +1183,6 @@ export default function ManageExhibits() {
             </button>
           </div>
         ) : view === "table" ? (
-
           /* Table View */
 
           <div className="mex-table-wrapper">
@@ -1095,189 +1194,219 @@ export default function ManageExhibits() {
                   <th>Category</th>
                   <th>Location</th>
                   <th>Duration</th>
+                  <th>Price</th>
                   <th>Audio</th>
                   <th>Actions</th>
                 </tr>
               </thead>
 
               <tbody>
-                {visibleItems.map((item, index) => (
-                  <motion.tr
-                    key={item._id}
-                    initial={
-                      reduceMotion
-                        ? false
-                        : { opacity: 0, y: 7 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: reduceMotion
-                        ? 0
-                        : index * 0.035,
-                    }}
-                  >
-                    <td>
-                      <div className="mex-table-exhibit">
-                        <ExhibitPreview
-                          src={item.image}
-                          alt={item.title}
-                        />
+                {visibleItems.map(
+                  (item, index) => (
+                    <motion.tr
+                      key={item._id}
+                      initial={
+                        reduceMotion
+                          ? false
+                          : { opacity: 0, y: 7 }
+                      }
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                      }}
+                      transition={{
+                        delay: reduceMotion
+                          ? 0
+                          : index * 0.035,
+                      }}
+                    >
+                      <td>
+                        <div className="mex-table-exhibit">
+                          <ExhibitPreview
+                            src={item.image}
+                            alt={item.title}
+                          />
 
-                        <div>
-                          <strong>
-                            {item.title}
-                          </strong>
+                          <div>
+                            <strong>
+                              {item.title}
+                            </strong>
 
-                          {item.featured ? (
-                            <span className="mex-featured">
-                              <Star
-                                size={12}
-                                fill="currentColor"
-                              />
-                              Featured
-                            </span>
-                          ) : (
-                            <small>
-                              Standard exhibit
-                            </small>
-                          )}
+                            {item.featured ? (
+                              <span className="mex-featured">
+                                <Star
+                                  size={12}
+                                  fill="currentColor"
+                                />
+                                Featured
+                              </span>
+                            ) : (
+                              <small>
+                                Standard exhibit
+                              </small>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </td>
+                      </td>
 
-                    <td>
-                      <span className="mex-code">
-                        {item.code}
-                      </span>
-                    </td>
+                      <td>
+                        <span className="mex-code">
+                          {item.code}
+                        </span>
+                      </td>
 
-                    <td>
-                      {item.category || "—"}
-                    </td>
+                      <td>
+                        {item.category || "—"}
+                      </td>
 
-                    <td>
-                      {item.location || "—"}
-                    </td>
+                      <td>
+                        {item.location || "—"}
+                      </td>
 
-                    <td>
-                      <span className="mex-inline">
-                        <Clock size={14} />
-                        {item.duration ?? 5} min
-                      </span>
-                    </td>
+                      <td>
+                        <span className="mex-inline">
+                          <Clock size={14} />
+                          {item.duration ?? 5} min
+                        </span>
+                      </td>
 
-                    <td>
-                      <span
-                        className={
-                          (item.audioText?.trim() || item.audio)
-                            ? "mex-audio available"
-                            : "mex-audio unavailable"
-                        }
-                      >
-                        <Headphones size={13} />
+                      <td>
+                        {renderPrice(item)}
+                      </td>
 
-                        {(item.audioText?.trim() || item.audio)
-                          ? "Available"
-                          : "Missing"}
-                      </span>
-                    </td>
+                      <td>
+                        <span
+                          className={
+                            (
+                              item.audioText?.trim() ||
+                              item.audio
+                            )
+                              ? "mex-audio available"
+                              : "mex-audio unavailable"
+                          }
+                        >
+                          <Headphones size={13} />
 
-                    <td>
-                      {renderActions(item)}
-                    </td>
-                  </motion.tr>
-                ))}
+                          {(
+                            item.audioText?.trim() ||
+                            item.audio
+                          )
+                            ? "Available"
+                            : "Missing"}
+                        </span>
+                      </td>
+
+                      <td>
+                        {renderActions(item)}
+                      </td>
+                    </motion.tr>
+                  )
+                )}
               </tbody>
             </table>
           </div>
         ) : (
-
           /* Grid View */
 
           <div className="mex-card-grid">
-            {visibleItems.map((item, index) => (
-              <motion.article
-                className="mex-card"
-                key={item._id}
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 15 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: reduceMotion
-                    ? 0
-                    : index * 0.05,
-                }}
-                whileHover={
-                  reduceMotion ? {} : { y: -4 }
-                }
-              >
-                <div className="mex-card-image">
-                  <ExhibitPreview
-                    src={item.image}
-                    alt={item.title}
-                  />
+            {visibleItems.map(
+              (item, index) => (
+                <motion.article
+                  className="mex-card"
+                  key={item._id}
+                  initial={
+                    reduceMotion
+                      ? false
+                      : { opacity: 0, y: 15 }
+                  }
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  transition={{
+                    delay: reduceMotion
+                      ? 0
+                      : index * 0.05,
+                  }}
+                  whileHover={
+                    reduceMotion ? {} : { y: -4 }
+                  }
+                >
+                  <div className="mex-card-image">
+                    <ExhibitPreview
+                      src={item.image}
+                      alt={item.title}
+                    />
 
-                  {item.featured && (
-                    <span className="mex-card-badge">
-                      <Star size={13} />
-                      Featured
-                    </span>
-                  )}
-                </div>
-
-                <div className="mex-card-body">
-                  <div className="mex-card-meta">
-                    <span className="mex-code">
-                      {item.code}
-                    </span>
-
-                    <span>
-                      {item.category}
-                    </span>
+                    {item.featured && (
+                      <span className="mex-card-badge">
+                        <Star size={13} />
+                        Featured
+                      </span>
+                    )}
                   </div>
 
-                  <h3>{item.title}</h3>
+                  <div className="mex-card-body">
+                    <div className="mex-card-meta">
+                      <span className="mex-code">
+                        {item.code}
+                      </span>
 
-                  <p>
-                    {item.description ||
-                      "No description available."}
-                  </p>
+                      <span>
+                        {item.category}
+                      </span>
+                    </div>
 
-                  <div className="mex-card-details">
-                    <span>
-                      <MapPin size={15} />
-                      {item.location || "Not set"}
-                    </span>
+                    <h3>{item.title}</h3>
 
-                    <span>
-                      <Clock size={15} />
-                      {item.duration ?? 5} min
-                    </span>
+                    <p>
+                      {item.description ||
+                        "No description available."}
+                    </p>
+
+                    <div className="mex-card-details">
+                      <span>
+                        <MapPin size={15} />
+                        {item.location || "Not set"}
+                      </span>
+
+                      <span>
+                        <Clock size={15} />
+                        {item.duration ?? 5} min
+                      </span>
+                    </div>
+
+                    <div className="mex-card-price">
+                      {renderPrice(item)}
+                    </div>
+
+                    <div className="mex-card-footer">
+                      <span
+                        className={
+                          (
+                            item.audioText?.trim() ||
+                            item.audio
+                          )
+                            ? "mex-audio available"
+                            : "mex-audio unavailable"
+                        }
+                      >
+                        <Headphones size={14} />
+
+                        {(
+                          item.audioText?.trim() ||
+                          item.audio
+                        )
+                          ? "Audio ready"
+                          : "No audio"}
+                      </span>
+
+                      {renderActions(item)}
+                    </div>
                   </div>
-
-                  <div className="mex-card-footer">
-                    <span
-                      className={
-                        (item.audioText?.trim() || item.audio)
-                          ? "mex-audio available"
-                          : "mex-audio unavailable"
-                      }
-                    >
-                      <Headphones size={14} />
-
-                      {(item.audioText?.trim() || item.audio)
-                        ? "Audio ready"
-                        : "No audio"}
-                    </span>
-
-                    {renderActions(item)}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              )
+            )}
           </div>
         )}
 
@@ -1364,7 +1493,9 @@ export default function ManageExhibits() {
         </div>
 
         <div>
-          <h3>Create better exhibit experiences</h3>
+          <h3>
+            Create better exhibit experiences
+          </h3>
 
           <p>
             Use unique exhibit codes, clear
@@ -1395,7 +1526,8 @@ export default function ManageExhibits() {
             onClose={() => setModal(false)}
           >
             <form
-              className="mex-form" aria-busy={saving}
+              className="mex-form"
+              aria-busy={saving}
               onSubmit={saveExhibit}
             >
               <div className="mex-form-content">
@@ -1529,6 +1661,28 @@ export default function ManageExhibits() {
                         }
                       />
                     </label>
+
+                    <label>
+                      Exhibit Price (₹)
+
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={form.price}
+                        placeholder="0.00"
+                        onChange={(event) =>
+                          updateField(
+                            "price",
+                            event.target.value
+                          )
+                        }
+                      />
+
+                      <small>
+                        Enter the visitor access price.
+                      </small>
+                    </label>
                   </div>
                 </div>
 
@@ -1618,9 +1772,7 @@ export default function ManageExhibits() {
                     <textarea
                       rows={5}
                       value={form.highlights}
-                      placeholder={
-                        "Enter one interesting fact per line"
-                      }
+                      placeholder="Enter one interesting fact per line"
                       onChange={(event) =>
                         updateField(
                           "highlights",
@@ -1672,7 +1824,40 @@ export default function ManageExhibits() {
                   </label>
                 </div>
 
-                {/* Featured Settings */}
+                {/* Paid Exhibit Setting */}
+
+                <div className="mex-feature-setting">
+                  <div className="mex-feature-icon">
+                    <CreditCard size={25} />
+                  </div>
+
+                  <div>
+                    <h4>Paid Exhibit</h4>
+
+                    <p>
+                      Enable this if visitors must pay
+                      to access this exhibit.
+                    </p>
+                  </div>
+
+                  <label className="mex-toggle">
+                    <input
+                      type="checkbox"
+                      aria-label="Paid exhibit"
+                      checked={Boolean(form.isPaid)}
+                      onChange={(event) =>
+                        updateField(
+                          "isPaid",
+                          event.target.checked
+                        )
+                      }
+                    />
+
+                    <span />
+                  </label>
+                </div>
+
+                {/* Featured Setting */}
 
                 <div className="mex-feature-setting">
                   <div className="mex-feature-icon">

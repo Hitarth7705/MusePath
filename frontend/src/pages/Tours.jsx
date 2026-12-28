@@ -1,10 +1,11 @@
+
 import React, {
   useState,
   useEffect,
   useMemo,
 } from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   motion,
@@ -36,6 +37,7 @@ import {
   Lightbulb,
   Layers,
   Footprints,
+  CreditCard,
 } from "lucide-react";
 
 import {
@@ -155,6 +157,8 @@ function getDuration(exhibits) {
 
 export default function Tours() {
   const reduceMotion = useReducedMotion();
+  const navigate = useNavigate();
+
   const {
     user,
     builder,
@@ -188,6 +192,70 @@ export default function Tours() {
   const duration = getDuration(currentBuilder);
 
   // ========================================
+  // Tour Payment Calculations
+  // ========================================
+
+  const paidExhibits = currentBuilder.filter(
+    (item) =>
+      Boolean(item.isPaid) &&
+      Number.isFinite(Number(item.price)) &&
+      Number(item.price) > 0
+  );
+
+  const freeExhibits = currentBuilder.filter(
+    (item) =>
+      !item.isPaid ||
+      !Number.isFinite(Number(item.price)) ||
+      Number(item.price) <= 0
+  );
+
+  const paidCount = paidExhibits.length;
+  const freeCount = freeExhibits.length;
+
+  const totalAmount = paidExhibits.reduce(
+    (total, item) =>
+      total + Number(item.price || 0),
+    0
+  );
+
+  // ========================================
+  // Proceed to Payment
+  // ========================================
+
+  function proceedToPayment() {
+    if (!currentBuilder.length) {
+      setNotice(
+        "Add exhibits to your tour first."
+      );
+      return;
+    }
+
+    if (paidCount === 0) {
+      setNotice(
+        "Your tour contains no paid exhibits."
+      );
+      return;
+    }
+
+    const exhibitIds = currentBuilder
+      .filter((item) => item?._id)
+      .map((item) => String(item._id));
+
+    if (!exhibitIds.length) {
+      setNotice(
+        "Unable to identify the selected exhibits. Please try again."
+      );
+      return;
+    }
+
+    navigate("/payment", {
+      state: {
+        exhibitIds,
+      },
+    });
+  }
+
+  // ========================================
   // Load Available Exhibits
   // ========================================
 
@@ -208,11 +276,15 @@ export default function Tours() {
 
         if (controller.signal.aborted) return;
 
-        setExhibits(
-          Array.isArray(response.data)
-            ? response.data
-            : []
-        );
+        const responseData = response.data;
+
+        const allExhibits = Array.isArray(responseData)
+          ? responseData
+          : responseData.exhibits ||
+            responseData.items ||
+            [];
+
+        setExhibits(allExhibits);
 
       } catch {
         if (!controller.signal.aborted) {
@@ -910,123 +982,138 @@ export default function Tours() {
               <AnimatePresence initial={false}>
 
                 {currentBuilder.map(
-                  (item, index) => (
+                  (item, index) => {
 
-                    <motion.div
-                      key={item._id}
-                      className="mp-builder-item"
-                      layout
-                      initial={{
-                        opacity: 0,
-                        x: -20,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        x: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        x: 20,
-                      }}
-                    >
+                    const itemIsPaid =
+                      Boolean(item.isPaid) &&
+                      Number(item.price) > 0;
 
-                      <span className="mp-stop-number">
-                        {String(index + 1)
-                          .padStart(2, "0")}
-                      </span>
+                    return (
+                      <motion.div
+                        key={item._id}
+                        className="mp-builder-item"
+                        layout
+                        initial={{
+                          opacity: 0,
+                          x: -20,
+                        }}
+                        animate={{
+                          opacity: 1,
+                          x: 0,
+                        }}
+                        exit={{
+                          opacity: 0,
+                          x: 20,
+                        }}
+                      >
 
-                      <div className="mp-builder-image">
-
-                        <ExhibitImage
-                          src={item.image}
-                          alt={item.title}
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            minHeight: 0,
-                            objectFit: "cover",
-                          }}
-                        />
-
-                      </div>
-
-                      <div className="mp-builder-info">
-
-                        <Link
-                          to={
-                            "/exhibit/" + item._id
-                          }
-                        >
-                          {item.title}
-                        </Link>
-
-                        <span>
-                          {item.category}
+                        <span className="mp-stop-number">
+                          {String(index + 1)
+                            .padStart(2, "0")}
                         </span>
 
-                        <small>
-                          <MapPin size={13} />
+                        <div className="mp-builder-image">
 
-                          {item.location ||
-                            "Gallery"}
+                          <ExhibitImage
+                            src={item.image}
+                            alt={item.title}
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              minHeight: 0,
+                              objectFit: "cover",
+                            }}
+                          />
 
-                          <Clock3 size={13} />
+                        </div>
 
-                          {item.duration || 0} min
-                        </small>
+                        <div className="mp-builder-info">
 
-                      </div>
+                          <Link
+                            to={
+                              "/exhibit/" + item._id
+                            }
+                          >
+                            {item.title}
+                          </Link>
 
-                      <div className="mp-builder-controls">
+                          <span>
+                            {item.category}
+                          </span>
 
-                        <button
-                          type="button"
-                          title="Move up"
-                          aria-label="Move exhibit up"
-                          disabled={
-                            saving || index === 0
-                          }
-                          onClick={() =>
-                            moveExhibit(index, -1)
-                          }
-                        >
-                          <ArrowUp size={17} />
-                        </button>
+                          <small>
+                            <MapPin size={13} />
 
-                        <button
-                          type="button"
-                          title="Move down"
-                          aria-label="Move exhibit down"
-                          disabled={
-                            saving ||
-                            index ===
-                              currentBuilder.length - 1
-                          }
-                          onClick={() =>
-                            moveExhibit(index, 1)
-                          }
-                        >
-                          <ArrowDown size={17} />
-                        </button>
+                            {item.location ||
+                              "Gallery"}
 
-                        <button
-                          type="button"
-                          className="remove"
-                          title="Remove exhibit"
-                          aria-label="Remove exhibit"
-                          disabled={saving}
-                          onClick={() =>
-                            removeExhibit(item._id)
-                          }
-                        >
-                          <Trash2 size={17} />
-                        </button>
+                            <Clock3 size={13} />
 
-                      </div>
+                            {item.duration || 0} min
+                          </small>
 
-                    </motion.div>
+                          <span
+                            className={`mp-builder-price ${
+                              itemIsPaid ? "paid" : "free"
+                            }`}
+                          >
+                            {itemIsPaid
+                              ? `₹${Number(item.price).toFixed(2)}`
+                              : "Free"}
+                          </span>
 
-                  )
+                        </div>
+
+                        <div className="mp-builder-controls">
+
+                          <button
+                            type="button"
+                            title="Move up"
+                            aria-label="Move exhibit up"
+                            disabled={
+                              saving || index === 0
+                            }
+                            onClick={() =>
+                              moveExhibit(index, -1)
+                            }
+                          >
+                            <ArrowUp size={17} />
+                          </button>
+
+                          <button
+                            type="button"
+                            title="Move down"
+                            aria-label="Move exhibit down"
+                            disabled={
+                              saving ||
+                              index ===
+                                currentBuilder.length - 1
+                            }
+                            onClick={() =>
+                              moveExhibit(index, 1)
+                            }
+                          >
+                            <ArrowDown size={17} />
+                          </button>
+
+                          <button
+                            type="button"
+                            className="remove"
+                            title="Remove exhibit"
+                            aria-label="Remove exhibit"
+                            disabled={saving}
+                            onClick={() =>
+                              removeExhibit(item._id)
+                            }
+                          >
+                            <Trash2 size={17} />
+                          </button>
+
+                        </div>
+
+                      </motion.div>
+                    );
+                  }
                 )}
 
               </AnimatePresence>
@@ -1143,6 +1230,69 @@ export default function Tours() {
                 <span>Tour type</span>
 
                 <strong>Self-guided</strong>
+              </div>
+
+              {/* Payment Summary */}
+
+              <div className="mp-tour-payment-summary">
+
+                <div className="mp-summary-row">
+                  <CreditCard size={19} />
+
+                  <span>Paid exhibits</span>
+
+                  <strong>{paidCount}</strong>
+                </div>
+
+                <div className="mp-summary-row">
+                  <CheckCircle size={19} />
+
+                  <span>Free exhibits</span>
+
+                  <strong>{freeCount}</strong>
+                </div>
+
+                <div className="mp-tour-payment-total">
+
+                  <span>Total tour amount</span>
+
+                  <strong>
+                    ₹{totalAmount.toFixed(2)}
+                  </strong>
+
+                  <small>
+                    Based on the current prices of
+                    your selected exhibits.
+                  </small>
+
+                </div>
+
+                <button
+                  type="button"
+                  className="mp-save-tour mp-proceed-payment"
+                  disabled={
+                    paidCount === 0 ||
+                    saving
+                  }
+                  onClick={proceedToPayment}
+                >
+
+                  <CreditCard size={19} />
+
+                  Proceed to Payment
+
+                  <ArrowUpRight size={18} />
+
+                </button>
+
+                {paidCount === 0 &&
+                  currentBuilder.length > 0 && (
+                    <p className="mp-tour-payment-note">
+                      Add at least one paid exhibit
+                      to proceed to checkout.
+                    </p>
+                  )}
+
               </div>
 
               {collections.length > 0 && (

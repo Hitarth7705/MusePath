@@ -36,3 +36,35 @@
 @keyframes ec-audio{50%{transform:scale(1.15);}}
 @media(max-width:520px){.mp-enhanced-card .card-body{padding:19px;}.mp-enhanced-card .card-image{height:220px;}}
 @media(prefers-reduced-motion:reduce){.mp-enhanced-card,.mp-enhanced-card *,.mp-enhanced-card *::before,.mp-enhanced-card *::after{animation:none!important;transition:none!important;}.mp-enhanced-card:hover .card-image img{transform:none;}}
+
+/* Exhibit price badge */
+
+.card-image {
+  position: relative;
+}
+
+.mp-price-badge {
+  position: absolute;
+  top: 12px;
+  right: 52px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.mp-price-badge.paid {
+  color: #ffffff;
+  background: #6d28d9;
+}
+
+.mp-price-badge.free {
+  color: #065f46;
+  background: #d1fae5;
+}
